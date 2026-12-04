@@ -1,5 +1,5 @@
 # Abre a release de develop para main quando develop está à frente.
-# Não abre outra se já existir uma release aberta.
+# Se a release já estiver aberta, reescreve a descrição com os commits atuais.
 
 name: Release pull request
 
@@ -27,12 +27,6 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          open_count="$(gh pr list --repo "$REPO" --base main --head develop --state open --json number --jq 'length')"
-          if [ "$open_count" != "0" ]; then
-            echo "A release pull request is already open."
-            gh pr list --repo "$REPO" --base main --head develop --state open --json number,url --jq '.[] | .url'
-            exit 0
-          fi
           ahead="$(gh api "repos/${REPO}/compare/main...develop" --jq '.ahead_by')"
           if [ "$ahead" = "0" ]; then
             echo "develop has nothing new for main."
@@ -47,9 +41,16 @@ jobs:
             echo
             echo "https://github.com/${REPO}/compare/main...develop"
           } > "$body_file"
-          gh pr create \
-            --repo "$REPO" \
-            --base main \
-            --head develop \
-            --title "chore: release develop into main" \
-            --body-file "$body_file"
+          numbers="$(gh pr list --repo "$REPO" --base main --head develop --state open --json number --jq '.[].number')"
+          if [ -z "$numbers" ]; then
+            gh pr create \
+              --repo "$REPO" \
+              --base main \
+              --head develop \
+              --title "chore: release develop into main" \
+              --body-file "$body_file"
+            exit 0
+          fi
+          for number in $numbers; do
+            gh pr edit "$number" --repo "$REPO" --body-file "$body_file"
+          done
