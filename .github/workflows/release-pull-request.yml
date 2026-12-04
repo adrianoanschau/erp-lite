@@ -1,0 +1,55 @@
+# Abre a release de develop para main quando develop está à frente.
+# Não abre outra se já existir uma release aberta.
+
+name: Release pull request
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: release-pull-request
+  cancel-in-progress: false
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the release pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          open_count="$(gh pr list --repo "$REPO" --base main --head develop --state open --json number --jq 'length')"
+          if [ "$open_count" != "0" ]; then
+            echo "A release pull request is already open."
+            gh pr list --repo "$REPO" --base main --head develop --state open --json number,url --jq '.[] | .url'
+            exit 0
+          fi
+          ahead="$(gh api "repos/${REPO}/compare/main...develop" --jq '.ahead_by')"
+          if [ "$ahead" = "0" ]; then
+            echo "develop has nothing new for main."
+            exit 0
+          fi
+          notes="$(gh api "repos/${REPO}/compare/main...develop" --jq '.commits[] | "- " + .sha[0:7] + " " + (.commit.message | split("\n")[0])')"
+          body_file="$(mktemp)"
+          {
+            echo "Promove o que está em \`develop\` e ainda não está em \`main\`."
+            echo
+            echo "$notes"
+            echo
+            echo "https://github.com/${REPO}/compare/main...develop"
+          } > "$body_file"
+          gh pr create \
+            --repo "$REPO" \
+            --base main \
+            --head develop \
+            --title "chore: release develop into main" \
+            --body-file "$body_file"
