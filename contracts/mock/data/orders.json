@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1042",
+    "customerId": "cus_maria",
+    "status": "draft",
+    "total": 18,
+    "items": [
+      { "productId": "prd_pao", "quantity": 12, "unitPrice": 1.5, "total": 18 }
+    ]
+  },
+  {
+    "id": "1041",
+    "customerId": "cus_joao",
+    "status": "confirmed",
+    "total": 36,
+    "items": [
+      { "productId": "prd_pao", "quantity": 24, "unitPrice": 1.5, "total": 36 }
+    ]
+  }
+]

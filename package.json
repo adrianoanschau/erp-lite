@@ -1,0 +1,13 @@
+{
+  "name": "erp-lite",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter erp-client dev",
+    "build": "pnpm --filter erp-client build"
+  }
+}

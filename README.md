@@ -1,0 +1,26 @@
+# ERP Lite
+
+Monorepo do projeto integrador. O cliente React já sobe e já chama a API estática. As telas ainda estão por fazer.
+
+## Subir
+
+```bash
+pnpm install
+pnpm dev
+```
+
+O cliente abre em `http://localhost:5173`. As rotas do contrato respondem na mesma origem, lendo `contracts/mock`.
+
+O contrato para ler no navegador é `contracts/api.html`.
+
+## Onde entra o trabalho
+
+- Telas: `apps/erp-client/src`. Troque o `Placeholder` de cada rota em `src/App.jsx`.
+- Chamadas: `api('/customers')` em `src/api/client.js`. Com `VITE_API_BASE_URL` vazio, a chamada fica na API estática. Quando o gateway existir, esse endereço aponta para ele.
+- Serviços: cada pasta em `services/` está pronta para receber código. A linguagem de cada um fecha na alocação. A resposta com dados falsos é trabalho da turma, alinhada ao contrato.
+
+## Exemplos que a API estática já devolve
+
+Maria Souza (`maria@comercio.local`), João Lima e Padaria do Bairro. Pão francês, Café 500 g e Leite 1 L. Saldos 120, 40 e 15. Pedidos 1042 (rascunho, R$ 18,00) e 1041 (confirmado, R$ 36,00). A conta do 1041 vence em 20/01/2027.
+
+No login da API estática, `maria@comercio.local` com qualquer senha não vazia devolve um token. Isso não vale para o `identity-service`.
