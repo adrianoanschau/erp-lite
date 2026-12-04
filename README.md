@@ -2,6 +2,17 @@
 
 Monorepo do projeto integrador. O cliente React já sobe e já chama a API estática. As telas ainda estão por fazer.
 
+## Commits
+
+O tipo fica em inglês e o texto em português, no imperativo.
+
+```text
+feat: adiciona a lista de clientes
+fix: recusa venda sem saldo
+```
+
+Uma mensagem fora desse padrão é recusada. O código é formatado pelo Prettier, com a indentação do EditorConfig.
+
 ## Subir
 
 ```bash

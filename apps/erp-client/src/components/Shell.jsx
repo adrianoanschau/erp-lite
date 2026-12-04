@@ -47,7 +47,13 @@ function useDesktopShell() {
 
 function Item({ to, label, icon: Icon, end = false, className }) {
   return (
-    <NavLink to={to} end={end} aria-label={label} title={label} className={className}>
+    <NavLink
+      to={to}
+      end={end}
+      aria-label={label}
+      title={label}
+      className={className}
+    >
       <Icon size={20} strokeWidth={1.75} />
     </NavLink>
   )

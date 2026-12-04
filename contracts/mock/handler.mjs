@@ -88,7 +88,11 @@ export function handleMock(method, urlString, rawBody) {
   if (verb === "POST" && /^\/orders\/[^/]+\/confirm$/.test(path)) {
     const id = path.split("/")[2]
     if (id === "sem-saldo") {
-      return fail(409, "insufficient_stock", "Não há saldo para confirmar este pedido.")
+      return fail(
+        409,
+        "insufficient_stock",
+        "Não há saldo para confirmar este pedido.",
+      )
     }
     const order = orders.find((item) => item.id === id)
     if (!order) return fail(404, "not_found", "Pedido não encontrado.")
@@ -107,7 +111,9 @@ export function handleMock(method, urlString, rawBody) {
 
   if (verb === "POST" && path === "/stock-movements") {
     if (!body?.quantity) {
-      return fail(400, "validation", "Informe a quantidade.", { field: "quantity" })
+      return fail(400, "validation", "Informe a quantidade.", {
+        field: "quantity",
+      })
     }
     return {
       status: 201,
@@ -155,7 +161,9 @@ function login(body) {
 }
 
 function findItem(path) {
-  const match = path.match(/^\/(customers|products|suppliers|orders|receivables)\/([^/]+)$/)
+  const match = path.match(
+    /^\/(customers|products|suppliers|orders|receivables)\/([^/]+)$/,
+  )
   if (!match) return null
   const [, name, id] = match
   const collection = lists[`/${name}`]

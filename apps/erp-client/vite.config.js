@@ -15,7 +15,9 @@ const apiPrefixes = [
 
 function isApi(url = "") {
   const path = url.split("?")[0]
-  return apiPrefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))
+  return apiPrefixes.some(
+    (prefix) => path === prefix || path.startsWith(`${prefix}/`),
+  )
 }
 
 function readBody(req) {

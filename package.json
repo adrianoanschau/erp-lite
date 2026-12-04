@@ -8,6 +8,14 @@
   },
   "scripts": {
     "dev": "pnpm --filter erp-client dev",
-    "build": "pnpm --filter erp-client build"
+    "build": "pnpm --filter erp-client build",
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.2"
   }
 }
