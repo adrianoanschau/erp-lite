@@ -27,6 +27,7 @@ O contrato para ler no navegador é `contracts/api.html`.
 ## Onde entra o trabalho
 
 - Telas: `apps/erp-client/src`. Troque o `Placeholder` de cada rota em `src/App.jsx`.
+- Contextos: `src/context/CustomersContext.jsx` já busca, cria e atualiza clientes. Na tela, chame `useCustomers()`. Produtos, fornecedores e os demais seguem esse arquivo.
 - Chamadas: `api('/customers')` em `src/api/client.js`. Com `VITE_API_BASE_URL` vazio, a chamada fica na API estática. Quando o gateway existir, esse endereço aponta para ele.
 - Serviços: cada pasta em `services/` está pronta para receber código. A linguagem de cada um fecha na alocação. A resposta com dados falsos é trabalho da turma, alinhada ao contrato.
 

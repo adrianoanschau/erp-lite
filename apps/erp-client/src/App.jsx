@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom"
 import Shell from "./components/Shell"
+import { CustomersProvider } from "./context/CustomersContext"
 import Placeholder from "./pages/Placeholder"
 
 export default function App() {
@@ -12,7 +13,14 @@ export default function App() {
       />
       <Route element={<Shell />}>
         <Route index element={<Placeholder title="Início" />} />
-        <Route path="clientes" element={<Placeholder title="Clientes" />} />
+        <Route
+          path="clientes"
+          element={
+            <CustomersProvider>
+              <Placeholder title="Clientes" />
+            </CustomersProvider>
+          }
+        />
         <Route path="produtos" element={<Placeholder title="Produtos" />} />
         <Route
           path="fornecedores"
