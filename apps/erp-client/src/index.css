@@ -1,9 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root,
-[data-theme="light"] {
+:root {
+  color-scheme: light;
   --canvas: #f4f5f8;
   --surface: #ffffff;
   --hover: #f4f5f8;
@@ -18,13 +16,22 @@
   --action-text: #1e40af;
   --alert: #b91c1c;
   --success: #15803d;
+  --action-subtle: #eff6ff;
+  --alert-subtle: #fef2f2;
+  --success-subtle: #f0fdf4;
+  --neutral-subtle: #f3f4f6;
+  --inverse: #111827;
+  --on-inverse: #ffffff;
+  --on-inverse-muted: #838c99;
+  --elevation-card: 0 12px 40px rgb(17 24 39 / 0.06);
   --sidebar-from: #1d4ed8;
   --sidebar-to: #3b82f6;
   --sidebar-icon: #dbeafe;
   --sidebar-active: #1d4ed8;
 }
 
-[data-theme="dark"] {
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --canvas: #0e1218;
   --surface: #171c25;
   --hover: #1e2531;
@@ -35,11 +42,56 @@
   --action-text: #93c5fd;
   --alert: #f87171;
   --success: #4ade80;
+  --action-subtle: #172554;
+  --alert-subtle: #2a1316;
+  --success-subtle: #10261a;
+  --neutral-subtle: #222937;
+  --inverse: #080b10;
+  --on-inverse-muted: #9aa3b2;
+  --elevation-card: 0 12px 40px rgb(0 0 0 / 0.35);
   --sidebar-from: #0f1f4d;
   --sidebar-to: #1e3a8a;
   --sidebar-icon: #bfdbfe;
   --sidebar-active: #1e3a8a;
-  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-pressed: var(--action-pressed);
+  --color-on-action: var(--on-action);
+  --color-action-text: var(--action-text);
+  --color-alert: var(--alert);
+  --color-success: var(--success);
+  --color-action-subtle: var(--action-subtle);
+  --color-alert-subtle: var(--alert-subtle);
+  --color-success-subtle: var(--success-subtle);
+  --color-neutral-subtle: var(--neutral-subtle);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-on-inverse-muted: var(--on-inverse-muted);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mark: "Lato", "Inter", sans-serif;
+
+  --text-title: 1.75rem;
+  --text-title--line-height: 2.25rem;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-*: initial;
+  --shadow-card: var(--elevation-card);
 }
 
 body {

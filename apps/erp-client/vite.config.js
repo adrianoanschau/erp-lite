@@ -1,5 +1,6 @@
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
+import tailwindcss from "@tailwindcss/vite"
 import { handleMock } from "../../contracts/mock/handler.mjs"
 
 const apiPrefixes = [
@@ -53,6 +54,6 @@ function mockApi() {
 }
 
 export default defineConfig({
-  plugins: [react(), mockApi()],
+  plugins: [tailwindcss(), react(), mockApi()],
   server: { port: 5173 },
 })
