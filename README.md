@@ -4,11 +4,11 @@ Monorepo do projeto integrador. O cliente React já sobe e já chama a API está
 
 ## Commits
 
-O tipo fica em inglês e o texto em português, no imperativo.
+A mensagem inteira fica em inglês, no padrão Conventional Commits.
 
 ```text
-feat: adiciona a lista de clientes
-fix: recusa venda sem saldo
+feat: add the customer list
+fix: reject a sale without stock
 ```
 
 Uma mensagem fora desse padrão é recusada. O código é formatado pelo Prettier, com a indentação do EditorConfig.
