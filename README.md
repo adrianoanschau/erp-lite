@@ -11,7 +11,7 @@ feat: add the customer list
 fix: reject a sale without stock
 ```
 
-Uma mensagem fora desse padrão é recusada. O código é formatado pelo Prettier, com a indentação do EditorConfig.
+Uma mensagem fora desse padrão é recusada. O hook também recusa palavra ou acento de português. O nome da tela pode aparecer na frase: Clientes, Produtos, Fornecedores, Estoque, Vendas, Financeiro, Início, Cadastros, Conta. O código é formatado pelo Prettier, com a indentação do EditorConfig.
 
 ## Subir
 
