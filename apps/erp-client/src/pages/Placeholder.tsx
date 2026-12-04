@@ -1,4 +1,4 @@
-export default function Placeholder({ title }) {
+export default function Placeholder({ title }: { title: string }) {
   return (
     <section>
       <h1 className="text-[28px] font-semibold leading-tight">{title}</h1>

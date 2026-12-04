@@ -11,9 +11,17 @@ import {
   Wallet,
   Package,
 } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 import Logo from "./Logo"
 
-const desktopItems = [
+type NavItem = {
+  to: string
+  label: string
+  icon: LucideIcon
+  end?: boolean
+}
+
+const desktopItems: NavItem[] = [
   { to: "/", label: "Início", icon: Home, end: true },
   { to: "/clientes", label: "Clientes", icon: Users },
   { to: "/produtos", label: "Produtos", icon: Package },
@@ -23,7 +31,7 @@ const desktopItems = [
   { to: "/financeiro", label: "Financeiro", icon: Wallet },
 ]
 
-const mobileItems = [
+const mobileItems: NavItem[] = [
   { to: "/", label: "Início", icon: Home, end: true },
   { to: "/vendas", label: "Vendas", icon: ShoppingBag },
   { to: "/estoque", label: "Estoque", icon: Layers },
@@ -45,7 +53,13 @@ function useDesktopShell() {
   return matches
 }
 
-function Item({ to, label, icon: Icon, end = false, className }) {
+function Item({
+  to,
+  label,
+  icon: Icon,
+  end = false,
+  className,
+}: NavItem & { className?: string }) {
   return (
     <NavLink
       to={to}

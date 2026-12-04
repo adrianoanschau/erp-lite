@@ -11,7 +11,10 @@ import "./index.css"
 
 applyTheme(getTheme())
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root")
+if (!root) throw new Error("Elemento #root não encontrado.")
+
+ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <BrowserRouter>
       <App />
