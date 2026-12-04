@@ -92,10 +92,10 @@ export default function Shell() {
   return (
     <div className="flex h-screen bg-canvas">
       <aside className="sidebar flex w-[72px] shrink-0 flex-col">
-        <div className="grid h-10 place-items-center">
+        <div className="grid h-16 place-items-center">
           <Logo inverted />
         </div>
-        <nav className="mt-4 flex flex-1 flex-col">
+        <nav className="mt-2 flex flex-1 flex-col">
           {desktopItems.map((item) => (
             <Item key={item.to} {...item} className="nav-item" />
           ))}
