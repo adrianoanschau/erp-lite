@@ -2,6 +2,10 @@
 
 Monorepo do projeto integrador. O cliente React, em TypeScript, já sobe e já chama a API estática. As telas ainda estão por fazer.
 
+## Planejamento
+
+Os documentos da fase 2 estão em [`docs/`](docs/README.md). O contexto para o Cursor está em [`AGENTS.md`](AGENTS.md).
+
 ## Commits
 
 A mensagem inteira fica em inglês, no padrão Conventional Commits.
