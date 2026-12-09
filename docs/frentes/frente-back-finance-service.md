@@ -51,9 +51,9 @@ Na Rede Pedrini, as contas a receber dos clientes do atacado **vencem sem ningu�
 
 ## 5. Tecnologias e o que você pratica
 
-**Usa:** a linguagem combinada para o serviço (Java, Python, Node ou PHP), um ORM, PostgreSQL (Supabase, um schema por serviço, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da linguagem, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
+**Usa:** Java 21, Spring Boot 4.2.0, Maven, springdoc, um ORM, PostgreSQL (Supabase, schema `finance`, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da stack, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-A linguagem do serviço (Java, Python, Node ou PHP) segue em aberto. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
+Stack fechada em 09/12/2026 para os cinco serviços dos alunos (item 9). O passo a passo do Initializr está no roteiro de 09/12. O `api-gateway` é Node.
 
 **Você pratica e aprende:**
 - Regra de negócio com **datas e valores** (vencimento, valor da conta, não pagar duas vezes).
@@ -128,7 +128,6 @@ Apoio é prática normal de software house: a entrega é do time. Antes de assum
 
 ## 8. Pontos a fechar com o Adriano
 
-- Linguagem do serviço.
 - **Regra do vencimento:** o contrato traz `dueDate`, e a regra de como ele nasce na venda (por exemplo, um prazo a partir da confirmação) ainda não está escrita. Combinar com o Adriano.
 - **Lançamento da conta pelo `sales-service`:** o contrato v1 não descreve essa operação. Precisa entrar em versão publicada pelo Adriano.
 - Formato do filtro por situação em `GET /receivables`.
