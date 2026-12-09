@@ -8,14 +8,14 @@ import org.springframework.stereotype.Service;
 import br.senac.erplite.inventoryservice.dto.CreateStockMovementRequest;
 import br.senac.erplite.inventoryservice.model.Stock;
 import br.senac.erplite.inventoryservice.model.StockMovement;
-import br.senac.erplite.inventoryservice.repository.InMemoryStockRepository;
+import br.senac.erplite.inventoryservice.repository.StockRepository;
 
 @Service
 public class StockService {
-	private final InMemoryStockRepository stockRepository;
+	private final StockRepository stockRepository;
 	private final AtomicLong movementSequence = new AtomicLong();
 
-	public StockService(InMemoryStockRepository stockRepository) {
+	public StockService(StockRepository stockRepository) {
 		this.stockRepository = stockRepository;
 	}
 

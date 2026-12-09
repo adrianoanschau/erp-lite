@@ -6,6 +6,14 @@ Serviço de saldo e movimentação de estoque, em Java 21, Spring Boot 4.2.0 e M
 
 Com JDK 21 instalado:
 
+Linux/macOS:
+
+```sh
+./mvnw spring-boot:run
+```
+
+Windows PowerShell:
+
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
@@ -27,4 +35,5 @@ O serviço não valida JWT localmente: a autenticação Bearer das rotas protegi
 
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - OpenAPI JSON: `http://localhost:8080/v3/api-docs`
-- Testes: `.\mvnw.cmd test`
+- Testes · Linux/macOS: `./mvnw test`
+- Testes · Windows PowerShell: `.\mvnw.cmd test`

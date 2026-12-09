@@ -19,7 +19,7 @@ import br.senac.erplite.inventoryservice.model.Stock;
 import br.senac.erplite.inventoryservice.model.StockMovement;
 
 @Repository
-public class InMemoryStockRepository {
+public class InMemoryStockRepository implements StockRepository {
 	private final Map<String, Stock> stocks = new LinkedHashMap<>();
 	private final List<StockMovement> movements = new ArrayList<>();
 
