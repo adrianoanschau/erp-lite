@@ -107,4 +107,4 @@ Evidências típicas: repositórios, contrato OpenAPI, modelo de dados, pipeline
 - Definir cronograma e prazos de entrega junto com o tema (este conjunto já propõe os marcos em `03-cronograma.md`).
 - Usar ferramenta colaborativa para acompanhar as etapas e as entregas parciais (aqui, o Trello, com o Adriano como gerente de projetos).
 - As aulas de projeto privilegiam organização e gestão do trabalho, além da construção técnica. O conhecimento das UCs anteriores subsidia a execução.
-- O plano recomenda conexão entre docentes do curso. O Evandro Pastorini (UC13) termina em 11 jan 2027, imediatamente antes do desenvolvimento. Neste PI, o papel dele é prestar consultoria aos alunos.
+- O plano recomenda conexão entre docentes do curso. A UC13 termina em 11 jan 2027, imediatamente antes do desenvolvimento. Neste PI, a UC13 presta consultoria aos alunos.

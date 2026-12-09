@@ -29,15 +29,16 @@ A turma desenvolve, do zero, o ERP Lite: um sistema de gestão com cliente React
 3. Use os arquivos numerados como fonte da visão, do calendário, da arquitetura, dos cargos, do Trello, do processo e da avaliação.
 4. Quando uma decisão for tomada, atualize o arquivo correspondente e registre o fechamento em `decisoes-em-aberto.md`.
 
-Estes documentos estão na pasta do Drive do planejamento: https://drive.google.com/drive/folders/1Sfuhf7x5rDMn308UIxvsYnzWJcVIqh6K
+Estes documentos vivem neste repositório, em `docs/`. Os guias de cada frente do time estão em [`frentes/`](frentes/13-frentes-do-time.md).
 
-Na mesma pasta do Drive estão os Google Docs dos módulos da fase 1, de maio de 2026 (IAM, MDM, OMS, FINOPS e SCM). Eles ficam como referência histórica. A fase 2 deixa fora de escopo o que eles preveem além do fluxo principal, como RBAC do IAM, auditoria, orçamentos, contas a pagar e reposição de estoque. O fora de escopo está em `01-visao-do-projeto.md`.
+Os Google Docs dos módulos da fase 1, de maio de 2026 (IAM, MDM, OMS, FINOPS e SCM), ficam como referência histórica e não fazem parte deste repositório. A fase 2 deixa fora de escopo o que eles preveem além do fluxo principal, como RBAC do IAM, auditoria, orçamentos, contas a pagar e reposição de estoque. O fora de escopo está em `01-visao-do-projeto.md`.
 
 ## Índice
 
 | Arquivo | O que contém |
 |---|---|
 | [AGENTS.md](../AGENTS.md) | Contexto para o Cursor: quem é o Adriano, a turma, regras de escrita e convenções da pasta. |
+| [00-cliente-rede-pedrini.md](00-cliente-rede-pedrini.md) | O cliente fictício da simulação: a Rede Pedrini Supermercados & Atacado, o atacarejo de Sapucaia do Sul e os usuários do dia a dia. |
 | [01-visao-do-projeto.md](01-visao-do-projeto.md) | Tema, problema, escopo, fora de escopo e o que conta como pronto. |
 | [02-plano-de-curso-uc17.md](02-plano-de-curso-uc17.md) | Dados oficiais da UC17 e como o projeto atende cada indicador. |
 | [03-cronograma.md](03-cronograma.md) | As 19 noites, etapa e objetivo de cada uma, marcos e entregas parciais. |
@@ -50,4 +51,5 @@ Na mesma pasta do Drive estão os Google Docs dos módulos da fase 1, de maio de
 | [10-backlog-inicial.md](10-backlog-inicial.md) | Épicos e histórias de usuário do ERP, com critérios de aceite. |
 | [11-cenarios-de-montagem.md](11-cenarios-de-montagem.md) | Montagem de referência e alocação fechada em 08/12/2026. |
 | [12-design-system.md](12-design-system.md) | Design system aceito: tokens, componentes e o que o dev do cliente mantém. |
-| [decisoes-em-aberto.md](decisoes-em-aberto.md) | O que ainda falta decidir e o histórico do que já fechou, inclusive o recorte das equipes e o papel do Evandro. |
+| [frentes/13-frentes-do-time.md](frentes/13-frentes-do-time.md) | Índice dos guias de cada frente (`docs/frentes/`): quatro cadeiras de frontend, cinco serviços de backend e o QA. |
+| [decisoes-em-aberto.md](decisoes-em-aberto.md) | O que ainda falta decidir e o histórico do que já fechou, inclusive o recorte das equipes e a consultoria da UC13. |

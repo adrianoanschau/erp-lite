@@ -4,7 +4,7 @@
 
 A fase 2 começa em 08/12/2026. Em dezembro as noites são 8, 9, 10, 16 e 17. Em janeiro, de 12/01 a 29/01, há aula de segunda a sexta. São estas 19 noites.
 
-São 19 noites, sempre das 19:00 às 22:00, na sala 206, com o Adriano Anschau. Recesso da turma: 21 dez 2026 a 8 jan 2027. A primeira noite letiva da turma depois do recesso é 11 jan 2027 (UC13, com Evandro Pastorini). O PI retoma em 12 jan 2027.
+São 19 noites, sempre das 19:00 às 22:00, na sala 206, com o Adriano Anschau. Recesso da turma: 21 dez 2026 a 8 jan 2027. A primeira noite letiva da turma depois do recesso é 11 jan 2027 (UC13). O PI retoma em 12 jan 2027.
 
 Carga de sala neste calendário: 19 × 3 h = 57 h. A diferença em relação às 50 h oficiais da UC17 continua desconsiderada. Ver item 10 de `decisoes-em-aberto.md`.
 
@@ -28,7 +28,7 @@ Nenhuma destas noites coincide com aula da UC13. A UC13 ocupa 4, 7, 11, 14, 15 e
 
 | Noite | Data | Dia | Objetivo da noite |
 |---|---|---|---|
-| 2 | 09/12/2026 | quarta | O monorepo, as aplicações e o cliente React já estão prontos, com o apontamento para a API estática configurado. A noite começa nas telas: acesso, primeiro acesso e Início, consumindo essa API. |
+| 2 | 09/12/2026 | quarta | O monorepo, as aplicações e o cliente React já estão prontos, com o apontamento para a API estática configurado. No frontend, cada pessoa de desenvolvimento começa a primeira tela da sua cadeira, contra a API estática (`contracts/mock`): casca (login, primeiro acesso, Início e o menu com as rotas dos módulos vazias), cadastros (lista de clientes e lista de produtos), estoque e financeiro (saldo de estoque e lista de contas a receber), pedido (lista de pedidos). Para não depender da casca, quem cuida dela abre cedo um PR só com o layout e as rotas. As outras pessoas montam as telas como páginas próprias e as encaixam na rota quando esse PR for mesclado. |
 | 3 | 10/12/2026 | quinta | Autenticação: contrato, primeiro fluxo de login e rotas protegidas no cliente. Avançar a modelagem dos cadastros. |
 | 4 | 16/12/2026 | quarta | Cadastros de clientes, produtos e fornecedores (API e telas). Alinhar o protótipo às telas que entrarem em construção. |
 | 5 | 17/12/2026 | quinta | Estoque: saldo, entrada e regra de saldo insuficiente. Integrar no cliente o cadastro que estiver utilizável. |

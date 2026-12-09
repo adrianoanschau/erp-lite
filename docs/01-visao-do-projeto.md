@@ -68,7 +68,7 @@ Pronto não significa que todos os caminhos secundários estejam perfeitos. Sign
 - A turma tem 10 alunos. O professor separa a turma em equipes, em um único projeto.
 - Os cargos são distribuídos por preferência dos alunos, com ajuste do professor para cobrir os cargos necessários no projeto.
 - A linguagem de cada microsserviço pode variar (Java, Python, Node ou PHP), desde que o contrato da API seja o ponto de integração.
-- A turma já pratica React com Vite e Tailwind, GitHub com pull request e publicação no Netlify (UC15). Banco e backend estão em andamento na UC13, com Evandro Pastorini, até 11 jan 2027.
+- A turma já pratica React com Vite e Tailwind, GitHub com pull request e publicação no Netlify (UC15). Banco e backend estão em andamento na UC13, até 11 jan 2027.
 
 ## Restrições
 

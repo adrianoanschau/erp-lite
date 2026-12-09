@@ -64,12 +64,12 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
 - Decisão: cada microsserviço e o `api-gateway` sobem no Render, cada um num projeto separado. A PWA continua no Netlify e fala com o gateway em HTTPS. O banco permanece no Supabase. O desktop continua como instalador, sem loja.
 - Arquivos atualizados: `04-arquitetura.md`, `05-equipes-e-cargos.md`.
 
-## 7. Papel do Evandro Pastorini
+## 7. Consultoria da UC13
 
 - Estado: **fechada** em 03/12/2026.
-- Contexto: Evandro é o docente da UC13 (backend e banco) da 6570. A UC13 termina em 11 jan 2027, na véspera da primeira noite de desenvolvimento do PI (12 jan 2027). O plano de curso da UC17 pede planejamento integrado entre docentes.
+- Contexto: a UC13 (backend e banco) da 6570 termina em 11 jan 2027, na véspera da primeira noite de desenvolvimento do PI (12 jan 2027). O plano de curso da UC17 pede planejamento integrado entre docentes.
 - Histórico: os recortes em estudo eram alinhamento do modelo de dados, apoio a dúvidas de API e persistência, participação pontual na problematização, ou nenhum envolvimento formal além do término da UC13.
-- Decisão: o Evandro presta consultoria aos alunos.
+- Decisão: a UC13 presta consultoria aos alunos.
 - Arquivo atualizado: `02-plano-de-curso-uc17.md`.
 
 ## 8. API Gateway e esquema de autenticação
@@ -209,8 +209,15 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
   - T5: Electron e PWA ainda não estão configurados.
   - T6: fechada em 08/12/2026. Os documentos de planejamento estão em `docs/`, o `AGENTS.md` está na raiz e o `README.md` do repositório aponta para `docs/`.
   - T7: fechada em 08/12/2026. O ruleset `protect develop` está ativo, com a mesma proteção da `main` (item 4).
-  - T8: acesso de escrita dos alunos. Além do Adriano, três contas têm escrita: `RodrigoGenevro` (Rodrigo) e `giovanaganzerdeleon` (Giovana), correspondências óbvias, e `tusterman11`, sem correspondência óbvia. Sete dos 10 alunos ainda precisam de acesso.
+  - T8: acesso de escrita dos alunos. Em 09/12/2026 a escrita está confirmada para o Adriano (admin), `RodrigoGenevro` (Rodrigo), `giovanaganzerdeleon` (Giovana) e `tusterman11` (Guilherme). Os outros 7 alunos foram convidados e só precisam aceitar o convite.
 - Como fecha: cada tarefa entra no board e sai por pull request no repositório. Quando fechar, registrar aqui a data.
+
+## 20. Ritmo de cada noite e trabalho do frontend em 09/12
+
+- Estado: **fechada** em 08/12/2026.
+- Decisão de 08/12/2026, ritmo da noite: o kickoff de 08/12 seguiu o roteiro próprio. A partir de 09/12/2026, porque muitos alunos não chegam às 19h, a noite passa a ter: 19h00 às 20h00 chegada e trabalho no cartão (cada pessoa pega o seu cartão conforme chega); 20h00 às 20h15 daily; 20h15 às 20h30 intervalo; 20h30 às 21h30 desenvolvimento; 21h30 às 22h00 revisão da noite. Na sala, a referência é o tech lead (Adriano). Os consultores, professores do curso, podem ser procurados fora da aula, para dúvidas e sugestões. Registrado em `08-processo-de-trabalho.md` e `07-trello.md`.
+- Decisão de 08/12/2026, colaboração: a entrega é do time, e um marco só está pronto quando o produto do time funciona. Antes de puxar um cartão novo, cada pessoa revisa um PR de colega em "Em revisão" e ajuda a destravar quem está parado ("o cartão puxado é o que destrava o time", "PR parado é trabalho parado").
+- Decisão de 08/12/2026, frontend em 09/12: a noite 2 deixa de dizer que "começa nas telas de acesso, primeiro acesso e Início". Cada pessoa de frontend começa a primeira tela da sua cadeira, contra a API estática (`contracts/mock`): casca (login, primeiro acesso, Início e o menu com as rotas dos módulos vazias), cadastros (lista de clientes e lista de produtos), estoque e financeiro (saldo de estoque e lista de contas a receber), pedido (lista de pedidos). Para não depender da casca, quem cuida dela abre cedo um PR só com o layout e as rotas; as outras pessoas montam as telas como páginas próprias e as encaixam na rota quando esse PR for mesclado. Registrado em `03-cronograma.md`, noite 2, e em `04-arquitetura.md`.
 
 ## Histórico de fechamentos
 

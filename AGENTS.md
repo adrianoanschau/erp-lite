@@ -16,8 +16,8 @@ Escreva para ele e, quando gerar material de aluno, escreva na voz do professor.
 - A UC17 tem duas fases. A primeira já foi concluída: a turma começou um ERP em Electron. A fase 2 segue a mesma temática (ERP), começando do zero. Não exija reaproveitar o código da fase 1. Aprendizados e ideias podem ser retomados.
 - Base recente da turma:
   - A turma já pratica React com Vite e Tailwind, GitHub com pull request e publicação no Netlify.
-  - UC13 (backend e banco), com Evandro Pastorini, termina em 11 jan 2027, na véspera da retomada do PI em 12 jan 2027.
-- A turma tem 10 alunos. O professor separa a turma em equipes, todas em um único projeto. Fale em cobertura de cargos no projeto. Não invente quantas equipes nem qual frente cada uma assume enquanto isso não estiver registrado em `docs/decisoes-em-aberto.md`. Não invente nomes de alunos.
+  - UC13 (backend e banco) termina em 11 jan 2027, na véspera da retomada do PI em 12 jan 2027.
+- A turma tem 10 alunos. O professor separa a turma em equipes, todas em um único projeto. Fale em cobertura de cargos no projeto. As cadeiras e os nomes estão em `docs/05-equipes-e-cargos.md` e no item 13 de `docs/decisoes-em-aberto.md`. Não invente nomes de alunos.
 
 ## O que este projeto é
 
@@ -56,6 +56,7 @@ Quando uma decisão for tomada:
 |---|---|
 | `docs/README.md` | Visão geral e índice. |
 | `AGENTS.md` | Este arquivo, na raiz do repositório. Contexto para agentes. |
+| `docs/00-cliente-rede-pedrini.md` | Briefing do cliente fictício: a Rede Pedrini Supermercados & Atacado, as unidades e os usuários do dia a dia. |
 | `docs/01-visao-do-projeto.md` | Escopo e definição de pronto. |
 | `docs/02-plano-de-curso-uc17.md` | Fonte dos dados oficiais da UC e da ligação com os indicadores. |
 | `docs/03-cronograma.md` | Calendário das 19 noites, de 08/12/2026 a 29/01/2027. |
@@ -66,6 +67,7 @@ Quando uma decisão for tomada:
 | `docs/08-processo-de-trabalho.md` | GitHub, rituais e DoD do projeto. |
 | `docs/09-avaliacao.md` | Rúbrica. |
 | `docs/12-design-system.md` | Design system do ERP, aceito em 03/12/2026: tokens, componentes e mapa do que o dev do cliente mantém. |
+| `docs/frentes/` | `13-frentes-do-time.md` (índice) e um guia por frente: quatro cadeiras de frontend, cinco serviços de backend e o QA (`frente-*.md`). |
 | `docs/decisoes-em-aberto.md` | Pendências. |
 
 Não renomeie esses arquivos sem necessidade. Se criar um arquivo novo, acrescente-o ao índice do `docs/README.md` e explique o propósito aqui.

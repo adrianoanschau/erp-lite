@@ -22,29 +22,32 @@ Convenção do monorepo:
 
 O contrato em `contracts/api.html`, com a API estática em `contracts/mock/`, é definido e versionado pelo Adriano, dentro do monorepo. Serviço e cliente se alinham a essa versão. Cada serviço gera a documentação das próprias rotas no estilo OpenAPI. Proposta de mudança entra em comentário no cartão ou no PR, e só chega ao HTML quando o Adriano publica a versão nova.
 
-## Rituais curtos por noite
+## Rituais de cada noite, a partir de 09/12/2026
 
-Cada noite tem 3 h. Os ritos cabem nesse tempo e não viram reunião longa.
+Cada noite tem 3 h, das 19h às 22h. O kickoff de 08/12/2026 seguiu o roteiro próprio daquela noite. A partir de 09/12/2026 vale este ritmo, porque muitos alunos não chegam às 19h: a daily fica às 20h, quando o time já está reunido.
 
-### Abertura (cerca de 10 a 15 minutos)
+| Horário | Momento | O que acontece |
+|---|---|---|
+| 19h00 às 20h00 | Chegada e trabalho no cartão | Cada pessoa pega o seu cartão conforme chega e começa a trabalhar nele. |
+| 20h00 às 20h15 | Daily | Cada pessoa diz o que fez, o que vai fazer, o que a bloqueia e quem pode ajudar. O tech lead lembra o objetivo da noite (`03-cronograma.md`), os cartões em "Pronto para começar" e os bloqueios da noite anterior. |
+| 20h15 às 20h30 | Intervalo | Pausa. |
+| 20h30 às 21h30 | Desenvolvimento | Cada pessoa trabalha nos cartões do seu cargo, com integração contínua entre front, contrato e serviços. Bloqueio visível no Trello (comentário) assim que aparecer, para o time e o tech lead poderem atuar ainda na noite. |
+| 21h30 às 22h00 | Revisão da noite | Atualizar colunas. Dizer o que entrou em `develop`, se houve release para `main`, ou o que ficou em PR aberto. Registrar o próximo passo objetivo de cada cartão inacabado. O tech lead anota o estado em relação ao marco mais próximo. |
 
-- Lembrar o objetivo da noite (`03-cronograma.md`).
-- Mostrar os cartões em "Pronto para começar".
-- Expor bloqueios deixados na noite anterior.
+Na sala, a referência é o tech lead (Adriano). Os consultores, que são os professores do curso, podem ser procurados fora da aula, para dúvidas e sugestões.
 
-### Trabalho
+### Dar vazão juntos
 
-- Cada pessoa trabalha nos cartões do seu cargo, com integração contínua entre front, contrato e serviços.
-- Bloqueio visível no Trello (comentário) assim que aparecer, para o professor e o tech lead poderem atuar ainda na noite.
+A entrega é do time: um marco só está pronto quando o produto do time funciona, não quando "o meu cartão" está pronto. Para o trabalho circular:
 
-### Encerramento (cerca de 10 minutos)
+- Antes de puxar um cartão novo, olhar "Em revisão" e revisar o PR de um colega. PR parado é trabalho parado.
+- Ajudar quem travou: sentar ao lado, explicar o contrato, compartilhar um trecho de código. O cartão puxado é o que destrava o time.
+- Frontend e backend combinam o contrato (rota e campos) antes de construir.
+- O QA testa assim que algo responde, e quem desenvolve corrige primeiro os defeitos apontados.
+- Manter o board atualizado e comentar o bloqueio, para os outros verem onde ajudar.
+- Dizer na daily o que está te bloqueando e quem você pode ajudar.
 
-- Atualizar colunas.
-- Dizer o que entrou em `develop`, se houve release para `main`, ou o que ficou em PR aberto.
-- Registrar o próximo passo objetivo de cada cartão inacabado.
-- O professor anota o estado em relação ao marco mais próximo.
-
-Na síntese (27 a 29 jan), a abertura e o encerramento se voltam para o roteiro da demonstração e para o pacote de evidências.
+Na síntese (27 a 29 jan), a daily e a revisão da noite se voltam para o roteiro da demonstração e para o pacote de evidências.
 
 ## Definition of Done do projeto
 
