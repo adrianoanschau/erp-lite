@@ -77,9 +77,11 @@
       <p>
         <code>field</code> só aparece quando a falha é de um campo. Códigos
         usados nesta versão: <code>validation</code>,
-        <code>invalid_credentials</code>, <code>invalid_token</code>,
-        <code>invalid_json</code>, <code>not_found</code>,
-        <code>insufficient_stock</code>, <code>payment_failed</code>.
+        <code>invalid_credentials</code>, <code>unauthorized</code>,
+        <code>invalid_token</code>, <code>invalid_json</code>,
+        <code>not_found</code>, <code>insufficient_stock</code>,
+        <code>payment_failed</code>. Sem Bearer válido nas rotas protegidas:
+        401 <code>unauthorized</code>.
       </p>
 
       <h2>Auth</h2>

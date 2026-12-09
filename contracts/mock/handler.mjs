@@ -27,7 +27,34 @@ const lists = {
 
 const TOKEN = "mock-access-token"
 
-export function handleMock(method, urlString, rawBody) {
+function isPublicRoute(verb, path) {
+  if (verb === "OPTIONS") return true
+  if (verb === "POST" && path === "/auth/login") return true
+  // Consulta e uso do link de primeiro acesso (não confundir com POST /auth/invitations)
+  if (
+    (verb === "GET" || verb === "POST") &&
+    path.startsWith("/auth/invitations/") &&
+    path.length > "/auth/invitations/".length
+  ) {
+    return true
+  }
+  return false
+}
+
+function readBearer(headers = {}) {
+  const raw = headers.authorization ?? headers.Authorization
+  if (typeof raw !== "string") return null
+  const match = raw.match(/^Bearer\s+(.+)$/i)
+  return match ? match[1].trim() : null
+}
+
+function requireSession(headers) {
+  const token = readBearer(headers)
+  if (token === TOKEN) return null
+  return fail(401, "unauthorized", "Informe um token válido.")
+}
+
+export function handleMock(method, urlString, rawBody, headers = {}) {
   const url = new URL(urlString, "http://localhost")
   const path = url.pathname.replace(/\/$/, "") || "/"
   const verb = method.toUpperCase()
@@ -48,12 +75,6 @@ export function handleMock(method, urlString, rawBody) {
   if (verb === "POST" && path === "/auth/login") {
     return login(body)
   }
-  if (verb === "POST" && path === "/auth/logout") {
-    return { status: 204, body: null }
-  }
-  if (verb === "GET" && path === "/auth/me") {
-    return { status: 200, body: me }
-  }
   if (verb === "GET" && path.startsWith("/auth/invitations/")) {
     const token = decodeURIComponent(path.slice("/auth/invitations/".length))
     if (token === "convite-valido") {
@@ -73,6 +94,18 @@ export function handleMock(method, urlString, rawBody) {
       return fail(400, "validation", "Informe a senha.", { field: "password" })
     }
     return { status: 204, body: null }
+  }
+
+  if (!isPublicRoute(verb, path)) {
+    const denied = requireSession(headers)
+    if (denied) return denied
+  }
+
+  if (verb === "POST" && path === "/auth/logout") {
+    return { status: 204, body: null }
+  }
+  if (verb === "GET" && path === "/auth/me") {
+    return { status: 200, body: me }
   }
   if (verb === "POST" && path === "/auth/invitations") {
     return {
