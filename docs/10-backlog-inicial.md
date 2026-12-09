@@ -14,11 +14,11 @@ O gerente de projetos publica `contracts/api.html`, com exemplos, e a API estát
 
 Critérios de aceite:
 
-- [ ] O HTML descreve as operações de `auth`, `customers`, `products`, `suppliers`, `stocks`, `stock-movements`, `orders` e `receivables`, com exemplo de pedido e de resposta.
-- [ ] A API estática responde esses mesmos caminhos com JSON.
-- [ ] Esquemas de request, response e erro estão definidos.
-- [ ] O esquema de autenticação das rotas protegidas está documentado.
-- [ ] Os dois arquivos estão no repositório combinado e são a referência citada nos cartões.
+- [x] O HTML descreve as operações de `auth`, `customers`, `products`, `suppliers`, `stocks`, `stock-movements`, `orders` e `receivables`, com exemplo de pedido e de resposta.
+- [x] A API estática responde esses mesmos caminhos com JSON.
+- [x] Esquemas de request, response e erro estão definidos.
+- [x] O esquema de autenticação das rotas protegidas está documentado.
+- [x] Os dois arquivos estão no repositório combinado e são a referência citada nos cartões.
 
 ### C2 · Subir cada serviço com dados falsos
 
