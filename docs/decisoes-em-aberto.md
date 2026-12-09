@@ -9,7 +9,7 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
 - Estado: **fechada** em 03/12/2026.
 - Decisão: a turma tem 10 alunos. O professor separa a turma em equipes, todas em um único projeto (um ERP, um contrato, um produto).
 - Histórico: as opções em estudo eram A (duas equipes, cada uma com um ERP independente) e B (a turma toda como equipe única, sem divisão). As duas foram superadas por esta decisão. Ver `05-equipes-e-cargos.md`.
-- O que permanece em aberto: o recorte interno (quantas equipes e qual frente cada uma assume), no item 13.
+- O recorte interno das cadeiras fechou no item 13 em 08/12/2026. A linguagem de cada serviço permanece no item 9.
 
 ## 2. Uso das noites da UC15
 
@@ -23,7 +23,7 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
 
 - Estado: **fechada** em 03/12/2026.
 - Decisão: 10 alunos. Sem nomes neste conjunto de documentos.
-- Ajuste em 04/12/2026: os nomes fecharam por frente, no item 13. Frontend: Guilherme, Ana Júlia, Carol e Bruno. Backend: Rodrigo, Levi, Ana Carolina, Arthur e Luisa. QA: Giovana. A frase anterior fica como histórico.
+- Ajuste em 04/12/2026: os nomes fecharam por frente, no item 13. Frontend: Guilherme, Ana Júlia, Carol e Bruno. Backend: Rodrigo, Levi, Ana Carolina, Arthur e Luisa. QA: Giovana. A frase anterior fica como histórico. Em 08/12/2026 as cadeiras internas fecharam no item 13; na alocação o nome da frente de estoque e financeiro ficou Carolini.
 - Impacto já absorvido: a opção A (dois ERPs) não se aplica. Os cargos necessários são cobertos uma vez, no projeto. Ver item 1.
 - Arquivo atualizado: `05-equipes-e-cargos.md`.
 
@@ -87,7 +87,7 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
 - Ajuste em 04/12/2026: a linguagem do cliente fechou em TypeScript. O Tailwind do cliente passou para a versão 4. Este item continua só sobre os microsserviços.
 - Ajuste em 04/12/2026: cada serviço, inclusive o `api-gateway`, precisa de testes unitários com boa cobertura das próprias regras. A ferramenta acompanha a linguagem do serviço. Quem escreve é o dev do serviço. O QA permanece no fluxo. Sem percentual fixo.
 - Insumo: pergunta 9 do formulário de preferências.
-- Como fecha: na alocação de cargos e no recorte das equipes (item 13), registrado em `04-arquitetura.md` (quem fica com qual serviço).
+- Como fecha: cada aluno de backend escolhe a linguagem do próprio serviço (Java, Python, Node ou PHP). Registrar em `04-arquitetura.md` (serviço · pessoa · linguagem). A cadeira de cada serviço já fechou no item 13.
 
 ## 10. Carga oficial da UC17 versus carga agendada
 
@@ -112,14 +112,19 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
 
 ## 13. Recorte das equipes
 
-- Estado: **em aberto**.
-- O que já está fechado: 10 alunos, equipes, um único projeto (item 1). A referência e as saídas estão em `11-cenarios-de-montagem.md`.
-- O que falta decidir: qual cadeira de cliente fica com cada pessoa do frontend, qual serviço fica com cada pessoa do backend, e a linguagem de cada serviço (item 9). UX e banco já fecharam sem aluno.
+- Estado: **fechada** em 08/12/2026.
+- Decisão: mapa sem aluno em UX, tech lead e banco (linha "sem aluno" de `11-cenarios-de-montagem.md`). Quatro no cliente, um aluno por serviço, QA com aluno. Adriano acumula tech lead, gerente de projetos, DBA e gateway.
+- Cadeiras de 08/12/2026:
+  - Frontend: Ana Júlia em cadastros · Carolini em estoque e financeiro · Bruno em pedido · Guilherme em casca.
+  - Backend: Arthur em `identity` · Ana Carolina em `registry` · Rodrigo em `inventory` · Luisa em `sales` · Levi em `finance`.
+  - QA: Giovana.
+- O que já estava fechado: 10 alunos, equipes, um único projeto (item 1). UX e banco sem aluno. Tech lead com o Adriano.
 - Ajuste em 04/12/2026: o cliente fica com 4 alunos. A enquete deu 4 em backend, 4 em frontend e 2 em qualquer. O motivo é o ritmo da turma e as idas e vindas do QA. As quatro cadeiras de cliente são cadastros, estoque e financeiro, pedido, e casca. Não há cadeira de tech lead para aluno: o Adriano acumula o cargo. Os 4 de backend ocupam quatro serviços. Os 2 de "qualquer" fecham o quinto serviço e o QA. A linguagem de cada serviço segue no item 9. No mesmo dia o ritmo do QA foi aceito: plano no começo, teste do que já responde a partir de 16/12, marcos M3, M4 e M5, e reteste até a apresentação. O detalhe está na ficha de `05-equipes-e-cargos.md`.
 - Ajuste em 04/12/2026, ainda no mesmo dia: uma das pessoas que marcaram "qualquer" mudou para backend. A enquete fica 5 em backend, 4 em frontend e 1 em qualquer. Os 5 de backend ocupam os cinco serviços. Os 4 de frontend ocupam as quatro cadeiras de cliente. A pessoa que permanece em "qualquer" fica no QA.
-- Ajuste em 04/12/2026, ainda no mesmo dia: os nomes fecharam. Frontend: Guilherme, Ana Júlia, Carol e Bruno. Backend: Rodrigo, Levi, Ana Carolina, Arthur e Luisa. QA: Giovana. O Adriano acumula tech lead, gerente de projetos, DBA e gateway. A lista está em `05-equipes-e-cargos.md`.
-- Como fecha: conversa de alocação antes de 08/12/2026, com a turma, sem votação. Em 08/12/2026 o resultado é apresentado já definido. A ordem é a do fluxo em `11-cenarios-de-montagem.md`: UX no FigCraft, tech lead, banco, QA, e então as cadeiras de construção. Registrar aqui o cenário e a divisão, e atualizar `05-equipes-e-cargos.md` e o Trello.
-- Histórico: a conversa chegou a estar marcada para 16/12/2026, a noite seguinte à abertura antiga. Em 04/12/2026 o professor passou a definir a alocação com os alunos antes da abertura. No mesmo dia, o board passou a ser organizado na abertura, em 08/12, e 09/12 passou a abrir o desenvolvimento.
+- Ajuste em 04/12/2026, ainda no mesmo dia: os nomes fecharam por frente. Frontend: Guilherme, Ana Júlia, Carol e Bruno. Backend: Rodrigo, Levi, Ana Carolina, Arthur e Luisa. QA: Giovana. Em 08/12/2026 a cadeira interna fechou e o nome da frente de estoque e financeiro ficou Carolini na tabela de alocação.
+- O que permanece em aberto: a linguagem de cada microsserviço (item 9).
+- Arquivos atualizados: `05-equipes-e-cargos.md`, `11-cenarios-de-montagem.md`, `AGENTS.md`.
+- Histórico: a conversa chegou a estar marcada para 16/12/2026, a noite seguinte à abertura antiga. Em 04/12/2026 o professor passou a definir a alocação com os alunos antes da abertura. No mesmo dia, o board passou a ser organizado na abertura, em 08/12, e 09/12 passou a abrir o desenvolvimento. Em 08/12/2026 as cadeiras fecharam na abertura.
 
 ## 14. Tech lead sem pretendente
 
@@ -211,6 +216,6 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
 
 Em 03/12/2026 fecharam os itens 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12 e 18, e as disponibilidades 14, 15 e 16. O item 16 foi absorvido pelo item 5. O item 10 foi desconsiderado para este planejamento. O item 11 fechou a forma e, no mesmo dia, o nome: ERP Lite. O item 17 fechou nesse dia: design system e orientações do protótipo. As decisões já tomadas antes desta pasta (tema ERP começando do zero, papel do Adriano como gerente de projetos, arquitetura React + Electron + PWA, microsserviços com OpenAPI e lista de cargos) estão descritas no `README.md` e nos arquivos numerados.
 
-Em 04/12/2026 o item 2 ficou em 19 noites: 8, 9, 10, 16 e 17 dez 2026, e de 12 a 29 jan 2027, de segunda a sexta. O item 12 passou a entregar o contrato como HTML estático com exemplos, mais uma API estática em JSON para o frontend. Cada serviço gera a documentação das próprias rotas no estilo OpenAPI. No mesmo dia a versão 1 e o board ficaram prontos antes da abertura. A apresentação do contrato e a organização do board cabem em 08/12. O desenvolvimento começa em 09/12. No mesmo dia o cliente ficou com 4 alunos e o tech lead ficou com o Adriano. Uma pessoa que tinha marcado "qualquer" mudou para backend: a enquete ficou 5, 4 e 1. Os nomes das frentes fecharam no item 13. A cadeira interna de cada pessoa segue em aberto. Cada serviço, inclusive o gateway, ficou com testes unitários de boa cobertura, escritos por quem desenvolve o serviço. O `api-gateway` ficou com o Adriano. O Electron entra em 15/01 como pacote de desenvolvimento e em 20/01 como instalador, na cadeira de casca.
+Em 04/12/2026 o item 2 ficou em 19 noites: 8, 9, 10, 16 e 17 dez 2026, e de 12 a 29 jan 2027, de segunda a sexta. O item 12 passou a entregar o contrato como HTML estático com exemplos, mais uma API estática em JSON para o frontend. Cada serviço gera a documentação das próprias rotas no estilo OpenAPI. No mesmo dia a versão 1 e o board ficaram prontos antes da abertura. A apresentação do contrato e a organização do board cabem em 08/12. O desenvolvimento começa em 09/12. No mesmo dia o cliente ficou com 4 alunos e o tech lead ficou com o Adriano. Uma pessoa que tinha marcado "qualquer" mudou para backend: a enquete ficou 5, 4 e 1. Os nomes das frentes fecharam no item 13. A cadeira interna de cada pessoa ficou para a abertura. Cada serviço, inclusive o gateway, ficou com testes unitários de boa cobertura, escritos por quem desenvolve o serviço. O `api-gateway` ficou com o Adriano. O Electron entra em 15/01 como pacote de desenvolvimento e em 20/01 como instalador, na cadeira de casca.
 
-Em 08/12/2026 o ruleset `protect develop` ficou ativo, com a mesma proteção da `main`. A tarefa T7 fechou. No mesmo dia a tarefa T6 fechou: os documentos de planejamento estão em `docs/`, o `AGENTS.md` está na raiz e o `README.md` do repositório aponta para `docs/`.
+Em 08/12/2026 o ruleset `protect develop` ficou ativo, com a mesma proteção da `main`. A tarefa T7 fechou. No mesmo dia a tarefa T6 fechou: os documentos de planejamento estão em `docs/`, o `AGENTS.md` está na raiz e o `README.md` do repositório aponta para `docs/`. No mesmo dia o item 13 fechou as cadeiras: Ana Júlia em cadastros, Carolini em estoque e financeiro, Bruno em pedido, Guilherme em casca; Arthur em `identity`, Ana Carolina em `registry`, Rodrigo em `inventory`, Luisa em `sales`, Levi em `finance`; Giovana no QA. A linguagem de cada serviço continua no item 9.

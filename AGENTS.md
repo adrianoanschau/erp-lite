@@ -45,7 +45,7 @@ Quando uma decisão for tomada:
 - Texto em pt-BR, objetivo, com orientação direta.
 - Use "·" como separador. Não use travessão nem traço médio. Hífen ASCII (`-`) pode aparecer em identificadores, nomes de arquivo e em tabelas Markdown.
 - Não use as formulações "não vale nota", "se sobrar tempo", "faça sozinho", "em dupla" ou "em grupo", nem proponha votações.
-- A formação está fechada: equipes em um único projeto, com 10 alunos. Em 04/12/2026 o formato fechou em 4 no cliente, um aluno por serviço, QA com aluno e tech lead com o Adriano. No mesmo dia os nomes fecharam: Guilherme, Ana Júlia, Carol e Bruno no frontend; Rodrigo, Levi, Ana Carolina, Arthur e Luisa no backend; Giovana no QA. O Adriano acumula tech lead, gerente de projetos, DBA e gateway. A cadeira interna de cada pessoa e a linguagem de cada serviço seguem em aberto. Em 08/12/2026 o resultado é apresentado já definido.
+- A formação está fechada: equipes em um único projeto, com 10 alunos. Em 04/12/2026 o formato fechou em 4 no cliente, um aluno por serviço, QA com aluno e tech lead com o Adriano. No mesmo dia os nomes fecharam por frente. Em 08/12/2026 as cadeiras fecharam: Ana Júlia em cadastros, Carolini em estoque e financeiro, Bruno em pedido, Guilherme em casca; Arthur em `identity`, Ana Carolina em `registry`, Rodrigo em `inventory`, Luisa em `sales`, Levi em `finance`; Giovana no QA. O Adriano acumula tech lead, gerente de projetos, DBA e gateway. A linguagem de cada serviço segue em aberto.
 - Identificadores de código, serviços, branches, repositórios, campos de API e nomes de arquivo de código ficam em inglês (`identity-service`, `contracts/api.html`, `feature/add-customer`). Explicações permanecem em pt-BR.
 - Datas e horários no fuso America/Sao_Paulo. Horário das noites: 19:00 às 22:00.
 - Em material que for para o aluno, evite os termos "indicador", "menção" e "marcas formativas". Esses termos cabem nos documentos do professor (este conjunto, em especial `docs/02-plano-de-curso-uc17.md` e `docs/09-avaliacao.md`).
@@ -61,7 +61,7 @@ Quando uma decisão for tomada:
 | `docs/03-cronograma.md` | Calendário das 19 noites, de 08/12/2026 a 29/01/2027. |
 | `docs/04-arquitetura.md` | Decisões e recomendações técnicas. |
 | `docs/05-equipes-e-cargos.md` e `docs/06-formulario-preferencias.md` | Formação e cargos. |
-| `docs/11-cenarios-de-montagem.md` | Montagem de referência e o que falta para fechar as cadeiras. |
+| `docs/11-cenarios-de-montagem.md` | Montagem de referência e alocação fechada em 08/12/2026. |
 | `docs/07-trello.md` e `docs/10-backlog-inicial.md` | Organização do trabalho e histórias. |
 | `docs/08-processo-de-trabalho.md` | GitHub, rituais e DoD do projeto. |
 | `docs/09-avaliacao.md` | Rúbrica. |

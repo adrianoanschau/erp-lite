@@ -1,6 +1,6 @@
 # 11 · Cenários de montagem
 
-Referência para a alocação apresentada em 08/12/2026. Um único ERP, 10 alunos, equipes no mesmo contrato. Em 04/12/2026 o mapa escolhido é o da linha "sem aluno" na leitura rápida abaixo: quatro no cliente, um por serviço, QA com aluno e tech lead com o Adriano. Os nomes das frentes fecharam em 04/12/2026 e estão no item 13 de `decisoes-em-aberto.md` e em `05-equipes-e-cargos.md`.
+Referência para a alocação apresentada em 08/12/2026. Um único ERP, 10 alunos, equipes no mesmo contrato. Em 04/12/2026 o mapa escolhido é o da linha "sem aluno" na leitura rápida abaixo: quatro no cliente, um por serviço, QA com aluno e tech lead com o Adriano. Em 08/12/2026 as cadeiras fecharam e estão no item 13 de `decisoes-em-aberto.md` e na tabela de alocação de `05-equipes-e-cargos.md`.
 
 ## Capacidades já disponíveis
 
@@ -200,6 +200,22 @@ Duas cadeiras transversais vazias produzem a mesma malha de construção: um alu
 
 Equipes nesse miolo: Cadastros (identidade, cadastros de API e telas de cadastro, mais a UX se ela for a décima cadeira), Operação (estoque, vendas, financeiro e as telas desses módulos) e Base (casca, QA e a transversal que sobrou).
 
-## Como escolher até 08/12/2026
+## Alocação fechada em 08/12/2026
 
-UX, tech lead e banco já estão respondidos. Em 04/12/2026 a resposta do tech lead foi "não", para caberem 4 alunos no cliente. No mesmo dia a enquete fechou em 5 no backend, 4 no frontend e 1 em qualquer, e os nomes fecharam: Guilherme, Ana Júlia, Carol e Bruno no frontend; Rodrigo, Levi, Ana Carolina, Arthur e Luisa no backend; Giovana no QA. O Adriano acumula tech lead, gerente de projetos, DBA e gateway. Falta repartir as cadeiras de cliente e os serviços dentro de cada frente, e a linguagem de cada serviço. Registrar isso no item 13 de `decisoes-em-aberto.md` e em `05-equipes-e-cargos.md`.
+UX, tech lead e banco responderam "não". Em 04/12/2026 a resposta do tech lead foi "não", para caberem 4 alunos no cliente. No mesmo dia a enquete fechou em 5 no backend, 4 no frontend e 1 em qualquer, e os nomes fecharam por frente. Em 08/12/2026 as cadeiras fecharam:
+
+| Cadeira | Pessoa |
+|---|---|
+| Cadastros (cliente) | Ana Júlia |
+| Estoque e financeiro (cliente) | Carolini |
+| Pedido (cliente) | Bruno |
+| Casca (cliente, Electron e PWA) | Guilherme |
+| `identity-service` | Arthur |
+| `registry-service` | Ana Carolina |
+| `inventory-service` | Rodrigo |
+| `sales-service` | Luisa |
+| `finance-service` | Levi |
+| QA | Giovana |
+| Tech lead, gerente de projetos, DBA e gateway | Adriano |
+
+A linguagem de cada serviço permanece no item 9 de `decisoes-em-aberto.md`. A tabela canônica está em `05-equipes-e-cargos.md`.

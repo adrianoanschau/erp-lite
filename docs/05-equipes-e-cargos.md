@@ -8,16 +8,32 @@ As opções que estavam em estudo ficaram superadas nessa data: a opção A (dua
 
 O formato das cadeiras fechou em 04/12/2026. O cliente fica com 4 alunos: cadastros, estoque e financeiro, pedido, e casca. Há um aluno por serviço (`identity`, `registry`, `inventory`, `sales`, `finance`) e um aluno no QA. O Adriano acumula o tech lead, o papel de DBA e o `api-gateway`. A casca acumula o Electron e a PWA.
 
-Os nomes fecharam no mesmo dia e são apresentados em 08/12/2026. Sem votação.
+Os nomes fecharam em 04/12/2026. As cadeiras internas fecharam em 08/12/2026. Sem votação.
 
 | Frente | Pessoas |
 |---|---|
-| Frontend | Guilherme, Ana Júlia, Carol, Bruno |
+| Frontend | Guilherme, Ana Júlia, Carolini, Bruno |
 | Backend | Rodrigo, Levi, Ana Carolina, Arthur, Luisa |
 | QA | Giovana |
 | Tech lead, gerente de projetos, DBA e gateway | Adriano |
 
-A frente de cada pessoa está fechada. Ainda falta dizer qual cadeira de cliente fica com cada pessoa do frontend, qual serviço fica com cada pessoa do backend, e a linguagem de cada serviço.
+### Alocação por cadeira (08/12/2026)
+
+| Frente | Cadeira | Pessoa |
+|---|---|---|
+| Frontend | Cadastros (login e telas de clientes, produtos e fornecedores) | Ana Júlia |
+| Frontend | Estoque e financeiro | Carolini |
+| Frontend | Pedido | Bruno |
+| Frontend | Casca (navegação, Electron e PWA) | Guilherme |
+| Backend | `identity-service` | Arthur |
+| Backend | `registry-service` | Ana Carolina |
+| Backend | `inventory-service` | Rodrigo |
+| Backend | `sales-service` | Luisa |
+| Backend | `finance-service` | Levi |
+| QA | Plano de teste, execução nos marcos e evidências | Giovana |
+| Transversal | Tech lead, gerente de projetos, DBA e `api-gateway` | Adriano |
+
+A linguagem de cada microsserviço segue em aberto no item 9 de `decisoes-em-aberto.md`.
 
 ### O que essa formação significa
 
