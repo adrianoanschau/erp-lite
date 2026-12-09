@@ -89,4 +89,4 @@ Um cargo em acúmulo é avaliado nos entregáveis de cada papel assumido, com o 
 
 ## Feedback
 
-A avaliação é processual. Nas noites de marco, o professor devolve um recado curto por frente (o que já atende, o que ainda está parcial) e, quando necessário, um recado individual ligado ao cargo. Esse retorno cabe no encerramento da noite ou em comentário no Trello. Não substitua a rúbrica por nota numérica.
+A avaliação é processual. Nas noites de marco, o professor devolve um recado curto por frente (o que já atende, o que ainda está parcial) e, quando necessário, um recado individual ligado ao cargo. Esse retorno cabe na revisão da noite (21h30 às 22h00, a partir de 09/12/2026) ou em comentário no Trello. Não substitua a rúbrica por nota numérica.

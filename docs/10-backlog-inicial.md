@@ -385,9 +385,9 @@ Critérios de aceite:
 
 ### T8 · Dar acesso de escrita aos alunos no repositório
 
-Em 08/12/2026, além do Adriano (admin), três contas têm escrita: `RodrigoGenevro`, `giovanaganzerdeleon` e `tusterman11`. As correspondências óbvias são Rodrigo (`RodrigoGenevro`) e Giovana (`giovanaganzerdeleon`). `tusterman11` não identifica o aluno pelo nome.
+Em 09/12/2026, além do Adriano (admin), três contas têm escrita: `RodrigoGenevro` (Rodrigo), `giovanaganzerdeleon` (Giovana) e `tusterman11` (Guilherme). Os outros 7 alunos foram convidados e só precisam aceitar o convite.
 
 Critérios de aceite:
 
 - [ ] Os 10 alunos têm acesso de escrita no repositório.
-- [ ] A conta `tusterman11` fica associada ao aluno que a usa. Os alunos sem conta de escrita identificada são Guilherme, Ana Júlia, Carol, Bruno, Levi, Ana Carolina, Arthur e Luisa, e um deles pode ser o dono de `tusterman11`. Assim, sete dos 10 alunos ainda precisam de acesso de escrita.
+- [ ] Os 7 alunos convidados aceitam o convite e passam a ter escrita: Ana Júlia, Carolini, Bruno, Levi, Ana Carolina, Arthur e Luisa.

@@ -56,6 +56,7 @@ Quando uma decisão for tomada:
 |---|---|
 | `docs/README.md` | Visão geral e índice. |
 | `AGENTS.md` | Este arquivo, na raiz do repositório. Contexto para agentes. |
+| `docs/00-cliente-rede-pedrini.md` | Briefing do cliente fictício: a Rede Pedrini Supermercados & Atacado, as unidades e os usuários do dia a dia. |
 | `docs/01-visao-do-projeto.md` | Escopo e definição de pronto. |
 | `docs/02-plano-de-curso-uc17.md` | Fonte dos dados oficiais da UC e da ligação com os indicadores. |
 | `docs/03-cronograma.md` | Calendário das 19 noites, de 08/12/2026 a 29/01/2027. |
@@ -66,6 +67,7 @@ Quando uma decisão for tomada:
 | `docs/08-processo-de-trabalho.md` | GitHub, rituais e DoD do projeto. |
 | `docs/09-avaliacao.md` | Rúbrica. |
 | `docs/12-design-system.md` | Design system do ERP, aceito em 03/12/2026: tokens, componentes e mapa do que o dev do cliente mantém. |
+| `docs/frentes/` | `13-frentes-do-time.md` (índice) e um guia por frente: quatro cadeiras de frontend, cinco serviços de backend e o QA (`frente-*.md`). |
 | `docs/decisoes-em-aberto.md` | Pendências. |
 
 Não renomeie esses arquivos sem necessidade. Se criar um arquivo novo, acrescente-o ao índice do `docs/README.md` e explique o propósito aqui.

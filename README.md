@@ -4,7 +4,7 @@ Monorepo do projeto integrador. O cliente React, em TypeScript, já sobe e já c
 
 ## Planejamento
 
-Os documentos da fase 2 estão em [`docs/`](docs/README.md). O contexto para o Cursor está em [`AGENTS.md`](AGENTS.md).
+Os documentos da fase 2 estão em [`docs/`](docs/README.md). O briefing do cliente está em [`docs/00-cliente-rede-pedrini.md`](docs/00-cliente-rede-pedrini.md) e os guias de cada frente em [`docs/frentes/`](docs/frentes/13-frentes-do-time.md). O contexto para o Cursor está em [`AGENTS.md`](AGENTS.md).
 
 ## Commits
 

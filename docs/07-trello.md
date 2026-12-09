@@ -78,11 +78,15 @@ O professor pode enxugar o modelo depois de algumas noites, mas não retire crit
 
 O DoD do **projeto** (fluxo completo, Electron, PWA, síntese) está em `08-processo-de-trabalho.md`. Não confunda os dois.
 
-## Ritual do professor no board
+## Ritual do tech lead no board
 
 - Antes da noite: mover para "Pronto para começar" só o que passou no DoR e cabe nas 3 h, alinhado ao objetivo da noite em `03-cronograma.md`.
-- Abertura da noite: lembrar o recorte do dia e os cartões priorizados.
-- Encerramento da noite: atualizar colunas, registrar bloqueios em comentário e, se um cartão não terminou, deixar explícito o que falta (não apagar o aceite).
+- 19h00 às 20h00, chegada e trabalho no cartão: acompanhar quem chega e pega o seu cartão.
+- 20h00 às 20h15, daily: lembrar o recorte do dia e os cartões priorizados. Cada pessoa diz o que fez, o que vai fazer, o que a bloqueia e quem pode ajudar.
+- 21h30 às 22h00, revisão da noite: atualizar colunas, registrar bloqueios em comentário e, se um cartão não terminou, deixar explícito o que falta (não apagar o aceite). Ver o estado do marco mais próximo.
+- Dar vazão: antes de puxar um cartão novo, revisar um PR de colega em "Em revisão". A entrega é do time.
+
+A partir de 09/12/2026 vale esse ritmo (em 08/12 foi o kickoff). Na sala, a referência é o tech lead.
 
 ## Backlog inicial em épicos
 

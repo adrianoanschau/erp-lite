@@ -28,7 +28,7 @@ Nenhuma destas noites coincide com aula da UC13. A UC13 ocupa 4, 7, 11, 14, 15 e
 
 | Noite | Data | Dia | Objetivo da noite |
 |---|---|---|---|
-| 2 | 09/12/2026 | quarta | O monorepo, as aplicações e o cliente React já estão prontos, com o apontamento para a API estática configurado. A noite começa nas telas: acesso, primeiro acesso e Início, consumindo essa API. |
+| 2 | 09/12/2026 | quarta | O monorepo, as aplicações e o cliente React já estão prontos, com o apontamento para a API estática configurado. No frontend, cada pessoa de desenvolvimento começa a primeira tela da sua cadeira, contra a API estática (`contracts/mock`): casca (login, primeiro acesso, Início e o menu com as rotas dos módulos vazias), cadastros (lista de clientes e lista de produtos), estoque e financeiro (saldo de estoque e lista de contas a receber), pedido (lista de pedidos). Para não depender da casca, quem cuida dela abre cedo um PR só com o layout e as rotas. As outras pessoas montam as telas como páginas próprias e as encaixam na rota quando esse PR for mesclado. |
 | 3 | 10/12/2026 | quinta | Autenticação: contrato, primeiro fluxo de login e rotas protegidas no cliente. Avançar a modelagem dos cadastros. |
 | 4 | 16/12/2026 | quarta | Cadastros de clientes, produtos e fornecedores (API e telas). Alinhar o protótipo às telas que entrarem em construção. |
 | 5 | 17/12/2026 | quinta | Estoque: saldo, entrada e regra de saldo insuficiente. Integrar no cliente o cadastro que estiver utilizável. |
