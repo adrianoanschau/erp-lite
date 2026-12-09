@@ -118,6 +118,10 @@ export function handleMock(method, urlString, rawBody, headers = {}) {
     }
   }
 
+  if (verb === "POST" && path === "/orders") {
+    return createOrder(body)
+  }
+
   if (verb === "POST" && /^\/orders\/[^/]+\/confirm$/.test(path)) {
     const id = path.split("/")[2]
     if (id === "sem-saldo") {
@@ -191,6 +195,61 @@ function login(body) {
     }
   }
   return fail(401, "invalid_credentials", "E-mail ou senha não confere.")
+}
+
+function createOrder(body) {
+  if (!body?.customerId) {
+    return fail(400, "validation", "Informe o cliente.", {
+      field: "customerId",
+    })
+  }
+  if (!Array.isArray(body.items) || body.items.length === 0) {
+    return fail(400, "validation", "Informe os itens.", { field: "items" })
+  }
+
+  const items = []
+  for (const raw of body.items) {
+    if (!raw?.productId) {
+      return fail(400, "validation", "Informe o produto.", {
+        field: "productId",
+      })
+    }
+    if (raw.quantity == null || raw.quantity === "") {
+      return fail(400, "validation", "Informe a quantidade.", {
+        field: "quantity",
+      })
+    }
+    const quantity = Number(raw.quantity)
+    if (!Number.isFinite(quantity) || quantity <= 0) {
+      return fail(400, "validation", "Informe a quantidade.", {
+        field: "quantity",
+      })
+    }
+    const product = products.find((item) => item.id === raw.productId)
+    const unitPrice =
+      raw.unitPrice != null ? Number(raw.unitPrice) : (product?.price ?? 0)
+    const total = Number((unitPrice * quantity).toFixed(2))
+    items.push({
+      productId: raw.productId,
+      quantity,
+      unitPrice,
+      total,
+    })
+  }
+
+  const total = Number(
+    items.reduce((sum, item) => sum + item.total, 0).toFixed(2),
+  )
+  return {
+    status: 201,
+    body: {
+      id: "ord_new",
+      customerId: body.customerId,
+      status: "draft",
+      total,
+      items,
+    },
+  }
 }
 
 function findItem(path) {
