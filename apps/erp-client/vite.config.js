@@ -40,7 +40,7 @@ function mockApi() {
           return
         }
         const rawBody = await readBody(req)
-        const result = handleMock(req.method, req.url, rawBody)
+        const result = handleMock(req.method, req.url, rawBody, req.headers)
         res.statusCode = result.status
         if (result.body == null) {
           res.end()
