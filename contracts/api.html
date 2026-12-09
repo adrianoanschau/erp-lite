@@ -30,6 +30,10 @@
         font-size: 22px;
         margin: 32px 0 8px;
       }
+      h3 {
+        font-size: 17px;
+        margin: 20px 0 6px;
+      }
       p,
       li {
         color: #374151;
@@ -51,42 +55,78 @@
         min-width: 64px;
         font-weight: 600;
       }
+      .muted {
+        color: #6b7280;
+        font-size: 14px;
+      }
     </style>
   </head>
   <body>
     <main>
       <h1>ERP Lite · contrato v1</h1>
       <p>
-        Versão apresentada na abertura. Identificadores em inglês. Valores de
+        Versão publicada no repositório
+        <code>adrianoanschau/erp-lite</code>, pasta
+        <code>contracts/</code>. Identificadores em inglês. Valores de
         situação: <code>active</code>, <code>inactive</code>,
         <code>draft</code>, <code>confirmed</code>, <code>open</code>,
         <code>paid</code>, <code>in</code>, <code>out</code>. Preço e total são
         números em reais.
       </p>
       <p>
-        Rotas protegidas pedem <code>Authorization: Bearer</code>. Sem token
-        válido a resposta é 401. O cliente chama estes caminhos. Enquanto o
-        serviço não existe, a API estática em
-        <code>contracts/mock</code> responde os exemplos. Ela não grava.
+        O cliente chama estes caminhos. Enquanto o serviço não existe, a API
+        estática em <code>contracts/mock</code> responde os mesmos caminhos com
+        JSON. Ela não grava.
       </p>
-      <p>Erro no mesmo formato em todas as rotas:</p>
+
+      <h2>Autenticação</h2>
+      <p>
+        Rotas protegidas pedem
+        <code>Authorization: Bearer &lt;accessToken&gt;</code>. Sem token
+        válido a resposta é 401 <code>unauthorized</code>.
+      </p>
+      <p>Públicas (sem Bearer):</p>
+      <ul>
+        <li><code>POST /auth/login</code></li>
+        <li><code>GET /auth/invitations/{token}</code></li>
+        <li><code>POST /auth/invitations/{token}</code></li>
+      </ul>
+      <p>
+        Demais rotas desta versão são protegidas, inclusive
+        <code>GET /auth/me</code>, <code>POST /auth/logout</code> e
+        <code>POST /auth/invitations</code>.
+      </p>
+      <p class="muted">
+        Cabeçalho de exemplo:
+        <code>Authorization: Bearer mock-access-token</code> (só na API
+        estática).
+      </p>
+
+      <h2>Erro</h2>
+      <p>Todas as falhas usam o mesmo esquema:</p>
       <pre>
 {
-  "error": { "code": "validation", "message": "Informe o nome.", "field": "name" }
+  "error": {
+    "code": "validation",
+    "message": "Informe o nome.",
+    "field": "name"
+  }
 }</pre>
       <p>
         <code>field</code> só aparece quando a falha é de um campo. Códigos
-        usados nesta versão: <code>validation</code>,
+        desta versão: <code>validation</code>,
         <code>invalid_credentials</code>, <code>unauthorized</code>,
         <code>invalid_token</code>, <code>invalid_json</code>,
         <code>not_found</code>, <code>insufficient_stock</code>,
-        <code>payment_failed</code>. Sem Bearer válido nas rotas protegidas:
-        401 <code>unauthorized</code>.
+        <code>payment_failed</code>.
       </p>
 
       <h2>Auth</h2>
-      <p><span class="tag">POST</span> <code>/auth/login</code></p>
+
+      <h3><span class="tag">POST</span> <code>/auth/login</code> · pública</h3>
+      <p>Pedido:</p>
       <pre>{ "email": "maria@comercio.local", "password": "uma-senha" }</pre>
+      <p>Resposta 200:</p>
       <pre>{ "accessToken": "mock-access-token", "tokenType": "Bearer" }</pre>
       <p>
         Credencial inválida: 401 <code>invalid_credentials</code>. Na API
@@ -94,55 +134,65 @@
         usuário de demonstração: sem senha criada no primeiro acesso, o login é
         recusado.
       </p>
+
+      <h3><span class="tag">GET</span> <code>/auth/me</code> · protegida</h3>
+      <p>Resposta 200:</p>
+      <pre>
+{
+  "id": "usr_maria",
+  "name": "Maria Souza",
+  "email": "maria@comercio.local"
+}</pre>
+
+      <h3><span class="tag">POST</span> <code>/auth/logout</code> · protegida</h3>
+      <p>Resposta 204, sem corpo.</p>
+
+      <h3>
+        <span class="tag">POST</span> <code>/auth/invitations</code> ·
+        protegida
+      </h3>
+      <p>Pedido:</p>
+      <pre>{ "name": "João Lima", "email": "joao@comercio.local" }</pre>
+      <p>Resposta 201:</p>
+      <pre>
+{
+  "name": "João Lima",
+  "email": "joao@comercio.local",
+  "link": "http://localhost:5173/acesso/convite-valido"
+}</pre>
+      <p>Não pede senha. Sem sessão: 401 <code>unauthorized</code>.</p>
+
+      <h3>
+        <span class="tag">GET</span> <code>/auth/invitations/{token}</code> ·
+        pública
+      </h3>
+      <p>Resposta 200 (API estática, token <code>convite-valido</code>):</p>
+      <pre>
+{
+  "valid": true,
+  "name": "João Lima",
+  "email": "joao@comercio.local"
+}</pre>
+      <p>Token inválido: 404 <code>invalid_token</code>.</p>
+
+      <h3>
+        <span class="tag">POST</span> <code>/auth/invitations/{token}</code> ·
+        pública
+      </h3>
+      <p>Pedido:</p>
+      <pre>{ "password": "uma-senha-nova" }</pre>
+      <p>Resposta 204. O token deixa de servir depois desse uso.</p>
+
+      <h2>Clientes · <code>/customers</code></h2>
       <p>
-        <span class="tag">GET</span> <code>/auth/me</code> devolve
-        <code>id</code>, <code>name</code> e <code>email</code>.
-        <span class="tag">POST</span> <code>/auth/logout</code> responde 204.
-      </p>
-      <p>
-        <span class="tag">POST</span> <code>/auth/invitations</code>,
-        autenticado, recebe <code>name</code> e <code>email</code> e devolve o
-        <code>link</code>. Não pede senha.
-      </p>
-      <p>
-        <span class="tag">GET</span> <code>/auth/invitations/{token}</code> diz
-        se o token ainda serve. Na API estática,
-        <code>convite-valido</code> responde 200 e qualquer outro token responde
-        404.
-      </p>
-      <p>
-        <span class="tag">POST</span>
-        <code>/auth/invitations/{token}</code> recebe
-        <code>{ "password": "..." }</code> e responde 204. O token deixa de
-        servir depois desse uso.
+        Campos: <code>id</code>, <code>name</code>, <code>email</code>,
+        <code>document</code>, <code>phone</code>, <code>status</code>
+        (<code>active</code> ou <code>inactive</code>).
       </p>
 
-      <h2>Clientes, produtos e fornecedores</h2>
-      <p>
-        <span class="tag">GET</span> <code>/customers</code>,
-        <code>/products</code> e <code>/suppliers</code> devolvem
-        <code>{ "items": [ ... ] }</code>.
-      </p>
-      <p>
-        Cliente: <code>id</code>, <code>name</code>, <code>email</code>,
-        <code>document</code>, <code>phone</code>, <code>status</code>.
-      </p>
-      <p>
-        Produto: <code>id</code>, <code>name</code>, <code>sku</code>,
-        <code>price</code>, <code>status</code>.
-      </p>
-      <p>
-        Fornecedor: <code>id</code>, <code>name</code>, <code>email</code>,
-        <code>phone</code>, <code>status</code>.
-      </p>
-      <p>
-        <span class="tag">POST</span> cria. Sem <code>name</code>, a resposta é
-        400. <span class="tag">GET</span> e <span class="tag">PATCH</span> usam
-        <code>/{id}</code>. Inativar é um PATCH com
-        <code>{ "status": "inactive" }</code>.
-      </p>
+      <h3><span class="tag">GET</span> <code>/customers</code></h3>
+      <p>Resposta 200:</p>
       <pre>
-GET /customers
 {
   "items": [
     {
@@ -156,54 +206,254 @@ GET /customers
   ]
 }</pre>
 
-      <h2>Estoque</h2>
+      <h3><span class="tag">POST</span> <code>/customers</code></h3>
+      <p>Pedido:</p>
+      <pre>
+{
+  "name": "Mercado Central",
+  "email": "contato@mercado.local",
+  "document": null,
+  "phone": null
+}</pre>
+      <p>Resposta 201 (exemplo):</p>
+      <pre>
+{
+  "id": "new",
+  "name": "Mercado Central",
+  "email": "contato@mercado.local",
+  "document": null,
+  "phone": null,
+  "status": "active"
+}</pre>
+      <p>Sem <code>name</code>: 400 <code>validation</code>, field
+        <code>name</code>.</p>
+
+      <h3>
+        <span class="tag">GET</span> /
+        <span class="tag">PATCH</span> <code>/customers/{id}</code>
+      </h3>
+      <p>GET devolve o registro. PATCH de exemplo para inativar:</p>
+      <pre>{ "status": "inactive" }</pre>
+      <p>Resposta 200: o registro com os campos atualizados.</p>
+
+      <h2>Produtos · <code>/products</code></h2>
       <p>
-        <span class="tag">GET</span> <code>/stocks</code> devolve
-        <code>productId</code> e <code>quantity</code>. Os exemplos são 120, 40
-        e 15.
+        Campos: <code>id</code>, <code>name</code>, <code>sku</code>,
+        <code>price</code>, <code>status</code>.
       </p>
+      <h3><span class="tag">GET</span> <code>/products</code></h3>
+      <pre>
+{
+  "items": [
+    {
+      "id": "prd_pao",
+      "name": "Pão francês",
+      "sku": "PAO-001",
+      "price": 1.5,
+      "status": "active"
+    }
+  ]
+}</pre>
+      <h3><span class="tag">POST</span> <code>/products</code></h3>
+      <pre>
+{
+  "name": "Queijo 1 kg",
+  "sku": "QUE-001",
+  "price": 32.9
+}</pre>
       <p>
-        <span class="tag">POST</span> <code>/stock-movements</code> recebe
-        <code>type</code> (<code>in</code> ou <code>out</code>),
-        <code>productId</code>, <code>quantity</code> e
-        <code>origin</code> (<code>manual</code>, <code>sale</code> ou
-        <code>purchase</code>). Sem quantidade, 400.
+        Mesmo padrão de GET/PATCH por <code>/{id}</code> e inativação dos
+        clientes.
       </p>
 
-      <h2>Vendas</h2>
+      <h2>Fornecedores · <code>/suppliers</code></h2>
       <p>
-        <span class="tag">GET</span> <code>/orders</code> e
-        <span class="tag">GET</span> <code>/orders/{id}</code>. Pedido:
-        <code>id</code>, <code>customerId</code>, <code>status</code>,
-        <code>total</code>, <code>items</code>. Item: <code>productId</code>,
-        <code>quantity</code>, <code>unitPrice</code>, <code>total</code>.
+        Campos: <code>id</code>, <code>name</code>, <code>email</code>,
+        <code>phone</code>, <code>status</code>.
       </p>
+      <h3><span class="tag">GET</span> <code>/suppliers</code></h3>
+      <pre>
+{
+  "items": [
+    {
+      "id": "sup_moinho",
+      "name": "Moinho Sul",
+      "email": null,
+      "phone": null,
+      "status": "active"
+    }
+  ]
+}</pre>
+      <h3><span class="tag">POST</span> <code>/suppliers</code></h3>
+      <pre>{ "name": "Laticínios Serra", "email": null, "phone": null }</pre>
+      <p>GET/PATCH por <code>/{id}</code> iguais aos cadastros acima.</p>
+
+      <h2>Estoque</h2>
+
+      <h3><span class="tag">GET</span> <code>/stocks</code></h3>
+      <p>Resposta 200 (exemplos 120, 40 e 15):</p>
+      <pre>
+{
+  "items": [
+    { "productId": "prd_pao", "quantity": 120 },
+    { "productId": "prd_cafe", "quantity": 40 },
+    { "productId": "prd_leite", "quantity": 15 }
+  ]
+}</pre>
+
+      <h3><span class="tag">POST</span> <code>/stock-movements</code></h3>
+      <p>Pedido:</p>
+      <pre>
+{
+  "type": "in",
+  "productId": "prd_leite",
+  "quantity": 20,
+  "origin": "purchase"
+}</pre>
+      <p>
+        <code>type</code>: <code>in</code> ou <code>out</code>.
+        <code>origin</code>: <code>manual</code>, <code>sale</code> ou
+        <code>purchase</code>.
+      </p>
+      <p>Resposta 201:</p>
+      <pre>
+{
+  "id": "mov_new",
+  "type": "in",
+  "productId": "prd_leite",
+  "quantity": 20,
+  "origin": "purchase"
+}</pre>
+      <p>
+        Sem quantidade: 400 <code>validation</code>, field
+        <code>quantity</code>.
+      </p>
+
+      <h2>Vendas · <code>/orders</code></h2>
+      <p>
+        Pedido: <code>id</code>, <code>customerId</code>, <code>status</code>,
+        <code>total</code>, <code>items</code>. Item:
+        <code>productId</code>, <code>quantity</code>,
+        <code>unitPrice</code>, <code>total</code>.
+      </p>
+
+      <h3><span class="tag">GET</span> <code>/orders</code></h3>
+      <pre>
+{
+  "items": [
+    {
+      "id": "1042",
+      "customerId": "cus_maria",
+      "status": "draft",
+      "total": 18,
+      "items": [
+        {
+          "productId": "prd_pao",
+          "quantity": 12,
+          "unitPrice": 1.5,
+          "total": 18
+        }
+      ]
+    }
+  ]
+}</pre>
       <p>
         O 1042 é rascunho de R$ 18,00 da Maria Souza (12 pães). O 1041 está
         confirmado, R$ 36,00, do João Lima.
       </p>
+
+      <h3><span class="tag">GET</span> <code>/orders/{id}</code></h3>
+      <p>Resposta 200: o pedido. Inexistente: 404 <code>not_found</code>.</p>
+
+      <h3><span class="tag">POST</span> <code>/orders</code></h3>
+      <p>Cria rascunho. Pedido:</p>
+      <pre>
+{
+  "customerId": "cus_maria",
+  "items": [{ "productId": "prd_pao", "quantity": 12 }]
+}</pre>
+      <p>Resposta 201:</p>
+      <pre>
+{
+  "id": "ord_new",
+  "customerId": "cus_maria",
+  "status": "draft",
+  "total": 18,
+  "items": [
+    {
+      "productId": "prd_pao",
+      "quantity": 12,
+      "unitPrice": 1.5,
+      "total": 18
+    }
+  ]
+}</pre>
       <p>
-        <span class="tag">POST</span> <code>/orders</code> cria um rascunho.
-        <span class="tag">POST</span>
-        <code>/orders/{id}/confirm</code> confirma. Sem saldo, 409
-        <code>insufficient_stock</code> e o pedido permanece <code>draft</code>.
-        Na API estática, <code>/orders/sem-saldo/confirm</code> devolve esse
-        409. O 1042 devolve o pedido com <code>confirmed</code>.
+        Sem <code>customerId</code> ou sem <code>items</code>: 400
+        <code>validation</code> no campo correspondente.
       </p>
 
-      <h2>Financeiro</h2>
+      <h3><span class="tag">POST</span> <code>/orders/{id}/confirm</code></h3>
+      <p>Resposta 200: o pedido com <code>status</code> <code>confirmed</code>.</p>
       <p>
-        <span class="tag">GET</span> <code>/receivables</code>. Conta:
-        <code>id</code>, <code>orderId</code>, <code>amount</code>,
-        <code>dueDate</code>, <code>status</code>. A conta do pedido 1041 vence
-        em 2027-01-20 e está <code>open</code>.
+        Sem saldo: 409 <code>insufficient_stock</code> e o pedido permanece
+        <code>draft</code>. Na API estática,
+        <code>/orders/sem-saldo/confirm</code> devolve esse 409. O 1042 devolve
+        o pedido confirmado.
       </p>
+
+      <h2>Financeiro · <code>/receivables</code></h2>
       <p>
-        <span class="tag">POST</span>
-        <code>/receivables/{id}/pay</code> responde a conta com
-        <code>paid</code>. Falha: 422 <code>payment_failed</code>, e a conta
-        continua <code>open</code>. Na API estática,
+        Conta: <code>id</code>, <code>orderId</code>, <code>amount</code>,
+        <code>dueDate</code>, <code>status</code> (<code>open</code> ou
+        <code>paid</code>).
+      </p>
+
+      <h3><span class="tag">GET</span> <code>/receivables</code></h3>
+      <pre>
+{
+  "items": [
+    {
+      "id": "rcv_1041",
+      "orderId": "1041",
+      "amount": 36,
+      "dueDate": "2027-01-20",
+      "status": "open"
+    }
+  ]
+}</pre>
+
+      <h3>
+        <span class="tag">POST</span> <code>/receivables/{id}/pay</code>
+      </h3>
+      <p>Sem corpo. Resposta 200:</p>
+      <pre>
+{
+  "id": "rcv_1041",
+  "orderId": "1041",
+  "amount": 36,
+  "dueDate": "2027-01-20",
+  "status": "paid"
+}</pre>
+      <p>
+        Falha: 422 <code>payment_failed</code>, conta continua
+        <code>open</code>. Na API estática,
         <code>/receivables/rcv_falha/pay</code> devolve essa falha.
+      </p>
+
+      <h2>Onde está no repositório</h2>
+      <ul>
+        <li>
+          Contrato: <code>contracts/api.html</code> (este arquivo)
+        </li>
+        <li>
+          API estática: <code>contracts/mock/</code>
+          (<code>handler.mjs</code> + <code>data/*.json</code>)
+        </li>
+      </ul>
+      <p class="muted">
+        Referência dos cartões do projeto e do backlog em
+        <code>docs/10-backlog-inicial.md</code>.
       </p>
     </main>
   </body>
