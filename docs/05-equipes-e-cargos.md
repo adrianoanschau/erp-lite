@@ -33,7 +33,7 @@ Os nomes fecharam em 04/12/2026. As cadeiras internas fecharam em 08/12/2026. Se
 | QA | Plano de teste, execução nos marcos e evidências | Giovana |
 | Transversal | Tech lead, gerente de projetos, DBA e `api-gateway` | Adriano |
 
-A linguagem de cada microsserviço segue em aberto no item 9 de `decisoes-em-aberto.md`.
+O `identity-service` usa Java 21 e Spring Boot 4.2.0. As linguagens dos demais serviços seguem em aberto no item 9 de `decisoes-em-aberto.md`.
 
 ### O que essa formação significa
 

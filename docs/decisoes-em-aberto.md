@@ -86,6 +86,7 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
 - As linguagens possíveis são Java, Python, Node e PHP (PHP incluído em 03/12/2026). Pode haver mais de uma no mesmo produto, desde que o contrato seja único.
 - Ajuste em 04/12/2026: a linguagem do cliente fechou em TypeScript. O Tailwind do cliente passou para a versão 4. Este item continua só sobre os microsserviços.
 - Ajuste em 04/12/2026: cada serviço, inclusive o `api-gateway`, precisa de testes unitários com boa cobertura das próprias regras. A ferramenta acompanha a linguagem do serviço. Quem escreve é o dev do serviço. O QA permanece no fluxo. Sem percentual fixo.
+- Decisão de 09/12/2026: Arthur escolheu Java 21, Spring Boot 4.2.0 e Maven para o `identity-service`. O roteiro desta data indica Spring Boot 4.2.0 como a versão estável mais recente. As linguagens dos demais serviços seguem em aberto, então este item permanece aberto.
 - Insumo: pergunta 9 do formulário de preferências.
 - Como fecha: cada aluno de backend escolhe a linguagem do próprio serviço (Java, Python, Node ou PHP). Registrar em `04-arquitetura.md` (serviço · pessoa · linguagem). A cadeira de cada serviço já fechou no item 13.
 

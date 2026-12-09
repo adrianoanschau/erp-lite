@@ -11,6 +11,8 @@
 
 O código fica num monorepo, com pnpm. Em 04/12/2026 o laboratório confirmou o pnpm. O repositório é [erp-lite](https://github.com/adrianoanschau/erp-lite). Os microsserviços e o gateway sobem no Render, cada um num projeto. O banco continua no Supabase.
 
+O `identity-service`, desenvolvido por Arthur, usa Java 21, Spring Boot 4.2.0 e Maven. O roteiro de 09/12/2026 indica essa versão como a estável mais recente. As linguagens dos demais serviços permanecem em aberto no item 9 de `decisoes-em-aberto.md`.
+
 ## Diagrama
 
 O cliente React é único. Electron e PWA são duas formas de distribuir o mesmo app. Os serviços se integram pelo contrato, não pela linguagem em que foram escritos.
