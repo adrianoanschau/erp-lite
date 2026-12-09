@@ -1,12 +1,13 @@
 import { Route, Routes } from "react-router-dom"
 import Shell from "./components/Shell"
+import Login from "./pages/Login"
 import { CustomersProvider } from "./context/CustomersContext"
 import Placeholder from "./pages/Placeholder"
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Placeholder title="Entrar" />} />
+      <Route path="/login" element={<Login />} />
       <Route
         path="/acesso/:token"
         element={<Placeholder title="Criar senha" />}
