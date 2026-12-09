@@ -6,19 +6,26 @@ Guias de cada frente do ERP Lite. Projeto Integrador (UC17), turma TDS-6570, fas
 
 A Senac Software está construindo o **ERP Lite** para a **Rede Pedrini Supermercados & Atacado**, cliente fictício criado para a simulação. A primeira entrega atende o **atacarejo de Sapucaia do Sul**. A diretora de operações, **Camila Pedrini**, contratou o projeto. Os usuários que vamos imaginar no dia a dia são o **Marcio** (gerente), a **Jéssica** (vendas), o **Tiago** (estoque) e a **Sandra** (financeiro).
 
-Neste projeto, cada pessoa tem uma **frente**: Frontend, Backend ou QA. Dentro de Frontend há quatro cadeiras, e dentro de Backend há um serviço para cada pessoa. Este documento é o índice dos guias. Cada guia explica uma cadeira ou um serviço em detalhe, para ajudar a decidir.
+Neste projeto, cada pessoa tem uma **frente**: Frontend, Backend ou QA. Dentro de Frontend há quatro cadeiras, e dentro de Backend há um serviço para cada pessoa. Este documento é o índice dos guias. Cada guia explica a cadeira ou o serviço já atribuído.
 
-A frente de cada pessoa já está fechada:
+As cadeiras fecharam em 08/12/2026:
 
-| Frente | Pessoas |
-|---|---|
-| Frontend | Guilherme, Ana Júlia, Carol, Bruno |
-| Backend | Rodrigo, Levi, Ana Carolina, Arthur, Luisa |
-| QA | Giovana |
+| Frente | Cadeira | Pessoa |
+|---|---|---|
+| Frontend | Cadastros | Ana Júlia |
+| Frontend | Estoque e financeiro | Carolini |
+| Frontend | Pedido | Bruno |
+| Frontend | Casca | Guilherme |
+| Backend | `identity-service` | Arthur |
+| Backend | `registry-service` | Ana Carolina |
+| Backend | `inventory-service` | Rodrigo |
+| Backend | `sales-service` | Luisa |
+| Backend | `finance-service` | Levi |
+| QA | Plano de teste, execução e evidências | Giovana |
 
 O **Adriano** é o tech lead, o gerente de projetos e o DBA, e é dono do `api-gateway` e do contrato. Ele é o único professor presente em sala.
 
-O que falta definir: **qual cadeira de cliente fica com cada pessoa do Frontend**, **qual serviço fica com cada pessoa do Backend** e **a linguagem de cada serviço** (Java, Python, Node ou PHP).
+O que permanece em aberto: a **linguagem de cada serviço** (Java, Python, Node ou PHP).
 
 ## Os guias
 
@@ -97,11 +104,11 @@ A = alta, M = média, B = baixa, 0 = sem demanda prevista.
 | 18 | 28/01 |  | M | B | B | M | B | 0 | B | B | 0 | M |
 | 19 | 29/01 | M6 | M | B | B | M | B | B | B | B | B | M |
 
-## Como a escolha acontece
+## Como usar estes guias
 
-1. **Leia os guias** das cadeiras e dos serviços da sua frente (Frontend, Backend ou QA). Pense em três coisas: o tipo de problema que você gosta de resolver, o ritmo de carga que combina com você e o que você quer praticar nestas 19 noites.
-2. **A conversa é com o tech lead**, na noite de 08/12. O Adriano considera a preferência e a confiança que você declarou no formulário, a cobertura das cadeiras do projeto, o equilíbrio de carga entre as pessoas e a linguagem preferida do serviço.
-3. **O Adriano registra** a cadeira ou o serviço de cada pessoa no Trello.
+1. **Leia o guia da sua cadeira** (ou do seu serviço). Ele mostra o que é seu, os cartões, as dependências e a curva de carga nas 19 noites.
+2. **A linguagem de cada serviço** ainda fecha com o Adriano. Até lá, o guia do backend vale para Java, Python, Node ou PHP.
+3. **O Adriano mantém** a alocação e os cartões no Trello.
 4. **Se o ritmo real mostrar que algo precisa de ajuste**, o Adriano replaneja o recorte da noite seguinte no Trello. A prioridade é o fluxo principal chegar aos marcos, sem expandir o escopo.
 
 ## Apoio entre frentes
@@ -142,7 +149,7 @@ A = alta, M = média, B = baixa, 0 = sem demanda prevista.
 
 ## Quem cobre qual cartão (proposta)
 
-O backlog diz o cargo responsável de cada cartão, e não diz de qual cadeira. Esta é a divisão que os guias usam, a confirmar com o Adriano na noite de 08/12.
+O backlog diz o cargo responsável de cada cartão, e não diz de qual cadeira. Esta é a divisão que os guias usam, alinhada às cadeiras fechadas em 08/12/2026.
 
 | Cartões | Front | Back | QA |
 |---|---|---|---|
@@ -166,7 +173,7 @@ O backlog diz o cargo responsável de cada cartão, e não diz de qual cadeira. 
 
 ## Pontos em aberto que aparecem nos guias
 
-- Quem fica com cada cadeira e com cada serviço, e a linguagem de cada serviço.
+- A linguagem de cada serviço.
 - Divisão dos cartões de acesso e sessão entre a casca e o `identity-service` (proposta acima).
 - Chamadas internas entre serviços (baixa de estoque e lançamento da conta a receber na confirmação da venda): o contrato v1 descreve as rotas do cliente, e a operação interna precisa entrar em versão publicada pelo Adriano.
 - Regra do vencimento da conta a receber.

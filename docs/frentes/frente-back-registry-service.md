@@ -1,6 +1,6 @@
 # Frente · Back · `registry-service` (cadastros)
 
-> Guia da frente para quem vai escolher a cadeira. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
+> Guia da frente de **Ana Carolina**. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
 
 **Resumo.** Cadastros de clientes, produtos (com SKU) e fornecedores. Três recursos parecidos, regras de validação e documento duplicado. Carga média em dezembro e leve depois.
 
@@ -57,7 +57,7 @@ A Rede Pedrini tem uma planilha por loja e **nenhum cadastro único de produto**
 
 **Usa:** a linguagem combinada para o serviço (Java, Python, Node ou PHP), um ORM, PostgreSQL (Supabase, um schema por serviço, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da linguagem, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-A linguagem do serviço (Java, Python, Node ou PHP) fecha na alocação. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
+A linguagem do serviço (Java, Python, Node ou PHP) segue em aberto. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
 
 **Você pratica e aprende:**
 - **CRUD completo** com validação por campo e erro padronizado do contrato.
@@ -97,7 +97,7 @@ Recesso de 21/12 a 08/01: sem aula e sem demanda prevista. O Trello, o contrato 
 
 | Noite | Data | Marco | Carga | O que pesa nessa noite (estimativa) |
 |---|---|---|---|---|
-| 1 | 08/12 (terça) | M1 | Baixa | Escolha do serviço e leitura do contrato. |
+| 1 | 08/12 (terça) | M1 | Baixa | Leitura do guia e do contrato. |
 | 2 | 09/12 (quarta) |  | Média | Stub das três rotas com fixtures. |
 | 3 | 10/12 (quinta) |  | Média | Modelagem dos cadastros. |
 | 4 | 16/12 (quarta) |  | Alta | API dos cadastros: validação e erros do contrato. Testes unitários. |

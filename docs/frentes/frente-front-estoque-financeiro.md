@@ -1,6 +1,6 @@
 # Frente · Front · Estoque e financeiro
 
-> Guia da frente para quem vai escolher a cadeira. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
+> Guia da frente de **Carolini**. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
 
 **Resumo.** Duas telas de operação: saldo e entrada de mercadoria, e contas a receber com baixa de pagamento. Carga média e irregular, com picos nas noites em que estoque e financeiro entram no fluxo da venda.
 
@@ -89,7 +89,7 @@ Recesso de 21/12 a 08/01: sem aula e sem demanda prevista. O Trello, o contrato 
 
 | Noite | Data | Marco | Carga | O que pesa nessa noite (estimativa) |
 |---|---|---|---|---|
-| 1 | 08/12 (terça) | M1 | Baixa | Escolha da cadeira e leitura do contrato. |
+| 1 | 08/12 (terça) | M1 | Baixa | Leitura do guia e do contrato. |
 | 2 | 09/12 (quarta) |  | Média | Primeiras telas: saldo de estoque e lista de contas a receber contra a API estática. |
 | 3 | 10/12 (quinta) |  | Baixa |  |
 | 4 | 16/12 (quarta) |  | Média | Preparar entrada de estoque e estados de interface. |

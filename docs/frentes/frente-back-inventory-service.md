@@ -1,6 +1,6 @@
 # Frente · Back · `inventory-service` (estoque)
 
-> Guia da frente para quem vai escolher a cadeira. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
+> Guia da frente de **Rodrigo**. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
 
 **Resumo.** Saldo por produto, entrada, saída e a regra que impede saldo negativo. Poucos endpoints, mas a regra de consistência pesa na confirmação da venda. Carga média, com pico em 17/12 e entre 13 e 22/01.
 
@@ -54,7 +54,7 @@ A Rede Pedrini controla o estoque em **uma planilha diferente por loja**. Aqui o
 
 **Usa:** a linguagem combinada para o serviço (Java, Python, Node ou PHP), um ORM, PostgreSQL (Supabase, um schema por serviço, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da linguagem, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-A linguagem do serviço (Java, Python, Node ou PHP) fecha na alocação. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
+A linguagem do serviço (Java, Python, Node ou PHP) segue em aberto. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
 
 **Você pratica e aprende:**
 - **Consistência de dados:** transação, bloqueio ou atualização condicional para o saldo nunca ficar negativo.
@@ -93,7 +93,7 @@ Recesso de 21/12 a 08/01: sem aula e sem demanda prevista. O Trello, o contrato 
 
 | Noite | Data | Marco | Carga | O que pesa nessa noite (estimativa) |
 |---|---|---|---|---|
-| 1 | 08/12 (terça) | M1 | Baixa | Escolha do serviço e leitura do contrato. |
+| 1 | 08/12 (terça) | M1 | Baixa | Leitura do guia e do contrato. |
 | 2 | 09/12 (quarta) |  | Baixa |  |
 | 3 | 10/12 (quinta) |  | Média | Modelagem de saldos e movimentos. |
 | 4 | 16/12 (quarta) |  | Média | Entrada de estoque e testes unitários. |

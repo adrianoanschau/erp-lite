@@ -1,6 +1,6 @@
 # Frente · Front · Pedido
 
-> Guia da frente para quem vai escolher a cadeira. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
+> Guia da frente de **Bruno**. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
 
 **Resumo.** A tela de pedidos é o coração do fluxo: monta o pedido, calcula o total, confirma e mostra o resultado da baixa de estoque. Carga leve em dezembro e a mais alta do front em janeiro.
 
@@ -92,7 +92,7 @@ Recesso de 21/12 a 08/01: sem aula e sem demanda prevista. O Trello, o contrato 
 
 | Noite | Data | Marco | Carga | O que pesa nessa noite (estimativa) |
 |---|---|---|---|---|
-| 1 | 08/12 (terça) | M1 | Baixa | Escolha da cadeira e leitura do contrato. |
+| 1 | 08/12 (terça) | M1 | Baixa | Leitura do guia e do contrato. |
 | 2 | 09/12 (quarta) |  | Média | Primeira tela: lista de pedidos contra a API estática. |
 | 3 | 10/12 (quinta) |  | Baixa |  |
 | 4 | 16/12 (quarta) |  | Baixa |  |

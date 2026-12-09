@@ -16,8 +16,8 @@ Escreva para ele e, quando gerar material de aluno, escreva na voz do professor.
 - A UC17 tem duas fases. A primeira já foi concluída: a turma começou um ERP em Electron. A fase 2 segue a mesma temática (ERP), começando do zero. Não exija reaproveitar o código da fase 1. Aprendizados e ideias podem ser retomados.
 - Base recente da turma:
   - A turma já pratica React com Vite e Tailwind, GitHub com pull request e publicação no Netlify.
-  - UC13 (backend e banco), com Evandro Pastorini, termina em 11 jan 2027, na véspera da retomada do PI em 12 jan 2027.
-- A turma tem 10 alunos. O professor separa a turma em equipes, todas em um único projeto. Fale em cobertura de cargos no projeto. Não invente quantas equipes nem qual frente cada uma assume enquanto isso não estiver registrado em `docs/decisoes-em-aberto.md`. Não invente nomes de alunos.
+  - UC13 (backend e banco) termina em 11 jan 2027, na véspera da retomada do PI em 12 jan 2027.
+- A turma tem 10 alunos. O professor separa a turma em equipes, todas em um único projeto. Fale em cobertura de cargos no projeto. As cadeiras e os nomes estão em `docs/05-equipes-e-cargos.md` e no item 13 de `docs/decisoes-em-aberto.md`. Não invente nomes de alunos.
 
 ## O que este projeto é
 

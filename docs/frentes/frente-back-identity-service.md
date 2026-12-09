@@ -1,6 +1,6 @@
 # Frente · Back · `identity-service` (autenticação)
 
-> Guia da frente para quem vai escolher a cadeira. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
+> Guia da frente de **Arthur**. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
 
 **Resumo.** O serviço de entrada: setup zero, convite sem senha, primeiro acesso, login e sessão. É o serviço de que todo mundo depende primeiro e o que mais mexe com segurança. Carga alta cedo e média depois.
 
@@ -61,7 +61,7 @@ Na Rede Pedrini **não existe cadastro público**. A equipe do atacarejo entra p
 
 **Usa:** a linguagem combinada para o serviço (Java, Python, Node ou PHP), um ORM, PostgreSQL (Supabase, um schema por serviço, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da linguagem, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-A linguagem do serviço (Java, Python, Node ou PHP) fecha na alocação. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
+A linguagem do serviço (Java, Python, Node ou PHP) segue em aberto. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
 
 **Você pratica e aprende:**
 - **JWT:** emissão, expiração e o que o gateway precisa para validar.
@@ -101,7 +101,7 @@ Recesso de 21/12 a 08/01: sem aula e sem demanda prevista. O Trello, o contrato 
 
 | Noite | Data | Marco | Carga | O que pesa nessa noite (estimativa) |
 |---|---|---|---|---|
-| 1 | 08/12 (terça) | M1 | Baixa | Escolha do serviço e leitura do contrato. |
+| 1 | 08/12 (terça) | M1 | Baixa | Leitura do guia e do contrato. |
 | 2 | 09/12 (quarta) |  | Média | Stub: login, `/auth/me` e logout com dados falsos. |
 | 3 | 10/12 (quinta) |  | Alta | Autenticação: contrato, primeiro fluxo de login e rotas protegidas. |
 | 4 | 16/12 (quarta) |  | Média | Convite e primeiro acesso com fixtures. Testes unitários. |

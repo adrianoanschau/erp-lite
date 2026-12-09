@@ -1,6 +1,6 @@
 # Frente · Front · Casca do app (navegação, acesso, PWA e Electron)
 
-> Guia da frente para quem vai escolher a cadeira. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
+> Guia da frente de **Guilherme**. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
 
 **Resumo.** A casca é a base visual e técnica do cliente: layout, rotas, acesso, sessão e as duas formas de distribuir o app (PWA e instalador Electron). É a cadeira com dois picos de trabalho: abertura das telas em dezembro e distribuição em janeiro.
 
@@ -31,7 +31,7 @@ Na Rede Pedrini, o atacarejo de Sapucaia do Sul precisa de um sistema que funcio
 
 **Tabelas:** nenhuma. A casca não toca em banco.
 
-*Divisão proposta neste guia.* O backlog diz "dev do cliente para a tela de acesso e a sessão", sem dizer de qual cadeira. Este guia propõe que as telas de acesso, a sessão e a Conta fiquem com a casca, porque a guarda de rotas é parte da navegação. Se o Adriano mover alguma delas na noite de 08/12, a carga da casca em dezembro muda.
+*Divisão proposta neste guia.* O backlog diz "dev do cliente para a tela de acesso e a sessão", sem dizer de qual cadeira. Este guia atribui as telas de acesso, a sessão e a Conta à casca, porque a guarda de rotas é parte da navegação. Se o Adriano mover alguma delas, a carga da casca em dezembro muda.
 
 ## 3. Cartões do backlog que esta frente cobre
 
@@ -96,7 +96,7 @@ Recesso de 21/12 a 08/01: sem aula e sem demanda prevista. O Trello, o contrato 
 
 | Noite | Data | Marco | Carga | O que pesa nessa noite (estimativa) |
 |---|---|---|---|---|
-| 1 | 08/12 (terça) | M1 | Baixa | Escolha da cadeira e leitura do contrato. |
+| 1 | 08/12 (terça) | M1 | Baixa | Leitura do guia e do contrato. |
 | 2 | 09/12 (quarta) |  | Alta | PR cedo só com layout e rotas. Telas Entrar, Criar senha (primeiro acesso), Início e menu com as rotas vazias dos módulos, contra a API estática. |
 | 3 | 10/12 (quinta) |  | Alta | Sessão, guarda de rotas e Conta (A1, A2, A3). |
 | 4 | 16/12 (quarta) |  | Média | T4: componentes base em `src/components/ui/`. |

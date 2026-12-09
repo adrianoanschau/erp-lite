@@ -1,6 +1,6 @@
 # Frente · Front · Cadastros (clientes, produtos e fornecedores)
 
-> Guia da frente para quem vai escolher a cadeira. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
+> Guia da frente de **Ana Júlia**. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
 
 **Resumo.** Cadastros são as telas de base do ERP: clientes do atacado, produtos com SKU e fornecedores. Carga concentrada em dezembro e depois leve. Quase tudo que as outras cadeiras usam passa por aqui.
 
@@ -89,7 +89,7 @@ Recesso de 21/12 a 08/01: sem aula e sem demanda prevista. O Trello, o contrato 
 
 | Noite | Data | Marco | Carga | O que pesa nessa noite (estimativa) |
 |---|---|---|---|---|
-| 1 | 08/12 (terça) | M1 | Baixa | Escolha da cadeira e leitura do contrato. |
+| 1 | 08/12 (terça) | M1 | Baixa | Leitura do guia e do contrato. |
 | 2 | 09/12 (quarta) |  | Média | Primeiras telas: lista de clientes e lista de produtos contra a API estática. |
 | 3 | 10/12 (quinta) |  | Média | Modelagem dos cadastros. Formulário de Clientes com erro de campo. |
 | 4 | 16/12 (quarta) |  | Alta | Produtos e Fornecedores. Estados vazio, carregando e erro. |

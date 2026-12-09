@@ -1,6 +1,6 @@
 # Frente · QA · Plano, execução e evidência
 
-> Guia da frente para quem vai escolher a cadeira. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
+> Guia da frente de **Giovana**. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
 
 **Resumo.** O QA testa o fluxo como um usuário da Rede Pedrini testaria e registra o resultado de cada marco. Não escreve o código do produto, mas é a pessoa que diz se o que foi entregue funciona. Carga média, com pico de 15 a 20/01.
 

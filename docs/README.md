@@ -52,4 +52,4 @@ Os Google Docs dos módulos da fase 1, de maio de 2026 (IAM, MDM, OMS, FINOPS e 
 | [11-cenarios-de-montagem.md](11-cenarios-de-montagem.md) | Montagem de referência e alocação fechada em 08/12/2026. |
 | [12-design-system.md](12-design-system.md) | Design system aceito: tokens, componentes e o que o dev do cliente mantém. |
 | [frentes/13-frentes-do-time.md](frentes/13-frentes-do-time.md) | Índice dos guias de cada frente (`docs/frentes/`): quatro cadeiras de frontend, cinco serviços de backend e o QA. |
-| [decisoes-em-aberto.md](decisoes-em-aberto.md) | O que ainda falta decidir e o histórico do que já fechou, inclusive o recorte das equipes e o papel do Evandro. |
+| [decisoes-em-aberto.md](decisoes-em-aberto.md) | O que ainda falta decidir e o histórico do que já fechou, inclusive o recorte das equipes e a consultoria da UC13. |

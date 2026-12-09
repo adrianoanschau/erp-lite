@@ -64,12 +64,12 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
 - Decisão: cada microsserviço e o `api-gateway` sobem no Render, cada um num projeto separado. A PWA continua no Netlify e fala com o gateway em HTTPS. O banco permanece no Supabase. O desktop continua como instalador, sem loja.
 - Arquivos atualizados: `04-arquitetura.md`, `05-equipes-e-cargos.md`.
 
-## 7. Papel do Evandro Pastorini
+## 7. Consultoria da UC13
 
 - Estado: **fechada** em 03/12/2026.
-- Contexto: Evandro é o docente da UC13 (backend e banco) da 6570. A UC13 termina em 11 jan 2027, na véspera da primeira noite de desenvolvimento do PI (12 jan 2027). O plano de curso da UC17 pede planejamento integrado entre docentes.
+- Contexto: a UC13 (backend e banco) da 6570 termina em 11 jan 2027, na véspera da primeira noite de desenvolvimento do PI (12 jan 2027). O plano de curso da UC17 pede planejamento integrado entre docentes.
 - Histórico: os recortes em estudo eram alinhamento do modelo de dados, apoio a dúvidas de API e persistência, participação pontual na problematização, ou nenhum envolvimento formal além do término da UC13.
-- Decisão: o Evandro presta consultoria aos alunos.
+- Decisão: a UC13 presta consultoria aos alunos.
 - Arquivo atualizado: `02-plano-de-curso-uc17.md`.
 
 ## 8. API Gateway e esquema de autenticação

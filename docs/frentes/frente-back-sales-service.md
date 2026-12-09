@@ -1,6 +1,6 @@
 # Frente · Back · `sales-service` (vendas)
 
-> Guia da frente para quem vai escolher a cadeira. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
+> Guia da frente de **Luisa**. ERP Lite · Senac Software · turma 6570. Índice de todas as frentes: `13-frentes-do-time.md`.
 
 **Resumo.** Pedido com itens, total calculado no serviço e confirmação que baixa o estoque e lança a conta a receber. É o serviço que conversa com todos os outros. Carga baixa em dezembro e a mais alta do backend em janeiro.
 
@@ -58,7 +58,7 @@ Os pedidos do atacado chegam pelo **WhatsApp** e alguém redigita. Este serviço
 
 **Usa:** a linguagem combinada para o serviço (Java, Python, Node ou PHP), um ORM, PostgreSQL (Supabase, um schema por serviço, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da linguagem, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-A linguagem do serviço (Java, Python, Node ou PHP) fecha na alocação. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
+A linguagem do serviço (Java, Python, Node ou PHP) segue em aberto. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
 
 **Você pratica e aprende:**
 - **Orquestração entre serviços** pelo contrato: chamar, tratar falha e decidir o que fazer quando uma chamada dá certo e a outra não.
@@ -98,7 +98,7 @@ Recesso de 21/12 a 08/01: sem aula e sem demanda prevista. O Trello, o contrato 
 
 | Noite | Data | Marco | Carga | O que pesa nessa noite (estimativa) |
 |---|---|---|---|---|
-| 1 | 08/12 (terça) | M1 | Baixa | Escolha do serviço e leitura do contrato. |
+| 1 | 08/12 (terça) | M1 | Baixa | Leitura do guia e do contrato. |
 | 2 | 09/12 (quarta) |  | Baixa |  |
 | 3 | 10/12 (quinta) |  | Baixa |  |
 | 4 | 16/12 (quarta) |  | Baixa |  |

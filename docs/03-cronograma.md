@@ -4,7 +4,7 @@
 
 A fase 2 começa em 08/12/2026. Em dezembro as noites são 8, 9, 10, 16 e 17. Em janeiro, de 12/01 a 29/01, há aula de segunda a sexta. São estas 19 noites.
 
-São 19 noites, sempre das 19:00 às 22:00, na sala 206, com o Adriano Anschau. Recesso da turma: 21 dez 2026 a 8 jan 2027. A primeira noite letiva da turma depois do recesso é 11 jan 2027 (UC13, com Evandro Pastorini). O PI retoma em 12 jan 2027.
+São 19 noites, sempre das 19:00 às 22:00, na sala 206, com o Adriano Anschau. Recesso da turma: 21 dez 2026 a 8 jan 2027. A primeira noite letiva da turma depois do recesso é 11 jan 2027 (UC13). O PI retoma em 12 jan 2027.
 
 Carga de sala neste calendário: 19 × 3 h = 57 h. A diferença em relação às 50 h oficiais da UC17 continua desconsiderada. Ver item 10 de `decisoes-em-aberto.md`.
 
