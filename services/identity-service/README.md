@@ -31,10 +31,10 @@ O serviço inicia em `http://localhost:8080`.
 | Operação | Estado |
 |---|---|
 | `POST /auth/login` | Implementada com validação do pedido e erros no formato do contrato. O login responde `401 invalid_credentials` até o primeiro acesso criar uma senha. |
-| `GET /auth/me` | Pendente da definição de validação do JWT e da identidade encaminhada pelo gateway. |
-| `POST /auth/logout` | Pendente da definição de como proteger chamadas diretas ao serviço e do comportamento de encerramento do JWT. |
+| `GET /auth/me` | Stub com o usuário de fixture `usr_maria`, conforme `contracts/mock/data/me.json`. A validação do JWT fica para a etapa de autenticação. |
+| `POST /auth/logout` | Stub que responde `204`. A validação do JWT e o comportamento da sessão ficam para a etapa de autenticação. |
 
-O serviço não deve ser exposto com rotas protegidas antes de se definir como o gateway valida e encaminha a identidade e como o acesso direto ao serviço é bloqueado.
+Os stubs de sessão ainda não validam o JWT e não devem ser expostos fora do desenvolvimento. A proteção e o encaminhamento da identidade pelo gateway precisam ser definidos antes da etapa de autenticação.
 
 ## Testes
 

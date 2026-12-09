@@ -1,11 +1,14 @@
 package br.senac.erplite.identity.controller;
 
+import br.senac.erplite.identity.dto.CurrentUserResponse;
 import br.senac.erplite.identity.dto.LoginRequest;
 import br.senac.erplite.identity.dto.LoginResponse;
 import br.senac.erplite.identity.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,5 +31,21 @@ public class AuthController {
 	@ApiResponse(responseCode = "401", description = "E-mail ou senha inválidos")
 	public LoginResponse login(@Valid @RequestBody LoginRequest request) {
 		return authService.login(request);
+	}
+
+	@GetMapping("/me")
+	@Operation(summary = "Consulta o usuário atual")
+	@ApiResponse(responseCode = "200", description = "Usuário atual")
+	@ApiResponse(responseCode = "401", description = "Sessão inválida ou ausente")
+	public CurrentUserResponse currentUser() {
+		return authService.currentUser();
+	}
+
+	@PostMapping("/logout")
+	@Operation(summary = "Encerra a sessão")
+	@ApiResponse(responseCode = "204", description = "Sessão encerrada")
+	@ApiResponse(responseCode = "401", description = "Sessão inválida ou ausente")
+	public ResponseEntity<Void> logout() {
+		return ResponseEntity.noContent().build();
 	}
 }

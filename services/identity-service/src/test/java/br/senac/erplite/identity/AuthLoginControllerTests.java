@@ -2,6 +2,7 @@ package br.senac.erplite.identity;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -66,9 +67,27 @@ class AuthLoginControllerTests {
 	}
 
 	@Test
-	void documentsLoginOperationInOpenApi() throws Exception {
+	void returnsCurrentUserFixture() throws Exception {
+		mockMvc.perform(get("/auth/me"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.id").value("usr_maria"))
+			.andExpect(jsonPath("$.name").value("Maria Souza"))
+			.andExpect(jsonPath("$.email").value("maria@comercio.local"));
+	}
+
+	@Test
+	void logsOutWithNoContent() throws Exception {
+		mockMvc.perform(post("/auth/logout"))
+			.andExpect(status().isNoContent())
+			.andExpect(content().string(""));
+	}
+
+	@Test
+	void documentsAuthOperationsInOpenApi() throws Exception {
 		mockMvc.perform(get("/v3/api-docs"))
 			.andExpect(status().isOk())
-			.andExpect(jsonPath("$.paths['/auth/login'].post").exists());
+			.andExpect(jsonPath("$.paths['/auth/login'].post").exists())
+			.andExpect(jsonPath("$.paths['/auth/me'].get").exists())
+			.andExpect(jsonPath("$.paths['/auth/logout'].post").exists());
 	}
 }
