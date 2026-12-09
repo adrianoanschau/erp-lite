@@ -2,6 +2,6 @@
 
 Cadastros de clientes, produtos e fornecedores. Rotas `/customers`, `/products` e `/suppliers`.
 
-A linguagem fecha na alocação. O serviço nasce aqui e passa a responder o contrato com dados falsos.
+**Stack (09/12/2026):** Java 21 · Spring Boot 4.2.0 · Maven · springdoc. O serviço nasce respondendo o contrato com dados falsos.
 
-Esta pasta entra no workspace do pnpm (`services/*`) por um `package.json` mínimo. Se a linguagem escolhida não for Node, o pacote sai do workspace e o motivo fica registrado no README.
+Gere o projeto com o Spring Initializr nesta pasta (ver `docs/roteiros/roteiro-aula-09-12.md`). Quando o Maven entrar, o `package.json` mínimo do workspace pnpm sai desta pasta.

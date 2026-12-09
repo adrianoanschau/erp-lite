@@ -3,13 +3,26 @@
 ## Decisão já tomada
 
 - O cliente é um front React em TypeScript (Vite e Tailwind 4) empacotado em Electron, para distribuir como app desktop, e também uma PWA, que é a versão mobile.
-- O backend é um conjunto de microsserviços em Java, Python, Node ou PHP, à escolha, integrados pelo contrato que o Adriano publica. O cliente entra por um API Gateway. A sessão é JWT.
+- O backend é um conjunto de microsserviços integrados pelo contrato que o Adriano publica. O cliente entra por um API Gateway. A sessão é JWT. Em 09/12/2026 os cinco serviços dos alunos fecharam em Java 21, Spring Boot 4.2.0 e Maven (padrão do roteiro de 09/12). O `api-gateway` é Node, com o Adriano.
 - Módulos do ERP: autenticação, cadastros (clientes, produtos e fornecedores), estoque, vendas e financeiro.
 - O Adriano define o contrato da API. A versão 1 fica pronta antes de 08/12/2026 e é apresentada nessa abertura, como HTML estático com exemplos. Cada serviço gera a documentação das próprias rotas no estilo OpenAPI. O frontend chama uma API estática em JSON enquanto o serviço daquele módulo não existe. Cada serviço sobe primeiro com dados falsos.
 - Quando uma lacuna impedir o fluxo principal, o Adriano pode desenvolver o trecho que falta, com registro no cartão.
 - Um único PostgreSQL, no Supabase (plano gratuito, um projeto), com um schema por serviço. Nenhum aluno ocupa a cadeira de banco. O diagrama desta estrutura é a orientação. Cada serviço cria as tabelas do próprio schema pelo ORM.
 
 O código fica num monorepo, com pnpm. Em 04/12/2026 o laboratório confirmou o pnpm. O repositório é [erp-lite](https://github.com/adrianoanschau/erp-lite). Os microsserviços e o gateway sobem no Render, cada um num projeto. O banco continua no Supabase.
+
+Stack dos serviços (fechada em 09/12/2026, alinhada ao roteiro `docs/roteiros/roteiro-aula-09-12.md`):
+
+| Serviço | Pessoa | Stack |
+|---|---|---|
+| `identity-service` | Arthur | Java 21 · Spring Boot 4.2.0 · Maven · springdoc |
+| `registry-service` | Ana Carolina | Java 21 · Spring Boot 4.2.0 · Maven · springdoc |
+| `inventory-service` | Rodrigo | Java 21 · Spring Boot 4.2.0 · Maven · springdoc |
+| `sales-service` | Luisa | Java 21 · Spring Boot 4.2.0 · Maven · springdoc |
+| `finance-service` | Levi | Java 21 · Spring Boot 4.2.0 · Maven · springdoc |
+| `api-gateway` | Adriano | Node |
+
+Dependências iniciais do Spring (noite 2): **Spring Web** e **Validation**, mais springdoc OpenAPI. JPA e PostgreSQL Driver entram depois, com o banco.
 
 ## Diagrama
 

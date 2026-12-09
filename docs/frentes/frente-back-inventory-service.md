@@ -52,9 +52,9 @@ A Rede Pedrini controla o estoque em **uma planilha diferente por loja**. Aqui o
 
 ## 5. Tecnologias e o que você pratica
 
-**Usa:** a linguagem combinada para o serviço (Java, Python, Node ou PHP), um ORM, PostgreSQL (Supabase, um schema por serviço, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da linguagem, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
+**Usa:** Java 21, Spring Boot 4.2.0, Maven, springdoc, um ORM, PostgreSQL (Supabase, schema `inventory`, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da stack, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-A linguagem do serviço (Java, Python, Node ou PHP) segue em aberto. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
+Stack fechada em 09/12/2026 para os cinco serviços dos alunos (item 9). O passo a passo do Initializr está no roteiro de 09/12. O `api-gateway` é Node.
 
 **Você pratica e aprende:**
 - **Consistência de dados:** transação, bloqueio ou atualização condicional para o saldo nunca ficar negativo.
@@ -128,7 +128,6 @@ Apoio é prática normal de software house: a entrega é do time. Antes de assum
 
 ## 8. Pontos a fechar com o Adriano
 
-- Linguagem do serviço.
 - Se `/stock-movements` passa pelo gateway: o README do `api-gateway` lista só `/stocks` entre os prefixos de estoque. Confirmar com o Adriano.
 - Código de erro de saída sem saldo em `/stock-movements`. O contrato usa `insufficient_stock` na confirmação do pedido (409). Propor o mesmo aqui.
 - Se o serviço valida a existência do `productId`.
