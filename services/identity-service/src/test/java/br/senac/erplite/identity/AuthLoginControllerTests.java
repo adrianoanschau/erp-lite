@@ -44,6 +44,16 @@ class AuthLoginControllerTests {
 	}
 
 	@Test
+	void rejectsMalformedJsonWithContractError() throws Exception {
+		mockMvc.perform(post("/auth/login")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{"))
+			.andExpect(status().isBadRequest())
+			.andExpect(jsonPath("$.error.code").value("invalid_json"))
+			.andExpect(jsonPath("$.error.field").doesNotExist());
+	}
+
+	@Test
 	void rejectsCredentialsUntilFirstAccessSetsPassword() throws Exception {
 		mockMvc.perform(post("/auth/login")
 				.contentType(MediaType.APPLICATION_JSON)

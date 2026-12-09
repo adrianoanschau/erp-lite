@@ -26,7 +26,15 @@ O serviço inicia em `http://localhost:8080`.
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - OpenAPI JSON: `http://localhost:8080/v3/api-docs`
 
-As rotas serão implementadas em conformidade com o contrato publicado. O serviço ainda não possui endpoints implementados.
+## Operações
+
+| Operação | Estado |
+|---|---|
+| `POST /auth/login` | Implementada com validação do pedido e erros no formato do contrato. O login responde `401 invalid_credentials` até o primeiro acesso criar uma senha. |
+| `GET /auth/me` | Pendente da definição de validação do JWT e da identidade encaminhada pelo gateway. |
+| `POST /auth/logout` | Pendente da definição de como proteger chamadas diretas ao serviço e do comportamento de encerramento do JWT. |
+
+O serviço não deve ser exposto com rotas protegidas antes de se definir como o gateway valida e encaminha a identidade e como o acesso direto ao serviço é bloqueado.
 
 ## Testes
 
