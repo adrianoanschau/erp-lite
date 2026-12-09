@@ -201,7 +201,7 @@ O Swagger mostra o que o serviço implementou. O que ele deve implementar contin
 ### Arthur · Backend · `identity-service`
 
 - Guia: [`docs/frentes/frente-back-identity-service.md`](https://github.com/adrianoanschau/erp-lite/blob/develop/docs/frentes/frente-back-identity-service.md)  
-- Issue de hoje: [C2-identity · Subir identity-service com dados falsos](https://github.com/adrianoanschau/erp-lite/issues/78)  
+- Issue de hoje: [IMPL-identity · Gerar Spring Boot e primeiras rotas](https://github.com/adrianoanschau/erp-lite/issues/86) (história C2 no Backlog: [#78](https://github.com/adrianoanschau/erp-lite/issues/78))  
 - O que fazer:  
   - Gerar o projeto Spring Boot com o springdoc em `services/identity-service/`, como na seção "Backend · gerar o serviço em Java".  
   - Implementar com dados falsos, conforme o contrato: login (`POST /auth/login`), sessão (`GET /auth/me`, a partir de `me.json`) e saída (`POST /auth/logout`).  
@@ -212,7 +212,7 @@ O Swagger mostra o que o serviço implementou. O que ele deve implementar contin
 ### Ana Carolina · Backend · `registry-service`
 
 - Guia: [`docs/frentes/frente-back-registry-service.md`](https://github.com/adrianoanschau/erp-lite/blob/develop/docs/frentes/frente-back-registry-service.md)  
-- Issue de hoje: [C2-registry · Subir registry-service com dados falsos](https://github.com/adrianoanschau/erp-lite/issues/79)  
+- Issue de hoje: [IMPL-registry · Gerar Spring Boot e primeiras rotas](https://github.com/adrianoanschau/erp-lite/issues/87) (história C2 no Backlog: [#79](https://github.com/adrianoanschau/erp-lite/issues/79))  
 - O que fazer:  
   - Gerar o projeto Spring Boot com o springdoc em `services/registry-service/`, como na seção "Backend · gerar o serviço em Java".  
   - Implementar `GET /customers`, `GET /products` e `GET /suppliers` com os dados de `customers.json`, `products.json` e `suppliers.json`.  
@@ -223,7 +223,7 @@ O Swagger mostra o que o serviço implementou. O que ele deve implementar contin
 ### Rodrigo · Backend · `inventory-service`
 
 - Guia: [`docs/frentes/frente-back-inventory-service.md`](https://github.com/adrianoanschau/erp-lite/blob/develop/docs/frentes/frente-back-inventory-service.md)  
-- Issue de hoje: [C2-inventory · Subir inventory-service com dados falsos](https://github.com/adrianoanschau/erp-lite/issues/80)  
+- Issue de hoje: [IMPL-inventory · Gerar Spring Boot e primeiras rotas](https://github.com/adrianoanschau/erp-lite/issues/88) (história C2 no Backlog: [#80](https://github.com/adrianoanschau/erp-lite/issues/80))  
 - O que fazer:  
   - Gerar o projeto Spring Boot com o springdoc em `services/inventory-service/`, como na seção "Backend · gerar o serviço em Java".  
   - Implementar `GET /stocks` com os dados de `stocks.json`, e começar `POST /stock-movements` conforme o contrato.  
@@ -234,7 +234,7 @@ O Swagger mostra o que o serviço implementou. O que ele deve implementar contin
 ### Luisa · Backend · `sales-service`
 
 - Guia: [`docs/frentes/frente-back-sales-service.md`](https://github.com/adrianoanschau/erp-lite/blob/develop/docs/frentes/frente-back-sales-service.md)  
-- Issue de hoje: [C2-sales · Subir sales-service com dados falsos](https://github.com/adrianoanschau/erp-lite/issues/81)  
+- Issue de hoje: [IMPL-sales · Gerar Spring Boot e primeiras rotas](https://github.com/adrianoanschau/erp-lite/issues/89) (história C2 no Backlog: [#81](https://github.com/adrianoanschau/erp-lite/issues/81))  
 - O que fazer:  
   - Gerar o projeto Spring Boot com o springdoc em `services/sales-service/`, como na seção "Backend · gerar o serviço em Java".  
   - Implementar `GET /orders` e `GET /orders/{id}` com os dados de `orders.json`. `POST /orders` e `POST /orders/{id}/confirm` vêm na sequência, conforme o contrato.  
@@ -245,7 +245,7 @@ O Swagger mostra o que o serviço implementou. O que ele deve implementar contin
 ### Levi · Backend · `finance-service`
 
 - Guia: [`docs/frentes/frente-back-finance-service.md`](https://github.com/adrianoanschau/erp-lite/blob/develop/docs/frentes/frente-back-finance-service.md)  
-- Issue de hoje: [C2-finance · Subir finance-service com dados falsos](https://github.com/adrianoanschau/erp-lite/issues/82)  
+- Issue de hoje: [IMPL-finance · Gerar Spring Boot e primeiras rotas](https://github.com/adrianoanschau/erp-lite/issues/90) (história C2 no Backlog: [#82](https://github.com/adrianoanschau/erp-lite/issues/82))  
 - O que fazer:  
   - Gerar o projeto Spring Boot com o springdoc em `services/finance-service/`, como na seção "Backend · gerar o serviço em Java".  
   - Implementar `GET /receivables` com os dados de `receivables.json`, e começar `POST /receivables/{id}/pay` conforme o contrato.  

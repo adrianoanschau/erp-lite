@@ -24,13 +24,24 @@ Critérios de aceite:
 
 Como dev de microsserviço, quero que o serviço responda ao contrato com fixtures, para o cliente e o QA não esperarem o banco.
 
-Critérios de aceite:
+Desde 09/12/2026 a C2 no board é **uma issue por serviço** (Backlog até o M2). O trabalho de **gerar o Spring Boot e as primeiras rotas** entra em cards `IMPL-*` (Pronto para começar na noite 2):
 
-- [ ] Cada serviço previsto no recorte sobe com instrução curta de execução.
-- [ ] As rotas da v1 respondem no formato do contrato (incluindo erros comuns: 400, 401, 404).
+| Serviço | C2 (história · M2) | IMPL (tarefa de hoje) |
+|---|---|---|
+| `identity-service` | [#78](https://github.com/adrianoanschau/erp-lite/issues/78) | [#86](https://github.com/adrianoanschau/erp-lite/issues/86) |
+| `registry-service` | [#79](https://github.com/adrianoanschau/erp-lite/issues/79) | [#87](https://github.com/adrianoanschau/erp-lite/issues/87) |
+| `inventory-service` | [#80](https://github.com/adrianoanschau/erp-lite/issues/80) | [#88](https://github.com/adrianoanschau/erp-lite/issues/88) |
+| `sales-service` | [#81](https://github.com/adrianoanschau/erp-lite/issues/81) | [#89](https://github.com/adrianoanschau/erp-lite/issues/89) |
+| `finance-service` | [#82](https://github.com/adrianoanschau/erp-lite/issues/82) | [#90](https://github.com/adrianoanschau/erp-lite/issues/90) |
+| `api-gateway` | [#83](https://github.com/adrianoanschau/erp-lite/issues/83) | (Adriano · quando for o stub do gateway) |
+
+Critérios de aceite (por serviço, na C2):
+
+- [ ] O serviço sobe com instrução curta de execução.
+- [ ] As rotas da v1 daquele módulo respondem no formato do contrato (incluindo erros comuns: 400, 401, 404).
 - [ ] Os dados iniciais são previsíveis (fixtures documentadas).
 - [ ] Trocar o adaptador de persistência depois não exige mudar a rota nem o esquema.
-- [ ] O serviço tem testes unitários das próprias regras, inclusive os erros do contrato (validação, saldo insuficiente, pagamento recusado). A suíte roda com o serviço.
+- [ ] O serviço tem testes unitários das próprias regras, inclusive os erros do contrato. A suíte roda com o serviço.
 
 ### C3 · Versionar mudanças do contrato
 
