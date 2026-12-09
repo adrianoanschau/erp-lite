@@ -68,8 +68,6 @@ importers:
 
   services/finance-service: {}
 
-  services/identity-service: {}
-
   services/inventory-service: {}
 
   services/registry-service: {}
