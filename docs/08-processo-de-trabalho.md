@@ -20,7 +20,7 @@ Convenção do monorepo:
 7. O merge só acontece se o aceite do cartão estiver atendido ou se o que falta estiver explícito (nesse caso o cartão não vai para "Concluído").
 8. Netlify (PWA ou preview) segue a prática da UC15: preview no PR, quando o repositório do cliente estiver conectado.
 
-O contrato em `contracts/api.html`, com a API estática em `contracts/mock/`, é definido e versionado pelo Adriano, dentro do monorepo. Serviço e cliente se alinham a essa versão. Cada serviço gera a documentação das próprias rotas no estilo OpenAPI. Proposta de mudança entra em comentário no cartão ou no PR, e só chega ao HTML quando o Adriano publica a versão nova.
+O contrato em `contracts/api.html`, com a API estática em `contracts/mock/`, é definido e versionado pelo Adriano, dentro do monorepo. O histórico das versões e a regra de proposta estão em `contracts/CHANGELOG.md`. Serviço e cliente se alinham a essa versão. Cada serviço gera a documentação das próprias rotas no estilo OpenAPI. Proposta de mudança entra em comentário no cartão ou no PR, cita o impacto no cliente e nos serviços, e só chega ao HTML e ao mock quando o Adriano publica a versão nova (com entrada no changelog). Depois do M5 o escopo do contrato permanece congelado.
 
 ## Rituais de cada noite, a partir de 09/12/2026
 

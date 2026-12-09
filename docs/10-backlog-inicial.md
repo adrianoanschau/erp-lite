@@ -36,11 +36,11 @@ Critérios de aceite:
 
 O gerente de projetos versiona o contrato. Quem propõe mudança registra o impacto, para ninguém quebrar o cliente em silêncio.
 
-Critérios de aceite:
+Critérios de aceite (atendidos em 09/12/2026 em `contracts/CHANGELOG.md` e `contracts/README.md`, issue [#36](https://github.com/adrianoanschau/erp-lite/issues/36)):
 
-- [ ] Há um changelog curto no repositório do contrato.
-- [ ] Mudança incompatível só entra quando o gerente de projetos publica versão nova. Depois do M5, o escopo permanece congelado.
-- [ ] Proposta de mudança cita o impacto no cliente e nos serviços. O arquivo só muda na versão publicada pelo gerente de projetos.
+- [x] Há um changelog curto no repositório do contrato.
+- [x] Mudança incompatível só entra quando o gerente de projetos publica versão nova. Depois do M5, o escopo permanece congelado.
+- [x] Proposta de mudança cita o impacto no cliente e nos serviços. O arquivo só muda na versão publicada pelo gerente de projetos.
 
 ## Épico `auth` · Autenticação
 
