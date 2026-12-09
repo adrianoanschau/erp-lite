@@ -48,6 +48,6 @@ Na mesma pasta do Drive estão os Google Docs dos módulos da fase 1, de maio de
 | [08-processo-de-trabalho.md](08-processo-de-trabalho.md) | Fluxo no GitHub, rituais por noite, Definition of Done do projeto e entregas parciais. |
 | [09-avaliacao.md](09-avaliacao.md) | Rúbrica ligada aos 4 indicadores, com parte individual e parte de equipe. |
 | [10-backlog-inicial.md](10-backlog-inicial.md) | Épicos e histórias de usuário do ERP, com critérios de aceite. |
-| [11-cenarios-de-montagem.md](11-cenarios-de-montagem.md) | Montagem de referência e o que falta para fechar as cadeiras. |
+| [11-cenarios-de-montagem.md](11-cenarios-de-montagem.md) | Montagem de referência e alocação fechada em 08/12/2026. |
 | [12-design-system.md](12-design-system.md) | Design system aceito: tokens, componentes e o que o dev do cliente mantém. |
 | [decisoes-em-aberto.md](decisoes-em-aberto.md) | O que ainda falta decidir e o histórico do que já fechou, inclusive o recorte das equipes e o papel do Evandro. |
