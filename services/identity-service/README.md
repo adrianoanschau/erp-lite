@@ -13,6 +13,16 @@ Microsserviço de autenticação do ERP Lite. Implementa setup zero, convites se
 
 Requer JDK 21 configurado no `JAVA_HOME`.
 
+Para ambiente local, o serviço usa um segredo JWT somente de desenvolvimento
+e expiração de 3600 segundos. Em outro ambiente, configure:
+
+```powershell
+$env:JWT_SECRET="um-segredo-proprio-com-pelo-menos-32-bytes"
+$env:JWT_EXPIRATION_SECONDS="3600"
+```
+
+O segredo real não deve ser commitado.
+
 No PowerShell, nesta pasta:
 
 ```powershell
@@ -30,11 +40,33 @@ O serviço inicia em `http://localhost:8080`.
 
 | Operação | Estado |
 |---|---|
-| `POST /auth/login` | Implementada com validação do pedido e erros no formato do contrato. O login responde `401 invalid_credentials` até o primeiro acesso criar uma senha. |
-| `GET /auth/me` | Stub com o usuário de fixture `usr_maria`, conforme `contracts/mock/data/me.json`. A validação do JWT fica para a etapa de autenticação. |
-| `POST /auth/logout` | Stub que responde `204`. A validação do JWT e o comportamento da sessão ficam para a etapa de autenticação. |
+| `POST /auth/login` | Implementada com validação do pedido, BCrypt e JWT HS256. |
+| `GET /auth/me` | Protegida por `Authorization: Bearer <token>`. Retorna o usuário do token. |
+| `POST /auth/logout` | Protegida por `Authorization: Bearer <token>` e responde `204`. |
 
-Os stubs de sessão ainda não validam o JWT e não devem ser expostos fora do desenvolvimento. A proteção e o encaminhamento da identidade pelo gateway precisam ser definidos antes da etapa de autenticação.
+## Fixture local
+
+| Campo | Valor |
+|---|---|
+| E-mail | `maria@comercio.local` |
+| Senha somente local | `password123` |
+| ID | `usr_maria` |
+
+Esses dados são previsíveis para curl e testes locais. Não representam uma
+conta real e não devem ser usados fora do ambiente de desenvolvimento.
+
+Exemplo:
+
+```powershell
+curl.exe -X POST http://localhost:8080/auth/login `
+  -H "Content-Type: application/json" `
+  -d '{\"email\":\"maria@comercio.local\",\"password\":\"password123\"}'
+```
+
+O gateway ainda não está integrado neste fluxo isolado. Até a integração, o
+serviço valida diretamente o header Bearer. A extração foi isolada em
+`BearerTokenExtractor` para permitir que o gateway encaminhe a identidade em
+uma etapa futura sem reimplementar as regras de login.
 
 ## Testes
 
