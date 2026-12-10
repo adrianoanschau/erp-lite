@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import br.senac.erplite.registry_service.dto.ItemsResponse;
 
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class CustomerController {
 
     @GetMapping
     @Operation(summary = "List all customers")
-    public List<Customer> findAll() {
-        return customerService.findAll();
+    public ItemsResponse<Customer> findAll() {
+      return new ItemsResponse<>(customerService.findAll());
     }
 }
