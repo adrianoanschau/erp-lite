@@ -1,5 +1,6 @@
 package br.senac.erplite.financeservice.service;
 
+import br.senac.erplite.financeservice.exception.PaymentFailedException;
 import br.senac.erplite.financeservice.exception.ReceivableNotFoundException;
 import br.senac.erplite.financeservice.model.Receivable;
 import br.senac.erplite.financeservice.model.ReceivableStatus;
@@ -43,4 +44,19 @@ class ReceivableServiceTest {
                 () -> receivableService.pay("rcv_999")
         );
     }
+    @Test
+void shouldKeepReceivableOpenWhenPaymentFails() {
+    assertThrows(
+            PaymentFailedException.class,
+            () -> receivableService.pay("rcv_falha")
+    );
+
+    Receivable receivable = receivableService.findAll()
+            .stream()
+            .filter(item -> item.getId().equals("rcv_falha"))
+            .findFirst()
+            .orElseThrow();
+
+    assertEquals(ReceivableStatus.OPEN, receivable.getStatus());
+}
 }

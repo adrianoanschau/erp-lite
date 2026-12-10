@@ -2,6 +2,7 @@
 package br.senac.erplite.financeservice.controller;
 
 import br.senac.erplite.financeservice.exception.GlobalExceptionHandler;
+import br.senac.erplite.financeservice.exception.PaymentFailedException;
 import br.senac.erplite.financeservice.exception.ReceivableNotFoundException;
 import br.senac.erplite.financeservice.model.Receivable;
 import br.senac.erplite.financeservice.model.ReceivableStatus;
@@ -85,4 +86,13 @@ class ReceivableControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error.code").value("not_found"));
     }
+    @Test
+    void shouldReturnUnprocessableEntityWhenPaymentFails() throws Exception {
+        when(receivableService.pay("rcv_falha"))
+               .thenThrow(new PaymentFailedException("rcv_falha"));
+ 
+         mockMvc.perform(post("/receivables/rcv_falha/pay"))
+               .andExpect(status().isUnprocessableEntity())
+               .andExpect(jsonPath("$.error.code").value("payment_failed"));
+}
 }
