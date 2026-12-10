@@ -5,7 +5,7 @@ import br.senac.erplite.identity.dto.LoginRequest;
 import br.senac.erplite.identity.dto.LoginResponse;
 import br.senac.erplite.identity.exception.ApiException;
 import br.senac.erplite.identity.model.User;
-import br.senac.erplite.identity.repository.InMemoryUserRepository;
+import br.senac.erplite.identity.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -13,9 +13,9 @@ public class AuthService {
 
 	private static final String CURRENT_USER_FIXTURE_ID = "usr_maria";
 
-	private final InMemoryUserRepository userRepository;
+	private final UserRepository userRepository;
 
-	public AuthService(InMemoryUserRepository userRepository) {
+	public AuthService(UserRepository userRepository) {
 		this.userRepository = userRepository;
 	}
 
