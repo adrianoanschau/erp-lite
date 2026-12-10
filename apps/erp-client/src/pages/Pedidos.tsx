@@ -1,81 +1,46 @@
-import { useState } from "react";
-import { AlertCircle, Folder } from "lucide-react";
+import { useMemo, useState } from "react"
+import { AlertCircle, Folder } from "lucide-react"
 
-type ScreenState =
-  | "draft"
-  | "confirmed"
-  | "fieldError"
-  | "submitError"
-  | "insufficientStock";
+import orders from "../../../../contracts/mock/data/orders.json"
+import customers from "../../../../contracts/mock/data/customers.json"
+
+type ViewMode =
+  "normal" | "confirmed" | "insufficientStock" | "fieldError" | "submitError"
 
 export default function Pedidos() {
-  const [screenState, setScreenState] =
-    useState<ScreenState>("draft");
+  const [view, setView] = useState<ViewMode>("normal")
 
-  const [cliente] = useState("Maria Souza");
-  const [quantidade, setQuantidade] = useState("12");
+  const pedido = useMemo(() => {
+    const order =
+      view === "confirmed"
+        ? orders.find((o) => o.id === "1041")
+        : orders.find((o) => o.id === "1042")
 
-  const hasFieldError = screenState === "fieldError";
+    const customer = customers.find((c) => c.id === order?.customerId)
+
+    return {
+      cliente: customer?.name ?? "",
+      quantidade: order?.items?.[0]?.quantity ?? 0,
+      total: order?.total ?? 0,
+      status: view === "confirmed" ? "confirmed" : "draft",
+    }
+  }, [view])
 
   return (
     <section className="max-w-5xl">
-      <p className="text-sm text-ink-muted">
-        D · pedido
-      </p>
+      <p className="text-sm text-ink-muted">D · pedido</p>
 
-      <h1 className="mt-4 text-[28px] font-semibold leading-tight">
-        Pedido
-      </h1>
+      <h1 className="mt-3 text-[28px] font-semibold">Pedido</h1>
 
-      <p className="mt-1 text-ink-muted">
-        Preencha os dados e salve.
-      </p>
+      <p className="text-sm text-ink-muted">Preencha os dados e salve.</p>
 
-      {/* Apenas para testar os estados */}
-      <div className="mt-4 flex gap-2 flex-wrap">
-        <button
-          onClick={() => setScreenState("draft")}
-          className="rounded-md border border-line px-3 py-1 text-sm"
-        >
-          Rascunho
-        </button>
-
-        <button
-          onClick={() => setScreenState("confirmed")}
-          className="rounded-md border border-line px-3 py-1 text-sm"
-        >
-          Confirmado
-        </button>
-
-        <button
-          onClick={() => setScreenState("fieldError")}
-          className="rounded-md border border-line px-3 py-1 text-sm"
-        >
-          Erro Campo
-        </button>
-
-        <button
-          onClick={() => setScreenState("submitError")}
-          className="rounded-md border border-line px-3 py-1 text-sm"
-        >
-          Erro Envio
-        </button>
-
-        <button
-          onClick={() => setScreenState("insufficientStock")}
-          className="rounded-md border border-line px-3 py-1 text-sm"
-        >
-          Sem Saldo
-        </button>
-      </div>
-
-      <div className="mt-6 rounded-xl bg-surface p-7 shadow-card">
-        {screenState === "submitError" && (
-          <BannerError message="Não foi possível salvar a quantidade. Tente de novo." />
+      <div className="mt-6 rounded-xl bg-surface p-6 shadow-card">
+        {view === "insufficientStock" && (
+          <ErrorBanner message="Não há saldo suficiente para confirmar." />
         )}
 
-        {screenState === "insufficientStock" && (
-          <BannerError message="Não há saldo suficiente para confirmar." />
+        {view === "submitError" && (
+          <ErrorBanner message="Não foi possível salvar a quantidade. Tente novamente." />
         )}
 
         <div className="flex items-center gap-3">
@@ -83,13 +48,11 @@ export default function Pedidos() {
             <Folder size={16} />
           </div>
 
-          <h2 className="text-lg font-semibold">
-            Pedido
-          </h2>
+          <h2 className="text-lg font-semibold">Pedido</h2>
         </div>
 
-        <div className="mt-4">
-          {screenState === "confirmed" ? (
+        <div className="mt-3">
+          {pedido.status === "confirmed" ? (
             <span className="rounded-full bg-action-subtle px-2 py-1 text-xs text-action-text">
               Confirmada
             </span>
@@ -100,15 +63,14 @@ export default function Pedidos() {
           )}
         </div>
 
-        <div className="mt-6 space-y-5">
+        <div className="mt-5 space-y-4">
           <div>
-            <label className="mb-2 block text-sm">
-              <span className="text-alert">*</span>{" "}
-              Cliente
+            <label className="mb-1 block text-sm">
+              <span className="text-alert">*</span> Cliente
             </label>
 
             <input
-              value={cliente}
+              value={pedido.cliente}
               readOnly
               className="
                 h-10
@@ -116,66 +78,45 @@ export default function Pedidos() {
                 rounded-md
                 border
                 border-line-strong
-                bg-surface
                 px-3
-                outline-none
               "
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm">
-              <span className="text-alert">*</span>{" "}
-              Quantidade
+            <label className="mb-1 block text-sm">
+              <span className="text-alert">*</span> Quantidade
             </label>
 
             <input
-              value={
-                screenState === "fieldError"
-                  ? ""
-                  : quantidade
-              }
-              onChange={(e) =>
-                setQuantidade(e.target.value)
-              }
-              readOnly={screenState === "confirmed"}
+              value={view === "fieldError" ? "" : pedido.quantidade}
+              readOnly={pedido.status === "confirmed"}
               className={`
                 h-10
                 w-full
                 rounded-md
                 border
                 px-3
-                outline-none
                 ${
-                  hasFieldError ||
-                  screenState === "submitError"
+                  view === "fieldError"
                     ? "border-red-500"
                     : "border-line-strong"
                 }
               `}
             />
 
-            {hasFieldError && (
+            {view === "fieldError" && (
               <div className="mt-2 flex items-center gap-2 text-sm text-alert">
                 <AlertCircle size={14} />
                 Informe a quantidade.
               </div>
             )}
-
-            {screenState === "submitError" && (
-              <div className="mt-2 flex items-center gap-2 text-sm text-alert">
-                <AlertCircle size={14} />
-                Não foi possível salvar a quantidade.
-              </div>
-            )}
           </div>
 
-          <div className="pt-1">
-            <span>Total</span>
+          <div>
+            <span className="text-sm">Total</span>
 
-            <span className="ml-2 font-medium">
-              R$ 18,00
-            </span>
+            <span className="ml-2">R$ {pedido.total.toFixed(2)}</span>
           </div>
 
           <div className="flex gap-3">
@@ -191,8 +132,9 @@ export default function Pedidos() {
               Cancelar
             </button>
 
-            {screenState === "draft" && (
+            {pedido.status !== "confirmed" && (
               <button
+                onClick={() => setView("confirmed")}
                 className="
                   rounded-md
                   bg-action
@@ -206,33 +148,49 @@ export default function Pedidos() {
             )}
           </div>
 
-          <button
-            className="
-              text-sm
-              text-action
-              hover:underline
-            "
-          >
-            Voltar ao caminho
-          </button>
+          <div className="space-y-1 text-sm">
+            <button
+              onClick={() => setView("insufficientStock")}
+              className="block text-action"
+            >
+              Ver desvio - sem saldo
+            </button>
+
+            <button
+              onClick={() => setView("fieldError")}
+              className="block text-action"
+            >
+              Ver desvio - erro de campo
+            </button>
+
+            <button
+              onClick={() => setView("submitError")}
+              className="block text-action"
+            >
+              Ver desvio - erro de envio
+            </button>
+
+            <button
+              onClick={() => setView("normal")}
+              className="block text-action"
+            >
+              Voltar ao normal
+            </button>
+          </div>
         </div>
       </div>
     </section>
-  );
+  )
 }
 
-function BannerError({
-  message,
-}: {
-  message: string;
-}) {
+function ErrorBanner({ message }: { message: string }) {
   return (
     <div
       className="
-        mb-6
+        mb-5
         flex
         items-center
-        gap-3
+        gap-2
         rounded-md
         border
         border-red-200
@@ -241,14 +199,9 @@ function BannerError({
         py-3
       "
     >
-      <AlertCircle
-        size={18}
-        className="text-alert"
-      />
+      <AlertCircle size={16} className="text-alert" />
 
-      <span className="text-sm text-alert">
-        {message}
-      </span>
+      <span className="text-sm text-alert">{message}</span>
     </div>
-  );
+  )
 }
