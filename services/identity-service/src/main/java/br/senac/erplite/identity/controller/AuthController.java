@@ -7,6 +7,7 @@ import br.senac.erplite.identity.service.AuthService;
 import br.senac.erplite.identity.service.BearerTokenExtractor;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -42,6 +43,7 @@ public class AuthController {
 
 	@GetMapping("/me")
 	@Operation(summary = "Consulta o usuário atual")
+	@SecurityRequirement(name = "bearerAuth")
 	@ApiResponse(responseCode = "200", description = "Usuário atual")
 	@ApiResponse(responseCode = "401", description = "Sessão inválida ou ausente")
 	public CurrentUserResponse currentUser(
@@ -53,6 +55,7 @@ public class AuthController {
 
 	@PostMapping("/logout")
 	@Operation(summary = "Encerra a sessão")
+	@SecurityRequirement(name = "bearerAuth")
 	@ApiResponse(responseCode = "204", description = "Sessão encerrada")
 	@ApiResponse(responseCode = "401", description = "Sessão inválida ou ausente")
 	public ResponseEntity<Void> logout(

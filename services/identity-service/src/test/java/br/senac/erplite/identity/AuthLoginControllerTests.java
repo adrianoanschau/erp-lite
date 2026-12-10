@@ -143,6 +143,10 @@ class AuthLoginControllerTests {
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$.paths['/auth/login'].post").exists())
 			.andExpect(jsonPath("$.paths['/auth/me'].get").exists())
-			.andExpect(jsonPath("$.paths['/auth/logout'].post").exists());
+			.andExpect(jsonPath("$.paths['/auth/logout'].post").exists())
+			.andExpect(jsonPath("$.components.securitySchemes.bearerAuth.type").value("http"))
+			.andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"))
+			.andExpect(jsonPath("$.paths['/auth/me'].get.security").isArray())
+			.andExpect(jsonPath("$.paths['/auth/logout'].post.security").isArray());
 	}
 }
