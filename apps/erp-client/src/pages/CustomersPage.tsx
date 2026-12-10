@@ -1,19 +1,34 @@
 import { useCustomers } from "../context/CustomersContext"
 
 export default function CustomersPage() {
-  const { items } = useCustomers()
+  const { items, status } = useCustomers()
 
   return (
     <section>
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-[28px] font-semibold leading-tight">Clientes</h1>
+          <h1 className="text-title font-semibold">Clientes</h1>
           <p className="text-sm text-ink-muted">
             Pessoas que compram no comércio.
           </p>
         </div>
       </div>
 
+            {status === "loading" && (
+        <p className="mt-6 text-ink-muted">Carregando clientes...</p>
+      )}
+
+      {status === "error" && (
+        <p className="mt-6 text-alert">
+          Não foi possível carregar os clientes. Confira se você está logado.
+        </p>
+      )}
+
+      {status === "ready" && items.length === 0 && (
+        <p className="mt-6 text-ink-muted">Nenhum cliente cadastrado.</p>
+      )}
+
+      {status === "ready" && items.length > 0 && (
       <ul className="mt-6 rounded-lg bg-surface shadow-card">
         {items.map((customer) => (
           <li
@@ -43,6 +58,7 @@ export default function CustomersPage() {
           </li>
         ))}
       </ul>
+            )}
     </section>
   )
 }
