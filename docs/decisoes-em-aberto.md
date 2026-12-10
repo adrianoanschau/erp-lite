@@ -86,7 +86,8 @@ Legenda de estado: **em aberto** · **a confirmar** · **fechada**.
 - Histórico: as linguagens possíveis eram Java, Python, Node e PHP (PHP incluído em 03/12/2026). Podia haver mais de uma no mesmo produto, desde que o contrato fosse único. Em 04/12/2026 a linguagem do cliente fechou em TypeScript e o Tailwind do cliente passou para a versão 4; este item seguia só sobre os microsserviços. No mesmo dia ficou definido que cada serviço, inclusive o `api-gateway`, precisa de testes unitários com boa cobertura das próprias regras. A primeira formulação pedia que cada aluno escolhesse a linguagem do próprio serviço.
 - Ajuste de 09/12/2026 (Arthur, PR #91): registrou Java 21, Spring Boot 4.2.0 e Maven para o `identity-service`, com o roteiro apontando essa versão estável.
 - Decisão de 09/12/2026 (fechamento): os cinco serviços dos alunos (`identity-service`, `registry-service`, `inventory-service`, `sales-service`, `finance-service`) usam **Java 21**, **Spring Boot 4.2.0** e **Maven**, com springdoc para OpenAPI/Swagger, no padrão do roteiro `docs/roteiros/roteiro-aula-09-12.md` (Initializr · Spring Web · Validation · sem JPA na primeira noite). O `api-gateway` permanece em **Node**, com o Adriano.
-- Arquivos atualizados: `AGENTS.md`, `04-arquitetura.md`, `05-equipes-e-cargos.md`, `frentes/13-frentes-do-time.md`, `frentes/frente-back-*.md`.
+- Ajuste em 09/12/2026 (noite): o `api-gateway` fecha em **Node · Fastify · TypeScript** (issue [#101](https://github.com/adrianoanschau/erp-lite/issues/101)). Express e NestJS ficaram de fora deste PI.
+- Arquivos atualizados: `AGENTS.md`, `04-arquitetura.md`, `05-equipes-e-cargos.md`, `frentes/13-frentes-do-time.md`, `frentes/frente-back-*.md`, `services/api-gateway/README.md`.
 
 ## 10. Carga oficial da UC17 versus carga agendada
 

@@ -33,7 +33,7 @@ Os nomes fecharam em 04/12/2026. As cadeiras internas fecharam em 08/12/2026. Se
 | QA | Plano de teste, execução nos marcos e evidências | Giovana |
 | Transversal | Tech lead, gerente de projetos, DBA e `api-gateway` | Adriano |
 
-Os cinco serviços dos alunos usam Java 21, Spring Boot 4.2.0 e Maven (item 9 de `decisoes-em-aberto.md`, fechado em 09/12/2026). O `api-gateway` é Node, com o Adriano.
+Os cinco serviços dos alunos usam Java 21, Spring Boot 4.2.0 e Maven (item 9 de `decisoes-em-aberto.md`, fechado em 09/12/2026). O `api-gateway` é Node · Fastify · TypeScript, com o Adriano.
 
 ### O que essa formação significa
 
