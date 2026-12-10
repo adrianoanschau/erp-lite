@@ -28,4 +28,12 @@ public class ApiException extends RuntimeException {
 			"E-mail ou senha não confere."
 		);
 	}
+
+	public static ApiException unauthorized() {
+		return new ApiException(
+			HttpStatus.UNAUTHORIZED,
+			"unauthorized",
+			"Sessão inválida ou ausente."
+		);
+	}
 }
