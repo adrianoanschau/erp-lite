@@ -1,9 +1,10 @@
 package br.senac.erplite.inventoryservice.service;
 
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.senac.erplite.inventoryservice.dto.CreateStockMovementRequest;
 import br.senac.erplite.inventoryservice.model.Stock;
@@ -13,7 +14,6 @@ import br.senac.erplite.inventoryservice.repository.StockRepository;
 @Service
 public class StockService {
 	private final StockRepository stockRepository;
-	private final AtomicLong movementSequence = new AtomicLong();
 
 	public StockService(StockRepository stockRepository) {
 		this.stockRepository = stockRepository;
@@ -23,6 +23,7 @@ public class StockService {
 		return stockRepository.findAll();
 	}
 
+	@Transactional
 	public synchronized StockMovement createMovement(CreateStockMovementRequest request) {
 		int change = switch (request.type()) {
 			case "in" -> request.quantity();
@@ -36,7 +37,7 @@ public class StockService {
 
 		stockRepository.adjustQuantity(request.productId(), change);
 		StockMovement movement = new StockMovement(
-				"mov_" + movementSequence.incrementAndGet(),
+				"mov_" + UUID.randomUUID(),
 				request.type(),
 				request.productId(),
 				request.quantity(),
