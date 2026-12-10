@@ -1,0 +1,23 @@
+[
+  {
+    "id": "prd_pao",
+    "name": "Pão francês",
+    "sku": "PAO-001",
+    "price": 1.5,
+    "status": "active"
+  },
+  {
+    "id": "prd_cafe",
+    "name": "Café 500 g",
+    "sku": "CAF-500",
+    "price": 18.9,
+    "status": "active"
+  },
+  {
+    "id": "prd_leite",
+    "name": "Leite 1 L",
+    "sku": "LEI-001",
+    "price": 4.8,
+    "status": "active"
+  }
+]
