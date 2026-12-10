@@ -2,6 +2,8 @@
 
 Microservice responsible for managing accounts receivable generated from sales.
 
+The service implements the `/receivables` API routes and currently uses predictable in-memory data to fulfill the API contract.
+
 ## Overview
 
 The Finance Service provides endpoints to retrieve receivables and process payments.
@@ -130,3 +132,6 @@ On Windows PowerShell:
 
 ## Notes
 
+Authentication is not yet integrated. The API contract requires authentication for protected routes. Token validation must be aligned with the Identity Service implementation.
+
+The current in-memory repository is intended for development and testing. Data is reset when the application restarts.
