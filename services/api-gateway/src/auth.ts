@@ -1,10 +1,32 @@
-import { jwtVerify } from "jose"
+import { jwtVerify, SignJWT } from "jose"
 import type { JwtConfig } from "./config.js"
 
 export interface AuthenticatedUser {
   id: string
   email?: string
   name?: string
+}
+
+export async function signAccessToken(
+  user: AuthenticatedUser,
+  config: JwtConfig,
+  expiresIn = "8h",
+): Promise<string> {
+  const secretKey = new TextEncoder().encode(config.secret)
+  const payload: Record<string, string> = {}
+  if (user.email) payload.email = user.email
+  if (user.name) payload.name = user.name
+
+  let jwt = new SignJWT(payload)
+    .setProtectedHeader({ alg: "HS256" })
+    .setSubject(user.id)
+    .setIssuedAt()
+    .setExpirationTime(expiresIn)
+
+  if (config.issuer) jwt = jwt.setIssuer(config.issuer)
+  if (config.audience) jwt = jwt.setAudience(config.audience)
+
+  return jwt.sign(secretKey)
 }
 
 export async function verifyAccessToken(

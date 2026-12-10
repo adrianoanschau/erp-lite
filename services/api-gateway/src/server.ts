@@ -21,6 +21,17 @@ async function start(): Promise<void> {
     )
   }
 
+  const mockedServices = Object.entries(config.services)
+    .filter(([, target]) => target.mode === "mock")
+    .map(([name]) => name)
+
+  if (mockedServices.length > 0) {
+    app.log.info(
+      { mockedServices },
+      "Serviços em modo stub (contracts/mock) ativos no gateway.",
+    )
+  }
+
   const shutdown = async (signal: NodeJS.Signals) => {
     app.log.info({ signal }, "Encerrando api-gateway")
     await app.close()

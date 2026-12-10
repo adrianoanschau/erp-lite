@@ -6,6 +6,7 @@ import Fastify, { type FastifyInstance } from "fastify"
 import { verifyAccessToken, type AuthenticatedUser } from "./auth.js"
 import type { GatewayConfig } from "./config.js"
 import { errorBody } from "./errors.js"
+import { createMockRouteHandler, loadMockHandler } from "./mock.js"
 import {
   extractBearerToken,
   isPublicRoute,
@@ -102,6 +103,32 @@ export async function buildApp(
     routePrefix: "/docs",
   })
 
+  app.setNotFoundHandler((_request, reply) => {
+    return reply
+      .code(404)
+      .send(errorBody("not_found", "Recurso não encontrado."))
+  })
+
+  app.setErrorHandler((error, _request, reply) => {
+    const fastifyError = error as { code?: string; statusCode?: number }
+
+    if (fastifyError.code === "FST_ERR_CTP_INVALID_JSON_BODY") {
+      return reply
+        .code(400)
+        .send(errorBody("invalid_json", "O corpo não é JSON."))
+    }
+
+    app.log.error({ err: error }, "Unhandled gateway error")
+    const statusCode =
+      fastifyError.statusCode && fastifyError.statusCode >= 400
+        ? fastifyError.statusCode
+        : 500
+
+    return reply
+      .code(statusCode)
+      .send(errorBody("internal_error", "Erro interno no gateway."))
+  })
+
   const healthSchema = {
     summary: "Verifica a disponibilidade do gateway",
     tags: ["Gateway"],
@@ -155,9 +182,26 @@ export async function buildApp(
     request.authenticatedUser = user
   })
 
+  const usesMock = Object.values(config.services).some(
+    (target) => target.mode === "mock",
+  )
+  const mockHandler = usesMock ? await loadMockHandler() : null
+  const mockMethods = ["GET", "POST", "PATCH", "PUT", "DELETE"]
+
   for (const route of SERVICE_ROUTES) {
+    const target = config.services[route.service]
+
+    if (target.mode === "mock" && mockHandler) {
+      const handler = createMockRouteHandler(route.service, config, mockHandler)
+      app.route({ method: mockMethods, url: route.prefix, handler })
+      app.route({ method: mockMethods, url: `${route.prefix}/*`, handler })
+      continue
+    }
+
+    if (target.mode !== "proxy") continue
+
     await app.register(httpProxy, {
-      upstream: config.services[route.service],
+      upstream: target.url,
       prefix: route.prefix,
       rewritePrefix: route.prefix,
       http2: false,
@@ -211,32 +255,6 @@ export async function buildApp(
       },
     })
   }
-
-  app.setNotFoundHandler((_request, reply) => {
-    return reply
-      .code(404)
-      .send(errorBody("not_found", "Recurso não encontrado."))
-  })
-
-  app.setErrorHandler((error, _request, reply) => {
-    const fastifyError = error as { code?: string; statusCode?: number }
-
-    if (fastifyError.code === "FST_ERR_CTP_INVALID_JSON_BODY") {
-      return reply
-        .code(400)
-        .send(errorBody("invalid_json", "O corpo não é JSON."))
-    }
-
-    app.log.error({ err: error }, "Unhandled gateway error")
-    const statusCode =
-      fastifyError.statusCode && fastifyError.statusCode >= 400
-        ? fastifyError.statusCode
-        : 500
-
-    return reply
-      .code(statusCode)
-      .send(errorBody("internal_error", "Erro interno no gateway."))
-  })
 
   return app
 }

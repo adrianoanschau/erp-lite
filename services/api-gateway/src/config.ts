@@ -1,6 +1,8 @@
 export type ServiceName =
   "identity" | "registry" | "inventory" | "sales" | "finance"
 
+export type ServiceTarget = { mode: "proxy"; url: string } | { mode: "mock" }
+
 export interface JwtConfig {
   secret: string
   issuer?: string
@@ -14,8 +16,9 @@ export interface GatewayConfig {
   corsOrigin: boolean | string[]
   jwt: JwtConfig
   usingDefaultJwtSecret: boolean
+  mockFallback: boolean
   upstreamTimeoutMs: number
-  services: Record<ServiceName, string>
+  services: Record<ServiceName, ServiceTarget>
 }
 
 export const DEV_DEFAULT_JWT_SECRET = "dev-only-jwt-secret-change-me"
@@ -46,12 +49,33 @@ function parsePositiveInt(
   return value
 }
 
-function parseServiceUrl(
+function parseBoolean(
   name: string,
   raw: string | undefined,
-  fallback: string,
-): string {
-  const value = (raw?.trim() || fallback).replace(/\/+$/, "")
+  fallback: boolean,
+): boolean {
+  const value = raw?.trim().toLowerCase()
+  if (!value) return fallback
+  if (value === "true" || value === "1") return true
+  if (value === "false" || value === "0") return false
+  throw new Error(`Invalid ${name} value: "${raw}". Expected true or false.`)
+}
+
+function parseServiceTarget(
+  name: string,
+  raw: string | undefined,
+  fallbackUrl: string,
+  mockFallback: boolean,
+): ServiceTarget {
+  const trimmed = raw?.trim()
+  if (!trimmed) {
+    return mockFallback ? { mode: "mock" } : { mode: "proxy", url: fallbackUrl }
+  }
+  if (trimmed.toLowerCase() === "mock") {
+    return { mode: "mock" }
+  }
+
+  const value = trimmed.replace(/\/+$/, "")
   let parsed: URL
   try {
     parsed = new URL(value)
@@ -61,7 +85,7 @@ function parseServiceUrl(
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new Error(`Invalid ${name} protocol: "${parsed.protocol}".`)
   }
-  return value
+  return { mode: "proxy", url: value }
 }
 
 function parseCorsOrigin(raw: string | undefined): boolean | string[] {
@@ -87,6 +111,7 @@ export function loadConfig(
 
   const secret = rawSecret || DEV_DEFAULT_JWT_SECRET
   const usingDefaultJwtSecret = !rawSecret
+  const mockFallback = parseBoolean("MOCK_FALLBACK", env.MOCK_FALLBACK, false)
 
   const issuer = env.JWT_ISSUER?.trim() || undefined
   const audience = env.JWT_AUDIENCE?.trim() || undefined
@@ -102,36 +127,42 @@ export function loadConfig(
       ...(audience ? { audience } : {}),
     },
     usingDefaultJwtSecret,
+    mockFallback,
     upstreamTimeoutMs: parsePositiveInt(
       "UPSTREAM_TIMEOUT_MS",
       env.UPSTREAM_TIMEOUT_MS,
       10_000,
     ),
     services: {
-      identity: parseServiceUrl(
+      identity: parseServiceTarget(
         "IDENTITY_SERVICE_URL",
         env.IDENTITY_SERVICE_URL,
         "http://localhost:8081",
+        mockFallback,
       ),
-      registry: parseServiceUrl(
+      registry: parseServiceTarget(
         "REGISTRY_SERVICE_URL",
         env.REGISTRY_SERVICE_URL,
         "http://localhost:8082",
+        mockFallback,
       ),
-      inventory: parseServiceUrl(
+      inventory: parseServiceTarget(
         "INVENTORY_SERVICE_URL",
         env.INVENTORY_SERVICE_URL,
         "http://localhost:8083",
+        mockFallback,
       ),
-      sales: parseServiceUrl(
+      sales: parseServiceTarget(
         "SALES_SERVICE_URL",
         env.SALES_SERVICE_URL,
         "http://localhost:8084",
+        mockFallback,
       ),
-      finance: parseServiceUrl(
+      finance: parseServiceTarget(
         "FINANCE_SERVICE_URL",
         env.FINANCE_SERVICE_URL,
         "http://localhost:8085",
+        mockFallback,
       ),
     },
   }
