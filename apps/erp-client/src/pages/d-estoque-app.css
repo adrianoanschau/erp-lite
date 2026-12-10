@@ -1,0 +1,227 @@
+.d-estoque-app {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  display: flex;
+  flex-direction: row;
+  gap: 0px;
+  padding: 0px 0px 0px 0px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0px 12px 40px 0px rgba(17, 24, 39, 0.06);
+}
+
+.d-estoque-main {
+  flex: 1 1 0;
+  align-self: stretch;
+  width: 1207px;
+  height: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 32px 32px 32px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background: #F4F5F8;
+}
+.d-estoque-header {
+  align-self: stretch;
+  width: 1143px;
+  display: flex;
+  flex-direction: row;
+  gap: 0px;
+  padding: 0px 0px 0px 0px;
+  justify-content: space-between;
+  align-items: center;
+}
+.d-estoque-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0px 0px 0px 0px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.d-estoque-title {
+  color: #111827;
+  font-family: "Inter";
+  font-size: 28px;
+  font-weight: 600;
+}
+.d-estoque-support {
+  color: #4B5563;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 400;
+}
+.d-estoque-primary {
+  height: 44px;
+  display: flex;
+  flex-direction: row;
+  gap: 0px;
+  padding: 0px 16px 0px 16px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background: #2563EB;
+}
+.d-estoque-primary-l {
+  color: #FFFFFF;
+  font-family: "Inter";
+  font-size: 16px;
+  font-weight: 500;
+}
+.d-estoque-lista {
+  overflow: hidden; /* Corta os cantos dos itens internos para seguirem o arredondamento da lista */
+}
+
+.d-estoque-r0-static {
+  width: 1095px;
+  display: flex;
+  border-radius: 12px 12px 0px 0px;
+  flex-direction: row;
+  gap: 0px;
+  padding: 12px 16px 12px 16px;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+}
+.d-estoque-r2-static {
+  width: 1095px;
+  display: flex;
+  border-radius: 0px 0px 12px 12px;
+  flex-direction: row;
+  gap: 0px;
+  padding: 12px 16px 12px 16px;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+}
+
+.d-estoque-lista > div:not(:last-child) {
+  border-bottom: 1px solid #E5E7EB;
+}
+.d-estoque-r0-static {
+  width: 1095px;
+  display: flex;
+  border-radius: 12px;
+  flex-direction: row;
+  gap: 0px;
+  padding: 12px 16px 12px 16px;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+}
+.d-estoque-r0-txt {
+  flex: 1 1 0;
+  width: 1036px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0px 0px 0px 0px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.d-estoque-r0-t {
+  color: #111827;
+  font-family: "Inter";
+  font-size: 16px;
+  font-weight: 500;
+}
+.d-estoque-r0-m {
+  color: #4B5563;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 400;
+}
+.d-estoque-right0 {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  padding: 0px 0px 0px 0px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+
+.d-estoque-r1-static {
+  width: 1095px;
+  display: flex;
+  flex-direction: row;
+  gap: 0px;
+  padding: 12px 16px 12px 16px;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+}
+.d-estoque-r1-txt {
+  flex: 1 1 0;
+  width: 1042px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0px 0px 0px 0px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.d-estoque-r1-m {
+  color: #4B5563;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 400;
+}
+
+
+.d-estoque-r2-static {
+  width: 1095px;
+  display: flex;
+  border-radius: 12px;
+  flex-direction: row;
+  gap: 0px;
+  padding: 12px 16px 12px 16px;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+}
+
+
+.d-estoque-r2-m {
+  color: #4B5563;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 400;
+}
+
+
+.d-estoque-desvios {
+  align-self: stretch;
+  width: 1143px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0px 0px 0px 0px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.d-estoque-d0 {
+  color: #2563EB;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 500;
+}
+.d-estoque-d1 {
+  color: #2563EB;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 500;
+}
+.d-estoque-d2 {
+  color: #2563EB;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 500;
+}
+
