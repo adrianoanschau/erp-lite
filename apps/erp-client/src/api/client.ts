@@ -1,3 +1,5 @@
+import { clearToken, getToken } from "../auth/session"
+
 const base = import.meta.env.VITE_API_BASE_URL ?? ""
 
 export type ApiErrorBody = {
@@ -29,7 +31,7 @@ export async function api<T>(
   path: string,
   { method = "GET", body }: RequestOptions = {},
 ): Promise<T | null> {
-  const token = localStorage.getItem("erp-token")
+  const token = getToken()
   const headers: Record<string, string> = {}
   if (body !== undefined) headers["Content-Type"] = "application/json"
   if (token) headers.Authorization = `Bearer ${token}`
@@ -41,6 +43,12 @@ export async function api<T>(
   })
 
   if (response.status === 204) return null
+
+  if (response.status === 401 && token && path !== "/auth/login") {
+    clearToken()
+    window.location.assign("/login")
+    return null
+  }
 
   const payload: unknown = await response.json().catch(() => null)
   if (!response.ok) {
