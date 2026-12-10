@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom"
 import Shell from "./components/Shell"
 import { CustomersProvider } from "./context/CustomersContext"
 import Placeholder from "./pages/Placeholder"
+import Pedidos from "./pages/Pedidos"
 
 export default function App() {
   return (
@@ -27,7 +28,7 @@ export default function App() {
           element={<Placeholder title="Fornecedores" />}
         />
         <Route path="estoque" element={<Placeholder title="Estoque" />} />
-        <Route path="vendas" element={<Placeholder title="Vendas" />} />
+        <Route path="vendas" element={<Pedidos />} />
         <Route path="financeiro" element={<Placeholder title="Financeiro" />} />
         <Route path="cadastros" element={<Placeholder title="Cadastros" />} />
         <Route path="conta" element={<Placeholder title="Conta" />} />
