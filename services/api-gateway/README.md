@@ -35,6 +35,34 @@ Todas as demais rotas dos prefixos do contrato exigem `Authorization: Bearer <ac
 
 Nas chamadas autenticadas, o gateway descarta cabeçalhos `x-user-*` enviados pelo cliente e repassa ao microsserviço os dados verificados do token (`x-user-id`, `x-user-email` e `x-user-name`, quando presentes).
 
+### Upstreams indisponíveis e erros do gateway
+
+Todas as falhas geradas pelo próprio gateway seguem o envelope de erro do contrato (`{ "error": { "code", "message" } }`):
+
+| Status | Código                | Quando ocorre                                                                  |
+| ------ | --------------------- | ------------------------------------------------------------------------------ |
+| `400`  | `invalid_json`        | Corpo da requisição não é JSON válido.                                         |
+| `401`  | `unauthorized`        | Rota protegida chamada sem `Authorization: Bearer` válido.                     |
+| `404`  | `not_found`           | Caminho fora de `/healthcheck`, `/health`, `/docs` e dos prefixos do contrato. |
+| `502`  | `service_unavailable` | Microsserviço de destino fora do ar ou inacessível na rede.                    |
+| `504`  | `service_unavailable` | Microsserviço excedeu o limite configurado em `UPSTREAM_TIMEOUT_MS`.           |
+
+### Modo stub / fallback por serviço (`contracts/mock`)
+
+Enquanto apenas parte dos microsserviços está no ar, o gateway pode responder com as fixtures de `contracts/mock/handler.mjs` nos serviços que ainda não existem, mantendo o proxy ativo para os serviços já disponíveis:
+
+- **Por serviço:** defina `mock` na URL daquele serviço (por exemplo, `FINANCE_SERVICE_URL=mock`).
+- **Automático para serviços sem URL:** defina `MOCK_FALLBACK=true` e informe apenas as URLs dos serviços que já estão no ar:
+
+```env
+MOCK_FALLBACK=true
+INVENTORY_SERVICE_URL=http://localhost:8083
+```
+
+Nesse exemplo, `/stocks` e `/stock-movements` seguem para o `inventory-service` real, enquanto os demais prefixos respondem pelo stub do contrato.
+
+Mesmo quando `identity` está em modo `mock`, a validação JWT do gateway continua ativa: `POST /auth/login` assina um JWT HS256 real com `JWT_SECRET` (aceitando as credenciais do mock) para que as chamadas seguintes funcionem tanto nos serviços em stub quanto nos microsserviços reais.
+
 ## Como rodar
 
 Na raiz do monorepo:
@@ -52,6 +80,7 @@ cp services/api-gateway/.env.example services/api-gateway/.env
 Scripts disponíveis:
 
 ```bash
+pnpm gateway:dev                        # atalho na raiz para subir o gateway em modo dev
 pnpm --filter api-gateway dev           # desenvolvimento com recarga automática (porta 3000)
 pnpm --filter api-gateway typecheck     # checagem TypeScript
 pnpm --filter api-gateway build         # compila para dist/
