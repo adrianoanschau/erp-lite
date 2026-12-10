@@ -1,6 +1,6 @@
 import { SignJWT } from "jose"
 import { describe, expect, it } from "vitest"
-import { verifyAccessToken } from "../src/auth.js"
+import { signAccessToken, verifyAccessToken } from "../src/auth.js"
 
 const SECRET = "test-jwt-secret-key-for-unit-tests"
 
@@ -84,5 +84,27 @@ describe("verifyAccessToken", () => {
         audience: "erp-lite",
       }),
     ).toBeNull()
+  })
+
+  it("signs and verifies tokens symmetrically with signAccessToken", async () => {
+    const jwtConfig = {
+      secret: SECRET,
+      issuer: "erp-identity",
+      audience: "erp-lite",
+    }
+    const token = await signAccessToken(
+      {
+        id: "usr_maria",
+        email: "maria@comercio.local",
+        name: "Maria Souza",
+      },
+      jwtConfig,
+    )
+
+    expect(await verifyAccessToken(token, jwtConfig)).toEqual({
+      id: "usr_maria",
+      email: "maria@comercio.local",
+      name: "Maria Souza",
+    })
   })
 })

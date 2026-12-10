@@ -11,13 +11,14 @@ describe("loadConfig", () => {
     expect(config.corsOrigin).toEqual(["http://localhost:5173"])
     expect(config.jwt.secret).toBe(DEV_DEFAULT_JWT_SECRET)
     expect(config.usingDefaultJwtSecret).toBe(true)
+    expect(config.mockFallback).toBe(false)
     expect(config.upstreamTimeoutMs).toBe(10_000)
     expect(config.services).toEqual({
-      identity: "http://localhost:8081",
-      registry: "http://localhost:8082",
-      inventory: "http://localhost:8083",
-      sales: "http://localhost:8084",
-      finance: "http://localhost:8085",
+      identity: { mode: "proxy", url: "http://localhost:8081" },
+      registry: { mode: "proxy", url: "http://localhost:8082" },
+      inventory: { mode: "proxy", url: "http://localhost:8083" },
+      sales: { mode: "proxy", url: "http://localhost:8084" },
+      finance: { mode: "proxy", url: "http://localhost:8085" },
     })
   })
 
@@ -53,8 +54,42 @@ describe("loadConfig", () => {
     })
     expect(config.usingDefaultJwtSecret).toBe(false)
     expect(config.upstreamTimeoutMs).toBe(5000)
-    expect(config.services.identity).toBe("https://identity.onrender.com")
-    expect(config.services.registry).toBe("https://registry.onrender.com")
+    expect(config.services.identity).toEqual({
+      mode: "proxy",
+      url: "https://identity.onrender.com",
+    })
+    expect(config.services.registry).toEqual({
+      mode: "proxy",
+      url: "https://registry.onrender.com",
+    })
+  })
+
+  it("supports MOCK_FALLBACK and explicit per-service mock targets", () => {
+    const mixed = loadConfig({
+      MOCK_FALLBACK: "true",
+      INVENTORY_SERVICE_URL: "http://localhost:8083/",
+    })
+
+    expect(mixed.mockFallback).toBe(true)
+    expect(mixed.services).toEqual({
+      identity: { mode: "mock" },
+      registry: { mode: "mock" },
+      inventory: { mode: "proxy", url: "http://localhost:8083" },
+      sales: { mode: "mock" },
+      finance: { mode: "mock" },
+    })
+
+    const singleMock = loadConfig({
+      MOCK_FALLBACK: "false",
+      FINANCE_SERVICE_URL: "MOCK",
+    })
+
+    expect(singleMock.mockFallback).toBe(false)
+    expect(singleMock.services.finance).toEqual({ mode: "mock" })
+    expect(singleMock.services.sales).toEqual({
+      mode: "proxy",
+      url: "http://localhost:8084",
+    })
   })
 
   it("allows wildcard CORS origin", () => {
@@ -68,9 +103,12 @@ describe("loadConfig", () => {
     )
   })
 
-  it("rejects invalid port, timeout, and service URLs", () => {
+  it("rejects invalid port, timeout, boolean, and service URLs", () => {
     expect(() => loadConfig({ PORT: "99999" })).toThrow(/Invalid PORT/)
     expect(() => loadConfig({ PORT: "abc" })).toThrow(/Invalid PORT/)
+    expect(() => loadConfig({ MOCK_FALLBACK: "maybe" })).toThrow(
+      /Invalid MOCK_FALLBACK/,
+    )
     expect(() => loadConfig({ UPSTREAM_TIMEOUT_MS: "0" })).toThrow(
       /Invalid UPSTREAM_TIMEOUT_MS/,
     )

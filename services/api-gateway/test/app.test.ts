@@ -367,4 +367,169 @@ describe("api-gateway app", () => {
       await unreachableApp.close()
     }
   })
+
+  it("returns 504 in contract error format when an upstream service times out", async () => {
+    const slowServer = createServer((_req, _res) => {
+      // Intentionally keep the response open to trigger headersTimeout
+    })
+
+    await new Promise<void>((resolve) => {
+      slowServer.listen(0, "127.0.0.1", () => resolve())
+    })
+    const address = slowServer.address() as AddressInfo
+
+    const timeoutConfig = loadConfig({
+      JWT_SECRET,
+      UPSTREAM_TIMEOUT_MS: "100",
+      SALES_SERVICE_URL: `http://127.0.0.1:${address.port}`,
+    })
+    const timeoutApp = await buildApp(timeoutConfig, { logger: false })
+
+    try {
+      const res = await timeoutApp.inject({
+        method: "GET",
+        url: "/orders",
+        headers: { authorization: `Bearer ${validToken}` },
+      })
+
+      expect(res.statusCode).toBe(504)
+      expect(res.json()).toEqual({
+        error: {
+          code: "service_unavailable",
+          message: "O serviço demorou para responder.",
+        },
+      })
+    } finally {
+      await timeoutApp.close()
+      slowServer.closeAllConnections()
+      await new Promise<void>((resolve, reject) => {
+        slowServer.close((err) => (err ? reject(err) : resolve()))
+      })
+    }
+  })
+
+  it("supports mixed mock fallback and real proxy while keeping strict JWT validation", async () => {
+    const inventoryStub = await startStubService("inventory")
+    const mixedConfig = loadConfig({
+      JWT_SECRET,
+      MOCK_FALLBACK: "true",
+      INVENTORY_SERVICE_URL: inventoryStub.url,
+    })
+    const mixedApp = await buildApp(mixedConfig, { logger: false })
+
+    try {
+      // Invalid credentials rejected by identity mock
+      const badLogin = await mixedApp.inject({
+        method: "POST",
+        url: "/auth/login",
+        payload: { email: "maria@comercio.local", password: "" },
+      })
+      expect(badLogin.statusCode).toBe(401)
+      expect(badLogin.json()).toEqual({
+        error: {
+          code: "invalid_credentials",
+          message: "E-mail ou senha não confere.",
+        },
+      })
+
+      // Valid login returns a real signed JWT (not literal mock-access-token)
+      const loginRes = await mixedApp.inject({
+        method: "POST",
+        url: "/auth/login",
+        payload: { email: "maria@comercio.local", password: "123" },
+      })
+      expect(loginRes.statusCode).toBe(200)
+      const { accessToken, tokenType } = loginRes.json() as {
+        accessToken: string
+        tokenType: string
+      }
+      expect(tokenType).toBe("Bearer")
+      expect(accessToken).not.toBe("mock-access-token")
+      expect(accessToken.split(".")).toHaveLength(3)
+
+      // Literal static mock token is still rejected by gateway JWT validation
+      const staticTokenRes = await mixedApp.inject({
+        method: "GET",
+        url: "/customers",
+        headers: { authorization: "Bearer mock-access-token" },
+      })
+      expect(staticTokenRes.statusCode).toBe(401)
+
+      // Protected mock routes work with the signed JWT
+      const meRes = await mixedApp.inject({
+        method: "GET",
+        url: "/auth/me",
+        headers: { authorization: `Bearer ${accessToken}` },
+      })
+      expect(meRes.statusCode).toBe(200)
+      expect(meRes.json()).toEqual({
+        id: "usr_maria",
+        name: "Maria Souza",
+        email: "maria@comercio.local",
+      })
+
+      const customersRes = await mixedApp.inject({
+        method: "GET",
+        url: "/customers",
+        headers: { authorization: `Bearer ${accessToken}` },
+      })
+      expect(customersRes.statusCode).toBe(200)
+      expect(
+        (customersRes.json() as { items: unknown[] }).items.length,
+      ).toBeGreaterThan(0)
+
+      const insufficientStockRes = await mixedApp.inject({
+        method: "POST",
+        url: "/orders/sem-saldo/confirm",
+        headers: { authorization: `Bearer ${accessToken}` },
+      })
+      expect(insufficientStockRes.statusCode).toBe(409)
+      expect(insufficientStockRes.json()).toMatchObject({
+        error: { code: "insufficient_stock" },
+      })
+
+      const logoutRes = await mixedApp.inject({
+        method: "POST",
+        url: "/auth/logout",
+        headers: { authorization: `Bearer ${accessToken}` },
+      })
+      expect(logoutRes.statusCode).toBe(204)
+
+      // Malformed JSON returns contract 400 invalid_json
+      const badJsonRes = await mixedApp.inject({
+        method: "POST",
+        url: "/customers",
+        headers: {
+          authorization: `Bearer ${accessToken}`,
+          "content-type": "application/json",
+        },
+        payload: "{invalid-json",
+      })
+      expect(badJsonRes.statusCode).toBe(400)
+      expect(badJsonRes.json()).toEqual({
+        error: {
+          code: "invalid_json",
+          message: "O corpo não é JSON.",
+        },
+      })
+
+      // Real upstream (/stocks) receives the proxied request with verified user headers
+      const stocksRes = await mixedApp.inject({
+        method: "GET",
+        url: "/stocks",
+        headers: { authorization: `Bearer ${accessToken}` },
+      })
+      expect(stocksRes.statusCode).toBe(200)
+      const forwarded = stocksRes.json() as RecordedRequest
+      expect(forwarded.service).toBe("inventory")
+      expect(forwarded.url).toBe("/stocks")
+      expect(forwarded.headers["x-user-id"]).toBe("usr_maria")
+      expect(forwarded.headers["x-user-email"]).toBe("maria@comercio.local")
+    } finally {
+      await mixedApp.close()
+      await new Promise<void>((resolve, reject) => {
+        inventoryStub.server.close((err) => (err ? reject(err) : resolve()))
+      })
+    }
+  })
 })
