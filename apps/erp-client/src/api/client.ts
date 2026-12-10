@@ -1,3 +1,5 @@
+import { clearToken } from "../auth/session"
+
 const base = import.meta.env.VITE_API_BASE_URL ?? ""
 
 export type ApiErrorBody = {
@@ -41,6 +43,12 @@ export async function api<T>(
   })
 
   if (response.status === 204) return null
+
+  if (response.status === 401 && token && path !== "/auth/login") {
+    clearToken()
+    window.location.assign("/login")
+    return null
+  }
 
   const payload: unknown = await response.json().catch(() => null)
   if (!response.ok) {

@@ -1,10 +1,11 @@
 import { useState } from "react"
 import type { SubmitEvent } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useLocation } from "react-router-dom"
 import { api } from "../api/client"
 import Button from "../components/ui/Button"
 import Field from "../components/ui/Field"
 import Logo from "../components/Logo"
+import { setToken }from "../auth/session"
 
 export default function Login() {
   const navigate = useNavigate()
@@ -12,6 +13,8 @@ export default function Login() {
   const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const location = useLocation()
+  const from = location.state?.from?.pathname ?? "/"
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -31,8 +34,8 @@ export default function Login() {
         throw new Error("Não foi possível iniciar sua sessão. Tente novamente.")
       }
 
-      localStorage.setItem("erp-token", session.accessToken)
-      navigate("/", { replace: true })
+      setToken(session.accessToken)
+      navigate(from, { replace: true })
     } catch (loginError) {
       setError(
         loginError instanceof Error
