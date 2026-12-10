@@ -18,17 +18,30 @@ public class InMemoryReceivableRepository implements ReceivableRepository {
     private final ConcurrentHashMap<String, Receivable> receivables =
             new ConcurrentHashMap<>();
 
-    public InMemoryReceivableRepository() {
-        Receivable receivable = new Receivable(
-                "rcv_1041",
-                "1041",
-                new BigDecimal("36.00"),
-                LocalDate.of(2027, 1, 20),
-                ReceivableStatus.OPEN
-        );
+   
+public InMemoryReceivableRepository() {
+    Receivable receivable = new Receivable(
+            "rcv_1041",
+            "1041",
+            new BigDecimal("36.00"),
+            LocalDate.of(2027, 1, 20),
+            ReceivableStatus.OPEN
+    );
 
-        receivables.put(receivable.getId(), receivable);
-    }
+    receivables.put(receivable.getId(), receivable);
+
+    Receivable failedReceivable = new Receivable(
+            "rcv_falha",
+            "1042",
+            new BigDecimal("50.00"),
+            LocalDate.of(2027, 1, 21),
+            ReceivableStatus.OPEN
+    );
+
+    receivables.put(failedReceivable.getId(), failedReceivable);
+}
+
+    
 
     @Override
     public List<Receivable> findAll() {
@@ -45,4 +58,5 @@ public class InMemoryReceivableRepository implements ReceivableRepository {
         receivables.put(receivable.getId(), receivable);
         return receivable;
     }
+    
 }

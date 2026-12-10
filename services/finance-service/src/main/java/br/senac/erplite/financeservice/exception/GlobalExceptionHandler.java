@@ -11,6 +11,21 @@ import br.senac.erplite.financeservice.dto.response.ErrorResponse;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+@ExceptionHandler(PaymentFailedException.class)
+public ResponseEntity<ApiErrorResponse> handlePaymentFailed(
+        PaymentFailedException exception
+) {
+    ErrorResponse error = new ErrorResponse(
+            "payment_failed",
+            exception.getMessage(),
+            null
+    );
+
+    return ResponseEntity
+            .status(HttpStatus.UNPROCESSABLE_ENTITY)
+            .body(new ApiErrorResponse(error));
+}
+
 @ExceptionHandler(ReceivableNotFoundException.class)
 public ResponseEntity<ApiErrorResponse> handleReceivableNotFound(
         ReceivableNotFoundException exception
