@@ -377,13 +377,6 @@ export default function Pedidos() {
               >
                 {finalizado ? "Novo pedido" : "Cancelar"}
               </button>
-              <button
-                type="button"
-                onClick={() => window.history.back()}
-                className="text-sm font-medium text-action-text transition hover:text-action-hover"
-              >
-                Voltar ao caminho
-              </button>
             </div>
 
             {!finalizado && (
