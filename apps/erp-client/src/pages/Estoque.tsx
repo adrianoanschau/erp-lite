@@ -84,10 +84,8 @@ export function Estoque() {
             <p>Nenhum produto encontrado no estoque.</p>
           ) : (
             items.map((item, index) => (
-              <div
-                key={item.productId}
-                className={`d-estoque-r${index % 3}-static`}
-              >
+            <div key={item.productId}>
+              <div className={`d-estoque-r${index % 3}-static`}>
                 <div className={`d-estoque-r${index % 3}-txt`}>
                   <p className={`d-estoque-r${index % 3}-t`}>
                     {item.product?.name ?? "Produto não encontrado"}
@@ -101,7 +99,12 @@ export function Estoque() {
                   </p>
                 </div>
               </div>
-            ))
+
+              {index < items.length - 1 && (
+                <div className={`d-estoque-lista-line${(index % 2) + 1}`}></div>
+              )}
+            </div>
+          ))
           )}
         </div>
         <div className="d-estoque-desvios">
