@@ -1,4 +1,4 @@
-import { clearToken } from "../auth/session"
+import { clearToken, getToken } from "../auth/session"
 
 const base = import.meta.env.VITE_API_BASE_URL ?? ""
 
@@ -31,7 +31,7 @@ export async function api<T>(
   path: string,
   { method = "GET", body }: RequestOptions = {},
 ): Promise<T | null> {
-  const token = localStorage.getItem("erp-token")
+  const token = getToken()
   const headers: Record<string, string> = {}
   if (body !== undefined) headers["Content-Type"] = "application/json"
   if (token) headers.Authorization = `Bearer ${token}`
