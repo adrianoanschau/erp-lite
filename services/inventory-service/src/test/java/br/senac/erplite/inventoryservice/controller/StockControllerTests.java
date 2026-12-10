@@ -1,5 +1,9 @@
 package br.senac.erplite.inventoryservice.controller;
 
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.startsWith;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -7,11 +11,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.DefaultApplicationArguments;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
+
+import br.senac.erplite.inventoryservice.service.StockFixtureInitializer;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -20,14 +28,20 @@ class StockControllerTests {
 	@Autowired
 	private MockMvc mockMvc;
 
+	@Autowired
+	private JdbcTemplate jdbcTemplate;
+
+	@Autowired
+	private StockFixtureInitializer stockFixtureInitializer;
+
 	@Test
 	void listsFixtureStocksInTheContractShape() throws Exception {
 		mockMvc.perform(get("/stocks"))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.items[0].productId").value("prd_pao"))
-				.andExpect(jsonPath("$.items[0].quantity").value(120))
-				.andExpect(jsonPath("$.items[1].productId").value("prd_cafe"))
-				.andExpect(jsonPath("$.items[2].productId").value("prd_leite"));
+				.andExpect(jsonPath("$.items", hasSize(3)))
+				.andExpect(jsonPath("$.items[?(@.productId == 'prd_pao')].quantity", contains(120)))
+				.andExpect(jsonPath("$.items[?(@.productId == 'prd_cafe')].quantity", contains(40)))
+				.andExpect(jsonPath("$.items[?(@.productId == 'prd_leite')].quantity", contains(15)));
 	}
 
 	@Test
@@ -43,7 +57,7 @@ class StockControllerTests {
 								}
 								"""))
 				.andExpect(status().isCreated())
-				.andExpect(jsonPath("$.id").value("mov_1"))
+				.andExpect(jsonPath("$.id", startsWith("mov_")))
 				.andExpect(jsonPath("$.type").value("in"))
 				.andExpect(jsonPath("$.productId").value("prd_http_test"))
 				.andExpect(jsonPath("$.quantity").value(7))
@@ -51,8 +65,31 @@ class StockControllerTests {
 
 		mockMvc.perform(get("/stocks"))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.items[3].productId").value("prd_http_test"))
-				.andExpect(jsonPath("$.items[3].quantity").value(7));
+				.andExpect(jsonPath("$.items[?(@.productId == 'prd_http_test')].quantity", contains(7)));
+		assertEquals(1L, jdbcTemplate.queryForObject(
+				"SELECT COUNT(*) FROM inventory.stock_movements",
+				Long.class));
+	}
+
+	@Test
+	void fixtureInitializationDoesNotRestoreExistingStock() throws Exception {
+		mockMvc.perform(post("/stock-movements")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{
+								  "type": "out",
+								  "productId": "prd_pao",
+								  "quantity": 120,
+								  "origin": "manual"
+								}
+								"""))
+				.andExpect(status().isCreated());
+
+		stockFixtureInitializer.run(new DefaultApplicationArguments(new String[0]));
+
+		mockMvc.perform(get("/stocks"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.items[?(@.productId == 'prd_pao')].quantity", contains(0)));
 	}
 
 	@Test
@@ -87,6 +124,13 @@ class StockControllerTests {
 				.andExpect(status().isConflict())
 				.andExpect(jsonPath("$.error.code").value("insufficient_stock"))
 				.andExpect(jsonPath("$.error.field").doesNotExist());
+
+		mockMvc.perform(get("/stocks"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.items[?(@.productId == 'prd_leite')].quantity", contains(15)));
+		assertEquals(0L, jdbcTemplate.queryForObject(
+				"SELECT COUNT(*) FROM inventory.stock_movements",
+				Long.class));
 	}
 
 	@Test

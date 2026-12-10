@@ -10,6 +10,8 @@ public interface StockRepository {
 
 	int quantityFor(String productId);
 
+	boolean containsProduct(String productId);
+
 	Stock adjustQuantity(String productId, int change);
 
 	void saveMovement(StockMovement movement);
