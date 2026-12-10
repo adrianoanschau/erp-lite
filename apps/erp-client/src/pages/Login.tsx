@@ -5,7 +5,7 @@ import { api } from "../api/client"
 import Button from "../components/ui/Button"
 import Field from "../components/ui/Field"
 import Logo from "../components/Logo"
-import { setToken }from "../auth/session"
+import { setToken } from "../auth/session"
 
 export default function Login() {
   const navigate = useNavigate()
@@ -67,7 +67,7 @@ export default function Login() {
         </section>
 
         <section className="-mt-6 flex flex-1 items-center justify-center rounded-t-xl bg-surface px-6 py-8 md:mt-0 md:w-1/2 md:rounded-none md:px-10">
-          <div className="w-full max-w-100 border border-line bg-surface-subtle p-6 rounded-lg md:bg-surface">
+          <div className="w-full max-w-100 border border-line bg-surface p-6 rounded-lg md:bg-surface">
             <h1 className="text-title font-semibold">Entrar</h1>
             <p className="mt-1 text-sm text-ink-muted">
               Acesse sua conta para continuar.
