@@ -25,7 +25,7 @@ As cadeiras fecharam em 08/12/2026:
 
 O **Adriano** é o tech lead, o gerente de projetos e o DBA, e é dono do `api-gateway` e do contrato. Ele é o único professor presente em sala.
 
-O que permanece em aberto: a **linguagem de cada serviço** (Java, Python, Node ou PHP).
+Os cinco serviços dos alunos usam Java 21, Spring Boot 4.2.0 e Maven. O `api-gateway` é Node (Adriano).
 
 ## Os guias
 
@@ -107,7 +107,7 @@ A = alta, M = média, B = baixa, 0 = sem demanda prevista.
 ## Como usar estes guias
 
 1. **Leia o guia da sua cadeira** (ou do seu serviço). Ele mostra o que é seu, os cartões, as dependências e a curva de carga nas 19 noites.
-2. **A linguagem de cada serviço** ainda fecha com o Adriano. Até lá, o guia do backend vale para Java, Python, Node ou PHP.
+2. **A stack dos serviços** está fechada: Java 21 · Spring Boot 4.2.0 · Maven nos cinco serviços dos alunos; Node no `api-gateway`. O passo a passo do Initializr está no roteiro de 09/12.
 3. **O Adriano mantém** a alocação e os cartões no Trello.
 4. **Se o ritmo real mostrar que algo precisa de ajuste**, o Adriano replaneja o recorte da noite seguinte no Trello. A prioridade é o fluxo principal chegar aos marcos, sem expandir o escopo.
 
@@ -173,7 +173,6 @@ O backlog diz o cargo responsável de cada cartão, e não diz de qual cadeira. 
 
 ## Pontos em aberto que aparecem nos guias
 
-- A linguagem de cada serviço.
 - Divisão dos cartões de acesso e sessão entre a casca e o `identity-service` (proposta acima).
 - Chamadas internas entre serviços (baixa de estoque e lançamento da conta a receber na confirmação da venda): o contrato v1 descreve as rotas do cliente, e a operação interna precisa entrar em versão publicada pelo Adriano.
 - Regra do vencimento da conta a receber.

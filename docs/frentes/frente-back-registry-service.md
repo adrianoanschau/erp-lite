@@ -55,9 +55,9 @@ A Rede Pedrini tem uma planilha por loja e **nenhum cadastro único de produto**
 
 ## 5. Tecnologias e o que você pratica
 
-**Usa:** a linguagem combinada para o serviço (Java, Python, Node ou PHP), um ORM, PostgreSQL (Supabase, um schema por serviço, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da linguagem, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
+**Usa:** Java 21, Spring Boot 4.2.0, Maven, springdoc, um ORM, PostgreSQL (Supabase, schema `registry`, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da stack, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-A linguagem do serviço (Java, Python, Node ou PHP) segue em aberto. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
+Stack fechada em 09/12/2026 para os cinco serviços dos alunos (item 9). O passo a passo do Initializr está no roteiro de 09/12. O `api-gateway` é Node.
 
 **Você pratica e aprende:**
 - **CRUD completo** com validação por campo e erro padronizado do contrato.
@@ -132,7 +132,6 @@ Apoio é prática normal de software house: a entrega é do time. Antes de assum
 
 ## 8. Pontos a fechar com o Adriano
 
-- Linguagem do serviço.
 - Código de erro para documento duplicado (o contrato v1 só tem `validation` com `field`). Propor ao Adriano.
 - Unicidade do SKU: o cliente quer cadastro único com SKU, e o cartão R2 não fixa a regra.
 - Se a entrada de estoque referencia fornecedor (R3).

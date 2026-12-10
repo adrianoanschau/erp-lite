@@ -1,0 +1,133 @@
+# When a non-draft PR opens (or gains a linked issue), move linked Project
+# items from "Em andamento" to "Em revisão" on Projeto Integrador - ERP Lite.
+#
+# Requires repo secret PROJECTS_PAT: a classic PAT with `repo` + `project`
+# (user-owned Projects are not writable with the default GITHUB_TOKEN).
+
+name: Project · PR moves issues to Em revisão
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - ready_for_review
+      - edited
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+concurrency:
+  group: project-pr-to-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  move-linked-issues:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Move linked issues from Em andamento to Em revisão
+        env:
+          GH_TOKEN: ${{ secrets.PROJECTS_PAT }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PROJECT_ID: PVT_kwHOAIfUiM4BvNUg
+          STATUS_FIELD_ID: PVTSSF_lAHOAIfUiM4BvNUgzhtOZmk
+          STATUS_EM_ANDAMENTO: 47fc9ee4
+          STATUS_EM_REVISAO: df73e18b
+        run: |
+          set -euo pipefail
+
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "Missing secret PROJECTS_PAT (classic PAT with repo + project)."
+            exit 1
+          fi
+
+          issues_json="$(gh api graphql -f query='
+            query($owner:String!, $repo:String!, $number:Int!) {
+              repository(owner:$owner, name:$repo) {
+                pullRequest(number:$number) {
+                  closingIssuesReferences(first:20) {
+                    nodes { id number title }
+                  }
+                }
+              }
+            }
+          ' -f owner="$OWNER" -f repo="$REPO" -F number="$PR_NUMBER")"
+
+          mapfile -t issue_ids < <(echo "$issues_json" | jq -r '
+            .data.repository.pullRequest.closingIssuesReferences.nodes[]?.id
+          ')
+
+          if [ "${#issue_ids[@]}" -eq 0 ] || [ -z "${issue_ids[0]:-}" ]; then
+            echo "No linked issues (use Closes #N / Fixes #N in the PR body)."
+            exit 0
+          fi
+
+          for issue_id in "${issue_ids[@]}"; do
+            issue_number="$(echo "$issues_json" | jq -r --arg id "$issue_id" '
+              .data.repository.pullRequest.closingIssuesReferences.nodes[]
+              | select(.id == $id) | .number
+            ')"
+
+            items_json="$(gh api graphql -f query='
+              query($id:ID!) {
+                node(id:$id) {
+                  ... on Issue {
+                    projectItems(first:20) {
+                      nodes {
+                        id
+                        project { id }
+                        fieldValueByName(name:"Status") {
+                          ... on ProjectV2ItemFieldSingleSelectValue {
+                            name
+                            optionId
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ' -f id="$issue_id")"
+
+            item_id="$(echo "$items_json" | jq -r --arg project "$PROJECT_ID" '
+              .data.node.projectItems.nodes[]
+              | select(.project.id == $project)
+              | .id
+            ' | head -n1)"
+            current="$(echo "$items_json" | jq -r --arg project "$PROJECT_ID" '
+              .data.node.projectItems.nodes[]
+              | select(.project.id == $project)
+              | .fieldValueByName.optionId // empty
+            ' | head -n1)"
+
+            if [ -z "$item_id" ] || [ "$item_id" = "null" ]; then
+              echo "Issue #$issue_number is not on the project. Skip."
+              continue
+            fi
+
+            if [ "$current" != "$STATUS_EM_ANDAMENTO" ]; then
+              echo "Issue #$issue_number status is not Em andamento. Skip."
+              continue
+            fi
+
+            gh api graphql -f query='
+              mutation($project:ID!, $item:ID!, $field:ID!, $value:String!) {
+                updateProjectV2ItemFieldValue(input:{
+                  projectId:$project
+                  itemId:$item
+                  fieldId:$field
+                  value:{ singleSelectOptionId:$value }
+                }) {
+                  projectV2Item { id }
+                }
+              }
+            ' -f project="$PROJECT_ID" -f item="$item_id" \
+              -f field="$STATUS_FIELD_ID" -f value="$STATUS_EM_REVISAO" --silent
+
+            echo "Issue #$issue_number: Em andamento → Em revisão"
+          done

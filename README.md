@@ -33,7 +33,7 @@ O contrato para ler no navegador é `contracts/api.html`.
 - Telas: `apps/erp-client/src`. Troque o `Placeholder` de cada rota em `src/App.tsx`.
 - Contextos: `src/context/CustomersContext.tsx` já busca, cria e atualiza clientes. Na tela, chame `useCustomers()`. Produtos, fornecedores e os demais seguem esse arquivo.
 - Chamadas: `api('/customers')` em `src/api/client.ts`. Com `VITE_API_BASE_URL` vazio, a chamada fica na API estática. Quando o gateway existir, esse endereço aponta para ele.
-- Serviços: cada pasta em `services/` está pronta para receber código. A linguagem de cada um fecha na alocação. A resposta com dados falsos é trabalho da turma, alinhada ao contrato.
+- Serviços: cada pasta em `services/` entra no workspace do pnpm (`services/*`) com um `package.json` mínimo. A linguagem de cada um fecha na alocação. Se não for Node, o pacote sai do workspace e o motivo fica no README da pasta. A resposta com dados falsos é trabalho da turma, alinhada ao contrato.
 
 ## Exemplos que a API estática já devolve
 

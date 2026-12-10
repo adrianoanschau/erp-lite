@@ -56,9 +56,9 @@ Os pedidos do atacado chegam pelo **WhatsApp** e alguém redigita. Este serviço
 
 ## 5. Tecnologias e o que você pratica
 
-**Usa:** a linguagem combinada para o serviço (Java, Python, Node ou PHP), um ORM, PostgreSQL (Supabase, um schema por serviço, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da linguagem, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
+**Usa:** Java 21, Spring Boot 4.2.0, Maven, springdoc, um ORM, PostgreSQL (Supabase, schema `sales`, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da stack, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-A linguagem do serviço (Java, Python, Node ou PHP) segue em aberto. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
+Stack fechada em 09/12/2026 para os cinco serviços dos alunos (item 9). O passo a passo do Initializr está no roteiro de 09/12. O `api-gateway` é Node.
 
 **Você pratica e aprende:**
 - **Orquestração entre serviços** pelo contrato: chamar, tratar falha e decidir o que fazer quando uma chamada dá certo e a outra não.
@@ -133,7 +133,6 @@ Em janeiro, o fôlego é menor. É a hora de receber apoio de quem terminou ante
 
 ## 8. Pontos a fechar com o Adriano
 
-- Linguagem do serviço.
 - **Chamadas internas entre serviços:** o contrato v1 descreve as rotas que o cliente usa e não descreve o lançamento da conta a receber pelo `sales-service`. A operação precisa entrar em uma versão do contrato, publicada pelo Adriano.
 - O que fazer se a baixa de estoque der certo e o lançamento falhar (compensação).
 - Confirmar duas vezes o mesmo pedido: idempotente ou recusado (S2)?

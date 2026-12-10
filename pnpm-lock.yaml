@@ -64,6 +64,16 @@ importers:
         specifier: ^6.3.5
         version: 6.4.6(jiti@2.7.0)(lightningcss@1.33.0)
 
+  services/api-gateway: {}
+
+  services/finance-service: {}
+
+  services/identity-service: {}
+
+  services/registry-service: {}
+
+  services/sales-service: {}
+
 packages:
 
   '@babel/code-frame@7.29.17':

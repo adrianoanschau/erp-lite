@@ -59,9 +59,9 @@ Na Rede Pedrini **não existe cadastro público**. A equipe do atacarejo entra p
 
 ## 5. Tecnologias e o que você pratica
 
-**Usa:** a linguagem combinada para o serviço (Java, Python, Node ou PHP), um ORM, PostgreSQL (Supabase, um schema por serviço, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da linguagem, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
+**Usa:** Java 21, Spring Boot 4.2.0, Maven, um ORM, PostgreSQL (Supabase, schema `identity`, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da stack, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-A linguagem do serviço (Java, Python, Node ou PHP) segue em aberto. Este guia vale para qualquer uma delas. O que muda é a ferramenta de teste e o ORM, não o contrato.
+O padrão vale para os cinco serviços dos alunos (item 9 fechado em 09/12/2026). O roteiro de 09/12 indica Spring Boot 4.2.0 como a versão estável e usa o Maven Wrapper para executar o serviço. O `api-gateway` permanece em Node.
 
 **Você pratica e aprende:**
 - **JWT:** emissão, expiração e o que o gateway precisa para validar.
@@ -137,7 +137,6 @@ Apoio é prática normal de software house: a entrega é do time. Antes de assum
 
 ## 8. Pontos a fechar com o Adriano
 
-- Linguagem do serviço.
 - Como o JWT é assinado e validado entre `identity-service` e gateway (combinar com o Adriano antes de 10/12).
 - Prazo de validade do token e se há renovação.
 - Conta e chave do serviço de e-mail.

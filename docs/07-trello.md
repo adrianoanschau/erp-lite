@@ -13,7 +13,7 @@ Ordem da esquerda para a direita:
 | Backlog | Histórias e tarefas ainda não prontas para começar, ou ainda não priorizadas para a semana. |
 | Pronto para começar | Passou no DoR. Pode ser puxada na noite. |
 | Em andamento | Alguém está executando. Evite acumular muitos cartões com a mesma pessoa. |
-| Em revisão | Código em pull request ou tela aguardando aceite de UX. Mudança de contrato espera a versão publicada pelo gerente de projetos. |
+| Em revisão | Código em pull request ou tela aguardando aceite de UX. Mudança de contrato espera a versão publicada pelo gerente de projetos. No Project do GitHub, ao abrir um PR com `Closes #N` (issue em "Em andamento"), a automação move o cartão para esta coluna. |
 | Em teste | DoR de QA atendido: há critério de aceite e uma versão testável. |
 | Concluído | Passou no DoD do cartão. Evidência anexada. |
 
