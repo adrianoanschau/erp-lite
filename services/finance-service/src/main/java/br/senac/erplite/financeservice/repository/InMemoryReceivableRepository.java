@@ -2,12 +2,13 @@
 package br.senac.erplite.financeservice.repository;
 
 import br.senac.erplite.financeservice.model.Receivable;
-import br.senac.erplite.financeservice.model.ReceivableStatus;
-
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Repository;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -18,30 +19,26 @@ public class InMemoryReceivableRepository implements ReceivableRepository {
     private final ConcurrentHashMap<String, Receivable> receivables =
             new ConcurrentHashMap<>();
 
-   
-public InMemoryReceivableRepository() {
-    Receivable receivable = new Receivable(
-            "rcv_1041",
-            "1041",
-            new BigDecimal("36.00"),
-            LocalDate.of(2027, 1, 20),
-            ReceivableStatus.OPEN
-    );
+    public InMemoryReceivableRepository(JsonMapper objectMapper) {
+        try (InputStream input = new ClassPathResource("receivables.json")
+                .getInputStream()) {
 
-    receivables.put(receivable.getId(), receivable);
+            List<Receivable> fixture = objectMapper.readValue(
+                    input,
+                    new TypeReference<List<Receivable>>() {}
+            );
 
-    Receivable failedReceivable = new Receivable(
-            "rcv_falha",
-            "1042",
-            new BigDecimal("50.00"),
-            LocalDate.of(2027, 1, 21),
-            ReceivableStatus.OPEN
-    );
+            fixture.forEach(receivable ->
+                    receivables.put(receivable.getId(), receivable)
+            );
 
-    receivables.put(failedReceivable.getId(), failedReceivable);
-}
-
-    
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "Failed to load receivables fixture.",
+                    exception
+            );
+        }
+    }
 
     @Override
     public List<Receivable> findAll() {
@@ -58,5 +55,4 @@ public InMemoryReceivableRepository() {
         receivables.put(receivable.getId(), receivable);
         return receivable;
     }
-    
 }
