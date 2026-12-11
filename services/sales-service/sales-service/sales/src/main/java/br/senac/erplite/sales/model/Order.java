@@ -1,8 +1,14 @@
+package br.senac.erplite.sales.model;
+
+import java.math.BigDecimal;
+import java.util.List;
+
 public class Order {
     private String id;
     private String customerId;
-    private Integer total;
+    private BigDecimal total;
     private String status;
+    private List<OrderItem> itens;
 
     // Getters and Setters
 
@@ -25,11 +31,11 @@ public class Order {
     }
 
     // TOTAL
-    public Integer getTotal() {
+    public BigDecimal getTotal() {
         return total;
     }
 
-    public void setTotal(Integer total) {
+    public void setTotal(BigDecimal total) {
         this.total = total;
     }
 
@@ -40,6 +46,15 @@ public class Order {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    // Implementando a lista para os items
+    public List<OrderItem> getItems() {
+        return itens;
+    }
+
+    public void setItems(List<OrderItem> itens) {
+        this.itens = itens;
     }
 
 }

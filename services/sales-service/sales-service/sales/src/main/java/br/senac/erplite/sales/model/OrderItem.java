@@ -1,3 +1,7 @@
+package br.senac.erplite.sales.model;
+
+import java.math.BigDecimal;
+
 public class OrderItem {
 
     // PK
@@ -8,7 +12,7 @@ public class OrderItem {
 
     private String productId;
     private Integer quantity;
-    private Integer price;
+    private BigDecimal price;
 
     // Getters and Setters
 
@@ -49,11 +53,11 @@ public class OrderItem {
     }
 
     // PRICE
-    public Integer getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(Integer price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 

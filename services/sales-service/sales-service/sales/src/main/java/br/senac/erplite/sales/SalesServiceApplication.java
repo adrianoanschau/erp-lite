@@ -1,4 +1,4 @@
-package br.senac.erplite.sales_service;
+package br.senac.erplite.sales;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

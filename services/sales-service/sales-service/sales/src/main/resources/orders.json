@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "id": "1042",
+      "customerId": "cus_maria",
+      "status": "draft",
+      "total": 18.00,
+      "itens": [
+        {
+          "productId": "prd_pao",
+          "quantity": 12,
+          "unitPrice": 1.50,
+          "total": 18.00
+        }
+      ]
+    },
+
+    {
+      "id": "1041",
+      "customerId": "cus_joao",
+      "status": "confirmed",
+      "total": 36.00,
+      "itens": [
+        {
+          "productId": "prd_pao",
+          "quantity": 24,
+          "unitPrice": 1.50,
+          "total": 36.00
+        }
+      ]
+    }
+  ]
+}

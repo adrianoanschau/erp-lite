@@ -43,6 +43,12 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Jackson for JSON processing -->
+        <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-jackson</artifactId>
+      </dependency>
+
     </dependencies>
 
     <build>
