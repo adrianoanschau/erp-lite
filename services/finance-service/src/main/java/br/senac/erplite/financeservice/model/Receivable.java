@@ -1,0 +1,51 @@
+package br.senac.erplite.financeservice.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+public class Receivable {
+
+    private String id;
+    private String orderId;
+    private BigDecimal amount;
+    private LocalDate dueDate;
+    private ReceivableStatus status;
+
+    public Receivable(
+            String id,
+            String orderId,
+            BigDecimal amount,
+            LocalDate dueDate,
+            ReceivableStatus status
+    ) {
+        this.id = id;
+        this.orderId = orderId;
+        this.amount = amount;
+        this.dueDate = dueDate;
+        this.status = status;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getOrderId() {
+        return orderId;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public ReceivableStatus getStatus() {
+        return status;
+    }
+
+    public void markAsPaid() {
+        this.status = ReceivableStatus.PAID;
+    }
+}
