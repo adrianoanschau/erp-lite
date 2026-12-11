@@ -33,7 +33,7 @@ Os nomes fecharam em 04/12/2026. As cadeiras internas fecharam em 08/12/2026. Se
 | QA | Plano de teste, execução nos marcos e evidências | Giovana |
 | Transversal | Tech lead, gerente de projetos, DBA e `api-gateway` | Adriano |
 
-A linguagem de cada microsserviço segue em aberto no item 9 de `decisoes-em-aberto.md`.
+Os cinco serviços dos alunos usam Java 21, Spring Boot 4.2.0 e Maven (item 9 de `decisoes-em-aberto.md`, fechado em 09/12/2026). O `api-gateway` é Node · Fastify · TypeScript, com o Adriano.
 
 ### O que essa formação significa
 
@@ -80,7 +80,7 @@ A cadeira de banco ficou fechada em 03/12/2026: nenhum aluno a ocupa. A estrutur
 
 ### Dev de microsserviço (backend)
 
-- **Responsabilidades.** Implementar um ou mais serviços no contrato publicado em HTML, na linguagem combinada (Java, Python, Node ou PHP). Começar com dados falsos. Trocar a persistência sem quebrar o contrato. Gerar a documentação das rotas do serviço no estilo OpenAPI. Tratar erros e autenticação nas rotas protegidas. Participar da integração com os demais serviços (em especial a confirmação da venda). Manter testes unitários do próprio serviço, na ferramenta da linguagem escolhida.
+- **Responsabilidades.** Implementar o serviço da cadeira no contrato publicado em HTML, em Java 21 com Spring Boot 4.2.0 e Maven. Começar com dados falsos. Trocar a persistência sem quebrar o contrato. Gerar a documentação das rotas do serviço no estilo OpenAPI (springdoc). Tratar erros e autenticação nas rotas protegidas. Participar da integração com os demais serviços (em especial a confirmação da venda). Manter testes unitários do próprio serviço.
 - **Entregáveis.** Código do serviço, endpoints alinhados a `contracts/api.html`, documentação das rotas no estilo OpenAPI, suíte de testes unitários com boa cobertura das regras daquele serviço, instruções de como subir o serviço e de como rodar os testes, evidência de que as rotas respondem ao contrato.
 - **Ferramentas.** Linguagem escolhida, GitHub, contrato OpenAPI, ferramenta de teste de API (por exemplo, Insomnia, Bruno ou Postman), banco quando a persistência entrar.
 - **Como é avaliado.** Qualidade da implementação frente ao contrato, previsibilidade das respostas, cobertura dos testes unitários das regras do serviço, participação nos PRs e contribuição para o fluxo principal. Ver indicador 4 e a parte individual em `09-avaliacao.md`.

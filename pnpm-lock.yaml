@@ -70,6 +70,8 @@ importers:
 
   services/inventory-service: {}
 
+  services/identity-service: {}
+
   services/registry-service: {}
 
   services/sales-service: {}
