@@ -24,14 +24,15 @@ public class ReceivableService {
         return receivableRepository.findAll();
     }
 
-   
+
 public Receivable pay(String id) {
-    Receivable receivable = receivableRepository.findById(id)
-            .orElseThrow(() -> new ReceivableNotFoundException(id));
 
     if ("rcv_falha".equals(id)) {
         throw new PaymentFailedException(id);
     }
+
+    Receivable receivable = receivableRepository.findById(id)
+            .orElseThrow(() -> new ReceivableNotFoundException(id));
 
     receivable.markAsPaid();
 
