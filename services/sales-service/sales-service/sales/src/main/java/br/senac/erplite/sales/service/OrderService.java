@@ -1,4 +1,3 @@
-
 package br.senac.erplite.sales.service;
 
 import br.senac.erplite.sales.model.Order;
