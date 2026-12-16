@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import Logo from "./Logo"
 
-// Painel azul + cartão do formulário. Usado por Login e CreatePassword.
+// Painel azul e o cartão do form. Login e CreatePassword tão usando.
 export default function AuthPage({ children }: { children: ReactNode }) {
   return (
     <main className="min-h-screen bg-canvas font-sans md:h-screen">

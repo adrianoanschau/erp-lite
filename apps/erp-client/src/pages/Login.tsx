@@ -1,13 +1,17 @@
 import { useState } from "react"
 import type { SubmitEvent } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
+import { Info } from "lucide-react"
 import { api } from "../api/client"
 import AuthPage from "../components/AuthPage"
 import Button from "../components/ui/Button"
 import Field from "../components/ui/Field"
 import { setToken } from "../auth/session"
 
-type LocationState = { from?: { pathname: string } } | null
+type LocationState = {
+  from?: { pathname: string }
+  passwordCreated?: boolean
+} | null
 
 export default function Login() {
   const navigate = useNavigate()
@@ -58,6 +62,16 @@ export default function Login() {
       </p>
 
       <form className="mt-8 flex flex-col gap-5" onSubmit={handleSubmit}>
+        {state?.passwordCreated && (
+          <div
+            role="status"
+            className="flex items-start gap-2 rounded-md border border-action/30 bg-action-subtle px-4 py-3 text-sm font-medium text-ink"
+          >
+            <Info size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-action-text" />
+            Senha criada. Entre com seu e-mail e a senha nova.
+          </div>
+        )}
+
         <Field
           label="E-mail"
           type="email"
