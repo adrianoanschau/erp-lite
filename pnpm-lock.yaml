@@ -66,8 +66,6 @@ importers:
 
   services/api-gateway: {}
 
-  services/finance-service: {}
-
   services/identity-service: {}
 
   services/registry-service: {}
