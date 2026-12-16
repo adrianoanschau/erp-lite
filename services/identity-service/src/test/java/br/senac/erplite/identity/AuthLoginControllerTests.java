@@ -75,11 +75,11 @@ class AuthLoginControllerTests {
 	}
 
 	@Test
-	void rejectsCredentialsUntilFirstAccessSetsPassword() throws Exception {
+	void rejectsWrongPassword() throws Exception {
 		mockMvc.perform(post("/auth/login")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("""
-					{"email":"maria@comercio.local","password":"any-non-empty-password"}
+					{"email":"maria@comercio.local","password":"wrong-password"}
 					"""))
 			.andExpect(status().isUnauthorized())
 			.andExpect(jsonPath("$.error.code").value("invalid_credentials"))

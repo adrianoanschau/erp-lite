@@ -19,6 +19,7 @@ public class InMemoryUserRepository implements UserRepository {
 		)
 	);
 
+	@Override
 	public Optional<User> findById(String id) {
 		return Optional.ofNullable(users.get(id));
 	}

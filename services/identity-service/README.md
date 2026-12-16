@@ -13,15 +13,18 @@ Microsserviço de autenticação do ERP Lite. Implementa setup zero, convites se
 
 Requer JDK 21 configurado no `JAVA_HOME`.
 
-Para ambiente local, o serviço usa um segredo JWT somente de desenvolvimento
-e expiração de 3600 segundos. Em outro ambiente, configure:
+O serviço inicia em `http://localhost:8081`, a porta configurada no gateway.
+
+Para validar os tokens emitidos pelo identity, o gateway e este serviço precisam
+usar exatamente o mesmo `JWT_SECRET`, com pelo menos 32 bytes. O valor local de
+desenvolvimento é o mesmo do `services/api-gateway/.env.example`. A aplicação
+Java não carrega arquivos `.env`; defina as variáveis no ambiente antes de
+iniciá-la. Não use o segredo de exemplo em produção.
 
 ```powershell
-$env:JWT_SECRET="um-segredo-proprio-com-pelo-menos-32-bytes"
+$env:JWT_SECRET="dev-only-jwt-secret-change-me-at-least-32-bytes"
 $env:JWT_EXPIRATION_SECONDS="3600"
 ```
-
-O segredo real não deve ser commitado.
 
 No PowerShell, nesta pasta:
 
@@ -29,12 +32,10 @@ No PowerShell, nesta pasta:
 .\mvnw.cmd spring-boot:run
 ```
 
-O serviço inicia em `http://localhost:8080`.
-
 ## Documentação da API
 
-- Swagger UI: `http://localhost:8080/swagger-ui.html`
-- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+- Swagger UI: `http://localhost:8081/swagger-ui.html`
+- OpenAPI JSON: `http://localhost:8081/v3/api-docs`
 
 ## Operações
 
@@ -52,8 +53,10 @@ O serviço inicia em `http://localhost:8080`.
 | Senha somente local | `password123` |
 | ID | `usr_maria` |
 
-Esses dados são previsíveis para curl e testes locais. Não representam uma
-conta real e não devem ser usados fora do ambiente de desenvolvimento.
+Esses dados são uma fixture temporária, previsível para curl e testes locais.
+O contrato do serviço real não inclui usuário de demonstração; remova esta
+fixture quando o fluxo de primeiro acesso estiver implementado. Não representa
+uma conta real e não deve ser usada fora do ambiente de desenvolvimento.
 
 Exemplo:
 

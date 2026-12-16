@@ -25,10 +25,12 @@ class AuthServiceTests {
 	);
 
 	@Test
-	void rejectsLoginUntilFirstAccessSetsPassword() {
+	void rejectsWrongPassword() {
 		ApiException exception = assertThrows(
 			ApiException.class,
-			() -> authService.login(new LoginRequest("maria@comercio.local", "password"))
+			() -> authService.login(
+				new LoginRequest("maria@comercio.local", "wrong-password")
+			)
 		);
 
 		assertEquals(HttpStatus.UNAUTHORIZED, exception.getStatus());
