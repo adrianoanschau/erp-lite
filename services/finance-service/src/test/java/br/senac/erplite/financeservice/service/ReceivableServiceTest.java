@@ -22,6 +22,7 @@ class ReceivableServiceTest {
     private ReceivableService receivableService;
     private ReceivableRepository receivableRepository;
     private Receivable receivable;
+    private Receivable failingReceivable;
 
     @BeforeEach
     void setUp() {
@@ -32,12 +33,28 @@ class ReceivableServiceTest {
                 "1041",
                 BigDecimal.valueOf(36),
                 LocalDate.parse("2027-01-20"),
-                ReceivableStatus.OPEN
+                ReceivableStatus.OPEN,
+                false
         );
 
-        when(receivableRepository.findAll()).thenReturn(List.of(receivable));
+        failingReceivable = new Receivable(
+                "rcv_1042",
+                "1042",
+                BigDecimal.valueOf(50),
+                LocalDate.parse("2027-01-25"),
+                ReceivableStatus.OPEN,
+                true
+        );
+
+        when(receivableRepository.findAll())
+                .thenReturn(List.of(receivable, failingReceivable));
+
         when(receivableRepository.findById("rcv_1041"))
                 .thenReturn(Optional.of(receivable));
+
+        when(receivableRepository.findById("rcv_1042"))
+                .thenReturn(Optional.of(failingReceivable));
+
         when(receivableRepository.save(any(Receivable.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -74,10 +91,10 @@ class ReceivableServiceTest {
     void shouldKeepReceivableOpenWhenPaymentFails() {
         assertThrows(
                 PaymentFailedException.class,
-                () -> receivableService.pay("rcv_falha")
+                () -> receivableService.pay("rcv_1042")
         );
 
-        assertEquals(ReceivableStatus.OPEN, receivable.getStatus());
+        assertEquals(ReceivableStatus.OPEN, failingReceivable.getStatus());
         verify(receivableRepository, never()).save(any(Receivable.class));
     }
 }

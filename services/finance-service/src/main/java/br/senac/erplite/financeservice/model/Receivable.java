@@ -1,3 +1,4 @@
+
 package br.senac.erplite.financeservice.model;
 
 import java.math.BigDecimal;
@@ -10,19 +11,22 @@ public class Receivable {
     private BigDecimal amount;
     private LocalDate dueDate;
     private ReceivableStatus status;
+    private boolean simulatePaymentFailure;
 
     public Receivable(
             String id,
             String orderId,
             BigDecimal amount,
             LocalDate dueDate,
-            ReceivableStatus status
+            ReceivableStatus status,
+            boolean simulatePaymentFailure
     ) {
         this.id = id;
         this.orderId = orderId;
         this.amount = amount;
         this.dueDate = dueDate;
         this.status = status;
+        this.simulatePaymentFailure = simulatePaymentFailure;
     }
 
     public String getId() {
@@ -43,6 +47,10 @@ public class Receivable {
 
     public ReceivableStatus getStatus() {
         return status;
+    }
+
+    public boolean isSimulatePaymentFailure() {
+        return simulatePaymentFailure;
     }
 
     public void markAsPaid() {

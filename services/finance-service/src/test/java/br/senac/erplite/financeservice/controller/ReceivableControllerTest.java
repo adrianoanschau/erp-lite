@@ -7,7 +7,6 @@ import br.senac.erplite.financeservice.exception.ReceivableNotFoundException;
 import br.senac.erplite.financeservice.model.Receivable;
 import br.senac.erplite.financeservice.model.ReceivableStatus;
 import br.senac.erplite.financeservice.service.ReceivableService;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -47,7 +46,8 @@ class ReceivableControllerTest {
                 "1041",
                 new BigDecimal("36.00"),
                 LocalDate.of(2027, 1, 20),
-                ReceivableStatus.OPEN
+                ReceivableStatus.OPEN,
+                false
         );
 
         when(receivableService.findAll()).thenReturn(List.of(receivable));
@@ -66,7 +66,8 @@ class ReceivableControllerTest {
                 "1041",
                 new BigDecimal("36.00"),
                 LocalDate.of(2027, 1, 20),
-                ReceivableStatus.PAID
+                ReceivableStatus.PAID,
+                false
         );
 
         when(receivableService.pay("rcv_1041")).thenReturn(receivable);
@@ -86,13 +87,14 @@ class ReceivableControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error.code").value("not_found"));
     }
+
     @Test
     void shouldReturnUnprocessableEntityWhenPaymentFails() throws Exception {
-        when(receivableService.pay("rcv_falha"))
-               .thenThrow(new PaymentFailedException("rcv_falha"));
- 
-         mockMvc.perform(post("/receivables/rcv_falha/pay"))
-               .andExpect(status().isUnprocessableEntity())
-               .andExpect(jsonPath("$.error.code").value("payment_failed"));
-}
+        when(receivableService.pay("rcv_1042"))
+                .thenThrow(new PaymentFailedException("rcv_1042"));
+
+        mockMvc.perform(post("/receivables/rcv_1042/pay"))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.error.code").value("payment_failed"));
+    }
 }
