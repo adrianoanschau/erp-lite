@@ -24,7 +24,7 @@ public class StockService {
 	}
 
 	@Transactional
-	public synchronized StockMovement createMovement(CreateStockMovementRequest request) {
+	public StockMovement createMovement(CreateStockMovementRequest request) {
 		int change = switch (request.type()) {
 			case "in" -> request.quantity();
 			case "out" -> -request.quantity();

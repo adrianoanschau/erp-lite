@@ -9,7 +9,9 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.Resource;
+import org.springframework.stereotype.Repository;
 
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -17,6 +19,8 @@ import tools.jackson.databind.ObjectMapper;
 import br.senac.erplite.inventoryservice.model.Stock;
 import br.senac.erplite.inventoryservice.model.StockMovement;
 
+@Repository
+@Profile("memory")
 public class InMemoryStockRepository implements StockRepository {
 	private final Map<String, Stock> stocks = new LinkedHashMap<>();
 	private final List<StockMovement> movements = new ArrayList<>();
@@ -43,6 +47,7 @@ public class InMemoryStockRepository implements StockRepository {
 				.orElse(0);
 	}
 
+	@Override
 	public synchronized boolean containsProduct(String productId) {
 		return stocks.containsKey(productId);
 	}

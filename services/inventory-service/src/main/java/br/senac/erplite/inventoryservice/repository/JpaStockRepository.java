@@ -2,6 +2,7 @@ package br.senac.erplite.inventoryservice.repository;
 
 import java.util.List;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,6 +15,7 @@ import br.senac.erplite.inventoryservice.persistence.StockMovementEntity;
 import br.senac.erplite.inventoryservice.persistence.StockMovementJpaRepository;
 
 @Repository
+@Profile("!memory")
 public class JpaStockRepository implements StockRepository {
 	private final StockJpaRepository stocks;
 	private final StockMovementJpaRepository movements;
