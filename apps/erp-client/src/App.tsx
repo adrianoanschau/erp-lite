@@ -11,10 +11,6 @@ export default function App() {
     <Routes>
       <Route path="/acesso/:token" element={<CreatePassword />} />
       <Route path="/login" element={<Login />} />
-      <Route
-        path="/acesso/:token"
-        element={<Placeholder title="Criar senha" />}
-      />
       <Route element={<RequireAuth />}>
         <Route element={<Shell />}>
           <Route index element={<Placeholder title="Início" />} />

@@ -123,7 +123,7 @@ export default function CreatePassword() {
       {status === "invalid" && (
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="text-title font-semibold">Este link não vale mais</h1>
+            <h1 className="text-title font-semibold">Este link não serve mais</h1>
             <p className="mt-1 text-sm text-ink-muted">
               O link já foi usado ou venceu. Peça um novo convite a quem convidou você.
             </p>
