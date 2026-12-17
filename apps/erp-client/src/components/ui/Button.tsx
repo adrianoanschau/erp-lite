@@ -16,7 +16,7 @@ export default function Button({
       type="button"
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`h-11 rounded-md bg-action px-4 font-semibold text-on-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action disabled:cursor-not-allowed disabled:opacity-60 ${className ?? ""}`}
+      className={`h-11 rounded-md bg-action px-4 font-semibold text-on-action enabled:hover:bg-action-hover enabled:active:bg-action-pressed enabled:cursor-pointer focus-visible:outline-2 ...`}
       {...props}
     >
       {children}
