@@ -1,396 +1,305 @@
-import { useEffect, useMemo, useState } from "react"
-import customers from "../../../../contracts/mock/data/customers.json"
-import products from "../../../../contracts/mock/data/products.json"
+import { useEffect, useState } from "react"
+import {
+  AlertCircle,
+  ClipboardList,
+  RefreshCw,
+  ShoppingBag,
+} from "lucide-react"
 
-type ItemPedido = {
-  productId: string
-  quantity: number
+import {
+  getOrders,
+  getCustomers,
+  type Order,
+  type Customer,
+} from "../api/orders"
+
+import { ApiError } from "../api/client"
+
+const currencyFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+})
+
+function formatCurrency(value: number) {
+  return currencyFormatter.format(value)
 }
 
-const formatarMoeda = (valor: number) =>
-  valor.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  })
+function StatusBadge({ status }: { status: Order["status"] }) {
+  const confirmed = status === "confirmed"
+
+  return (
+    <span
+      className={`
+        inline-flex rounded-full px-3 py-1
+        text-xs font-medium
+        ${
+          confirmed
+            ? "bg-action-subtle text-action-text"
+            : "bg-neutral-subtle text-ink-muted"
+        }
+      `}
+    >
+      {confirmed ? "Confirmado" : "Rascunho"}
+    </span>
+  )
+}
 
 export default function Pedidos() {
-  const [clienteId, setClienteId] = useState("")
-  const [produtoId, setProdutoId] = useState(products[0]?.id ?? "")
-  const [quantidade, setQuantidade] = useState(1)
-  const [itens, setItens] = useState<ItemPedido[]>([])
-  const [erro, setErro] = useState("")
-  const [finalizado, setFinalizado] = useState(false)
+  const [orders, setOrders] = useState<Order[]>([])
+  const [customers, setCustomers] = useState<Customer[]>([])
 
-  // Quando o pedido for concluído, retorna ao início para exibir a confirmação.
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const [reloadKey, setReloadKey] = useState(0)
+
   useEffect(() => {
-    if (finalizado) {
-      window.scrollTo({ top: 0, behavior: "smooth" })
-    }
-  }, [finalizado])
+    let active = true
 
-  const clienteSelecionado = customers.find(
-    (cliente) => cliente.id === clienteId,
-  )
+    async function loadData() {
+      setLoading(true)
+      setError(null)
 
-  const itensCalculados = useMemo(() => {
-    return itens.map((item) => {
-      const produto = products.find((produto) => produto.id === item.productId)
+      try {
+        const [ordersData, customersData] = await Promise.all([
+          getOrders(),
+          getCustomers(),
+        ])
 
-      const unitPrice = produto?.price ?? 0
+        if (!active) return
 
-      return {
-        ...item,
-        produto,
-        unitPrice,
-        total: unitPrice * item.quantity,
+        setOrders(ordersData)
+        setCustomers(customersData)
+      } catch (err) {
+        if (!active) return
+
+        setOrders([])
+        setCustomers([])
+
+        if (err instanceof ApiError) {
+          if (err.status === 401) {
+            setError("Sua sessão não está autorizada. Faça login novamente.")
+          } else {
+            setError(err.message)
+          }
+        } else {
+          setError("Não foi possível carregar os pedidos.")
+        }
+      } finally {
+        if (active) {
+          setLoading(false)
+        }
       }
-    })
-  }, [itens])
-
-  const totalPedido = itensCalculados.reduce(
-    (total, item) => total + item.total,
-    0,
-  )
-
-  const totalUnidades = itens.reduce((total, item) => total + item.quantity, 0)
-
-  function adicionarProduto() {
-    if (!produtoId || quantidade < 1 || !Number.isInteger(quantidade)) {
-      setErro("Informe uma quantidade válida.")
-      return
     }
 
-    setErro("")
+    loadData()
 
-    setItens((itensAtuais) => {
-      const existente = itensAtuais.find((item) => item.productId === produtoId)
+    return () => {
+      active = false
+    }
+  }, [reloadKey])
 
-      if (existente) {
-        return itensAtuais.map((item) =>
-          item.productId === produtoId
-            ? { ...item, quantity: item.quantity + quantidade }
-            : item,
-        )
-      }
-
-      return [
-        ...itensAtuais,
-        {
-          productId: produtoId,
-          quantity: quantidade,
-        },
-      ]
-    })
-
-    setQuantidade(1)
+  function reload() {
+    setReloadKey((value) => value + 1)
   }
 
-  function alterarQuantidade(productId: string, novaQuantidade: number) {
-    if (!Number.isInteger(novaQuantidade) || novaQuantidade < 1) {
-      return
-    }
-
-    setItens((itensAtuais) =>
-      itensAtuais.map((item) =>
-        item.productId === productId
-          ? { ...item, quantity: novaQuantidade }
-          : item,
-      ),
+  function getCustomerName(customerId: string) {
+    const customer = customers.find(
+      (item) => item.id === customerId
     )
-  }
 
-  function removerProduto(productId: string) {
-    setItens((itensAtuais) =>
-      itensAtuais.filter((item) => item.productId !== productId),
-    )
-  }
-
-  function cancelarPedido() {
-    setClienteId("")
-    setProdutoId(products[0]?.id ?? "")
-    setQuantidade(1)
-    setItens([])
-    setErro("")
-    setFinalizado(false)
-  }
-
-  function finalizarPedido() {
-    if (!clienteId) {
-      setErro("Selecione um cliente antes de finalizar o pedido.")
-      return
-    }
-
-    if (itens.length === 0) {
-      setErro("Adicione pelo menos um produto ao pedido.")
-      return
-    }
-
-    setErro("")
-    setFinalizado(true)
+    return customer?.name ?? "Cliente não encontrado"
   }
 
   return (
-    <main className="min-h-screen bg-canvas px-5 py-8 md:px-8">
-      <div className="mx-auto w-full max-w-6xl">
-        {/* Cabeçalho da página */}
-        <header className="mb-6">
-          <h1 className="text-[28px] font-bold tracking-tight text-ink">
-            Pedido
-          </h1>
-          <p className="mt-1 text-sm text-ink-muted">
-            Preencha os dados e salve.
-          </p>
-        </header>
+    <section className="mx-auto max-w-6xl">
+      {/* Cabeçalho */}
+      <div className="mb-6">
+        <p className="text-sm text-ink-muted">
+          ERP Lite / Vendas
+        </p>
 
-        {/* Formulário */}
-        <section className="rounded-xl border border-line bg-surface px-5 py-6 shadow-card md:px-6">
-          {erro && (
+        <h1 className="mt-3 text-title font-semibold">
+          Pedidos
+        </h1>
+
+        <p className="mt-2 text-sm text-ink-muted">
+          Acompanhe os pedidos e seus respectivos status.
+        </p>
+      </div>
+
+      {/* Card principal */}
+      <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
+
+        {/* Cabeçalho do card */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-action text-on-action">
+              <ShoppingBag size={18} />
+            </div>
+
+            <div>
+              <h2 className="font-semibold">
+                Lista de pedidos
+              </h2>
+
+              <p className="text-sm text-ink-muted">
+                Pedidos registrados no sistema
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={reload}
+            disabled={loading}
+            className="
+              flex items-center gap-2
+              rounded-md border border-line-strong
+              px-3 py-2 text-sm
+              hover:bg-hover
+              disabled:cursor-not-allowed
+              disabled:opacity-50
+            "
+          >
+            <RefreshCw size={16} />
+            Atualizar
+          </button>
+        </div>
+
+        {/* Carregamento */}
+        {loading && (
+          <div
+            role="status"
+            className="flex flex-col items-center justify-center gap-3 p-12"
+          >
+            <RefreshCw
+              size={28}
+              className="animate-spin text-action"
+            />
+
+            <p className="text-sm text-ink-muted">
+              Carregando pedidos...
+            </p>
+          </div>
+        )}
+
+        {/* Erro da API */}
+        {!loading && error && (
+          <div className="p-6">
             <div
               role="alert"
-              className="mb-5 flex items-center gap-3 rounded-md border border-alert/25 bg-alert-subtle px-4 py-3 text-sm text-alert"
+              className="
+                flex items-start gap-3
+                rounded-md border border-alert
+                bg-alert-subtle p-4
+              "
             >
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-alert text-xs font-bold">
-                !
-              </span>
-              {erro}
-            </div>
-          )}
+              <AlertCircle
+                size={20}
+                className="shrink-0 text-alert"
+              />
 
-          {finalizado && (
-            <div
-              role="status"
-              className="mb-5 flex items-center gap-3 rounded-md border border-success/25 bg-success-subtle px-4 py-3 text-sm text-success"
-            >
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 font-bold">
-                ✓
-              </span>
-              Pedido finalizado com sucesso! A montagem do pedido foi concluída.
-            </div>
-          )}
-
-          <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-action text-on-action shadow-sm">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                className="h-5 w-5"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3.75 6.75A1.75 1.75 0 0 1 5.5 5h4l1.8 2h7.2A1.75 1.75 0 0 1 20.25 8.75v9.5A1.75 1.75 0 0 1 18.5 20h-13a1.75 1.75 0 0 1-1.75-1.75v-11.5Z"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinejoin="round"
-                />
-                <path d="M4 9h16" stroke="currentColor" strokeWidth="1.7" />
-              </svg>
-            </div>
-            <h2 className="text-base font-semibold text-ink">Pedido</h2>
-          </div>
-
-          <div className="mb-5">
-            <span className="inline-flex rounded-full bg-neutral-subtle px-2.5 py-1 text-[11px] font-medium text-ink-muted">
-              {finalizado ? "Concluído" : "Rascunho"}
-            </span>
-          </div>
-
-          <div className="space-y-4">
-            <div>
-              <label
-                htmlFor="cliente"
-                className="mb-1.5 block text-xs font-medium text-ink"
-              >
-                <span className="mr-1 text-alert">*</span>Cliente
-              </label>
-              <select
-                id="cliente"
-                value={clienteId}
-                disabled={finalizado}
-                onChange={(event) => {
-                  setClienteId(event.target.value)
-                  setErro("")
-                }}
-                className="h-10 w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink outline-none transition focus:border-action focus:ring-2 focus:ring-action/10 disabled:bg-neutral-subtle"
-              >
-                <option value="">Selecione um cliente</option>
-                {customers
-                  .filter((cliente) => cliente.status === "active")
-                  .map((cliente) => (
-                    <option key={cliente.id} value={cliente.id}>
-                      {cliente.name}
-                    </option>
-                  ))}
-              </select>
-              {clienteSelecionado && (
-                <p className="mt-1.5 text-xs text-ink-muted">
-                  {clienteSelecionado.email ?? "E-mail não informado"}
+              <div>
+                <p className="font-medium text-alert">
+                  Erro ao carregar pedidos
                 </p>
-              )}
-            </div>
 
-            <div className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(150px,1fr)_auto] sm:items-end">
-              <div>
-                <label
-                  htmlFor="produto"
-                  className="mb-1.5 block text-xs font-medium text-ink"
-                >
-                  <span className="mr-1 text-alert">*</span>Produto
-                </label>
-                <select
-                  id="produto"
-                  value={produtoId}
-                  disabled={finalizado}
-                  onChange={(event) => setProdutoId(event.target.value)}
-                  className="h-10 w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink outline-none transition focus:border-action focus:ring-2 focus:ring-action/10 disabled:bg-neutral-subtle"
-                >
-                  {products
-                    .filter((produto) => produto.status === "active")
-                    .map((produto) => (
-                      <option key={produto.id} value={produto.id}>
-                        {produto.name} — {formatarMoeda(produto.price)}
-                      </option>
-                    ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="quantidade"
-                  className="mb-1.5 block text-xs font-medium text-ink"
-                >
-                  <span className="mr-1 text-alert">*</span>Quantidade
-                </label>
-                <input
-                  id="quantidade"
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={quantidade}
-                  disabled={finalizado}
-                  onChange={(event) =>
-                    setQuantidade(Number(event.target.value))
-                  }
-                  className="h-10 w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink outline-none transition focus:border-action focus:ring-2 focus:ring-action/10 disabled:bg-neutral-subtle"
-                />
-              </div>
-
-              <button
-                type="button"
-                disabled={finalizado}
-                onClick={adicionarProduto}
-                className="h-10 rounded-md bg-action px-4 text-sm font-semibold text-on-action! transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                + Adicionar
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-              <div>
-                <p className="text-xs text-ink-muted">Total do pedido</p>
-                <p className="mt-0.5 text-base font-semibold text-ink">
-                  {formatarMoeda(totalPedido)}
+                <p className="mt-1 text-sm text-alert">
+                  {error}
                 </p>
+
+                <button
+                  type="button"
+                  onClick={reload}
+                  className="mt-3 text-sm font-medium text-action-text hover:underline"
+                >
+                  Tentar novamente
+                </button>
               </div>
-              <span className="text-xs text-ink-muted">
-                {totalUnidades} {totalUnidades === 1 ? "unidade" : "unidades"} ·{" "}
-                {itens.length} {itens.length === 1 ? "produto" : "produtos"}
-              </span>
             </div>
-
-            {itensCalculados.length > 0 && (
-              <div className="overflow-x-auto rounded-md border border-line">
-                <table className="w-full min-w-140 text-left text-sm">
-                  <thead className="bg-hover text-xs text-ink-muted">
-                    <tr>
-                      <th className="px-3 py-3 font-medium">Produto</th>
-                      <th className="px-3 py-3 font-medium">Preço unitário</th>
-                      <th className="px-3 py-3 font-medium">Quantidade</th>
-                      <th className="px-3 py-3 font-medium">Subtotal</th>
-                      <th className="px-3 py-3 text-right font-medium">
-                        Ações
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {itensCalculados.map((item) => (
-                      <tr key={item.productId} className="border-t border-line">
-                        <td className="px-3 py-3">
-                          <p className="font-medium text-ink">
-                            {item.produto?.name}
-                          </p>
-                          <p className="mt-0.5 text-xs text-ink-muted">
-                            {item.produto?.sku}
-                          </p>
-                        </td>
-                        <td className="px-3 py-3 text-ink-muted">
-                          {formatarMoeda(item.unitPrice)}
-                        </td>
-                        <td className="px-3 py-3">
-                          <input
-                            type="number"
-                            min="1"
-                            step="1"
-                            value={item.quantity}
-                            disabled={finalizado}
-                            onChange={(event) =>
-                              alterarQuantidade(
-                                item.productId,
-                                Number(event.target.value),
-                              )
-                            }
-                            className="h-9 w-20 rounded-md border border-line-strong bg-surface px-2 text-sm text-ink outline-none focus:border-action disabled:bg-neutral-subtle"
-                          />
-                        </td>
-                        <td className="px-3 py-3 font-medium text-ink">
-                          {formatarMoeda(item.total)}
-                        </td>
-                        <td className="px-3 py-3 text-right">
-                          <button
-                            type="button"
-                            disabled={finalizado}
-                            onClick={() => removerProduto(item.productId)}
-                            className="text-xs font-medium text-alert hover:text-alert disabled:opacity-40"
-                          >
-                            Remover
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            {itensCalculados.length === 0 && (
-              <p className="rounded-md border border-dashed border-line px-4 py-5 text-center text-xs text-ink-muted">
-                Nenhum produto adicionado ao pedido.
-              </p>
-            )}
           </div>
+        )}
 
-          <div className="mt-6 flex flex-col-reverse items-start gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <button
-                type="button"
-                onClick={cancelarPedido}
-                className="rounded-md border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-hover"
-              >
-                {finalizado ? "Novo pedido" : "Cancelar"}
-              </button>
-            </div>
+        {/* Lista vazia */}
+        {!loading && !error && orders.length === 0 && (
+          <div className="flex flex-col items-center justify-center gap-3 p-12 text-center">
+            <ClipboardList
+              size={36}
+              className="text-ink-muted"
+            />
 
-            {!finalizado && (
-              <button
-                type="button"
-                onClick={finalizarPedido}
-                className="rounded-md bg-action px-5 py-2.5 text-sm font-semibold text-on-action! transition hover:bg-action-hover"
-              >
-                Finalizar pedido
-              </button>
-            )}
+            <h3 className="font-semibold">
+              Nenhum pedido encontrado
+            </h3>
+
+            <p className="text-sm text-ink-muted">
+              Ainda não existem pedidos cadastrados.
+            </p>
           </div>
-        </section>
+        )}
+
+        {/* Lista de pedidos */}
+        {!loading && !error && orders.length > 0 && (
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-150 text-left">
+              <thead className="bg-neutral-subtle">
+                <tr className="text-sm text-ink-muted">
+                  <th className="px-6 py-4 font-medium">
+                    Número
+                  </th>
+
+                  <th className="px-6 py-4 font-medium">
+                    Cliente
+                  </th>
+
+                  <th className="px-6 py-4 font-medium">
+                    Status
+                  </th>
+
+                  <th className="px-6 py-4 text-right font-medium">
+                    Total
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {orders.map((order) => (
+                  <tr
+                    key={order.id}
+                    className="border-t border-line hover:bg-hover"
+                  >
+                    <td className="px-6 py-4 font-medium">
+                      #{order.id}
+                    </td>
+
+                    <td className="px-6 py-4 text-sm">
+                      {getCustomerName(order.customerId)}
+                    </td>
+
+                    <td className="px-6 py-4">
+                      <StatusBadge status={order.status} />
+                    </td>
+
+                    <td className="px-6 py-4 text-right font-medium">
+                      {formatCurrency(order.total)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* Rodapé */}
+        {!loading && !error && orders.length > 0 && (
+          <div className="border-t border-line px-6 py-4">
+            <p className="text-sm text-ink-muted">
+              {orders.length} pedido(s) encontrado(s)
+            </p>
+          </div>
+        )}
       </div>
-    </main>
+    </section>
   )
 }
