@@ -78,7 +78,7 @@ Returns the updated receivable with status `paid`.
 - `404 Not Found`: Receivable does not exist.
 - `422 Unprocessable Entity`: Payment processing failed.
 
-The `rcv_1042` fixture is used to simulate a payment failure.
+The `rcv_falha` fixture is used to simulate a payment failure.
 
 ## Error Response Format
 

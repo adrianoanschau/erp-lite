@@ -4,15 +4,6 @@
     "orderId": "1041",
     "amount": 36,
     "dueDate": "2027-01-20",
-    "status": "open",
-    "simulatePaymentFailure": false
-  },
- {
-  "id": "rcv_falha",
-  "orderId": "1042",
-  "amount": 50,
-  "dueDate": "2027-01-25",
-  "status": "open",
-  "simulatePaymentFailure": true
-}
+    "status": "open"
+  }
 ]
