@@ -59,14 +59,30 @@ export default function CreatePassword() {
     }
   }, [path, attempt])
 
+  function missingInPassword(password: string): string[] {
+    const missing: string[] = []
+    if (password.length < MIN_PASSWORD_LENGTH)
+      missing.push(`pelo menos ${MIN_PASSWORD_LENGTH} caracteres`)
+    if (!/\p{Ll}/u.test(password)) missing.push("uma letra minúscula")
+    if (!/\p{Lu}/u.test(password)) missing.push("uma letra maiúscula")
+    if (!/[^\p{L}\p{N}\s]/u.test(password)) missing.push("um símbolo")
+    return missing
+  }
+
+  function joinWithAnd(items: string[]): string {
+    if (items.length <= 1) return items.join("")
+    return `${items.slice(0, -1).join(", ")} e ${items[items.length - 1]}`
+  }
+
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (submitting) return
 
     const errors: FieldErrors = {}
+    const missing = missingInPassword(password)
     if (!password) errors.password = "Informe a senha."
-    else if (password.length < MIN_PASSWORD_LENGTH)
-      errors.password = `Use pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`
+    else if (missing.length > 0)
+    errors.password = `A senha precisa ter ${joinWithAnd(missing)}.`
     if (!confirm) errors.confirm = "Confirme a senha."
     else if (confirm !== password) errors.confirm = "As senhas não são iguais."
 
@@ -83,6 +99,8 @@ export default function CreatePassword() {
       // Texto da interface, sem código técnico nem resposta bruta da API.
       if (error instanceof ApiError && error.body?.error?.code === "invalid_token") {
         setStatus("invalid")
+      } else if (error instanceof ApiError && error.body?.error?.field === "password") {
+        setFieldErrors({ password: error.body.error.message })
       } else if (error instanceof ApiError) {
         setSubmitError("Não foi possível criar a senha. Confira os dados e tente de novo.")
       } else {
@@ -105,7 +123,7 @@ export default function CreatePassword() {
       {status === "invalid" && (
         <div className="flex flex-col gap-6">
           <div>
-            <h1 className="text-title font-semibold">Este convite não vale mais</h1>
+            <h1 className="text-title font-semibold">Este link não vale mais</h1>
             <p className="mt-1 text-sm text-ink-muted">
               O link já foi usado ou venceu. Peça um novo convite a quem convidou você.
             </p>
@@ -136,6 +154,7 @@ export default function CreatePassword() {
           <h1 className="text-title font-semibold">Criar senha</h1>
           <p className="mt-1 text-sm text-ink-muted">
             Olá, {invitation.name}. Escolha uma senha para entrar com {invitation.email}.
+            Use pelo menos 8 caracteres, com letra minúscula, letra maiúscula e símbolo.
           </p>
 
           <form className="mt-8 flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
