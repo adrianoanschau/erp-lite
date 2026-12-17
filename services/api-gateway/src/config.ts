@@ -21,7 +21,8 @@ export interface GatewayConfig {
   services: Record<ServiceName, ServiceTarget>
 }
 
-export const DEV_DEFAULT_JWT_SECRET = "dev-only-jwt-secret-change-me"
+export const DEV_DEFAULT_JWT_SECRET =
+  "dev-only-jwt-secret-change-me-at-least-32-bytes"
 
 function parsePort(raw: string | undefined, fallback: number): number {
   if (!raw) return fallback

@@ -103,8 +103,6 @@ importers:
 
   services/finance-service: {}
 
-  services/identity-service: {}
-
   services/registry-service: {}
 
   services/sales-service: {}
