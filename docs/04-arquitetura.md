@@ -3,7 +3,7 @@
 ## Decisão já tomada
 
 - O cliente é um front React em TypeScript (Vite e Tailwind 4) empacotado em Electron, para distribuir como app desktop, e também uma PWA, que é a versão mobile.
-- O backend é um conjunto de microsserviços integrados pelo contrato que o Adriano publica. O cliente entra por um API Gateway. A sessão é JWT. Em 09/12/2026 os cinco serviços dos alunos fecharam em Java 21, Spring Boot 4.2.0 e Maven (padrão do roteiro de 09/12). O `api-gateway` é Node, com o Adriano.
+- O backend é um conjunto de microsserviços integrados pelo contrato que o Adriano publica. O cliente entra por um API Gateway. A sessão é JWT. Em 09/12/2026 os cinco serviços dos alunos fecharam em Java 21, Spring Boot 4.2.0 e Maven (padrão do roteiro de 09/12). O `api-gateway` é Node · Fastify · TypeScript, com o Adriano.
 - Módulos do ERP: autenticação, cadastros (clientes, produtos e fornecedores), estoque, vendas e financeiro.
 - O Adriano define o contrato da API. A versão 1 fica pronta antes de 08/12/2026 e é apresentada nessa abertura, como HTML estático com exemplos. Cada serviço gera a documentação das próprias rotas no estilo OpenAPI. O frontend chama uma API estática em JSON enquanto o serviço daquele módulo não existe. Cada serviço sobe primeiro com dados falsos.
 - Quando uma lacuna impedir o fluxo principal, o Adriano pode desenvolver o trecho que falta, com registro no cartão.
@@ -20,7 +20,7 @@ Stack dos serviços (fechada em 09/12/2026, alinhada ao roteiro `docs/roteiros/r
 | `inventory-service` | Rodrigo | Java 21 · Spring Boot 4.2.0 · Maven · springdoc |
 | `sales-service` | Luisa | Java 21 · Spring Boot 4.2.0 · Maven · springdoc |
 | `finance-service` | Levi | Java 21 · Spring Boot 4.2.0 · Maven · springdoc |
-| `api-gateway` | Adriano | Node |
+| `api-gateway` | Adriano | Node · Fastify · TypeScript |
 
 Dependências iniciais do Spring (noite 2): **Spring Web** e **Validation**, mais springdoc OpenAPI. JPA e PostgreSQL Driver entram depois, com o banco.
 
