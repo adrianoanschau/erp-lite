@@ -2,7 +2,7 @@ import { Route, Routes } from "react-router-dom"
 import Shell from "./components/Shell"
 import { CustomersProvider } from "./context/CustomersContext"
 import Placeholder from "./pages/Placeholder"
-import { Estoque } from "./pages/Estoque"
+import { Estoque } from "./pages/stock/StockPage"
 
 export default function App() {
   return (

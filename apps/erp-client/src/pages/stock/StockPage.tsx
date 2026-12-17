@@ -1,15 +1,9 @@
-import "./d-estoque-app.css"
+import "./d-stock-app.css"
 import { useEffect, useState } from "react"
-import { api } from "../api/client"
-
-function LogoERPLite() {
-  return (
-    <div className="text-white font-bold text-center">
-      ERP
-      <span className="block text-xs font-normal">Lite</span>
-    </div>
-  )
-}
+import { api } from '../../api/client';
+import { EstoqueErro } from "./Error";
+import { EstoqueVazio } from "./Out-of-stock";
+import { EstoqueCarregando } from "./Loading";
 
 type Stock = {
   productId: string
@@ -62,6 +56,17 @@ export function Estoque() {
     void loadStock()
   }, [])
 
+  if (loading) {
+  return <EstoqueCarregando />
+}
+  if (!loading && error) {
+  return <EstoqueErro />
+}
+  if (!loading && !error && items.length === 0) {
+    return <EstoqueVazio />
+  }
+
+
   return (
     <div className="d-estoque-app">
       <div className="d-estoque-div"></div>
@@ -76,14 +81,7 @@ export function Estoque() {
           </div>
         </div>
         <div className="d-estoque-lista">
-          {loading ? (
-            <p>Carregando estoque...</p>
-          ) : error ? (
-            <p>Erro ao carregar o estoque. Verifique sua autenticação.</p>
-          ) : items.length === 0 ? (
-            <p>Nenhum produto encontrado no estoque.</p>
-          ) : (
-            items.map((item, index) => (
+          {items.map((item, index) => (
             <div key={item.productId}>
               <div className={`d-estoque-r${index % 3}-static`}>
                 <div className={`d-estoque-r${index % 3}-txt`}>
@@ -104,8 +102,7 @@ export function Estoque() {
                 <div className={`d-estoque-lista-line${(index % 2) + 1}`}></div>
               )}
             </div>
-          ))
-          )}
+          ))}
         </div>
         <div className="d-estoque-desvios">
           <p className="d-estoque-d0">Ver desvio · vazio</p>
