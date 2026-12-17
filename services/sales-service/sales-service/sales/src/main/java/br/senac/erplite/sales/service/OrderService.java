@@ -11,6 +11,9 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.util.List;
 
+import java.util.Objects;
+import java.util.Optional;
+
 @Service
 public class OrderService {
 
@@ -34,6 +37,16 @@ public class OrderService {
             return resposta.getItems();
         }
     }
+
+    //buscar um pedido específico pelo ID
+    public Optional<Order> buscarPedidoPorId(String id) throws IOException {
+      return listarPedidos()
+              .stream()
+              .filter(pedido -> Objects.equals(pedido.getId(), id))
+              .findFirst();
+    }
+
+
 
     // Representa a estrutura que envolve a lista de pedidos no JSON
     public static class OrdersResponse {
