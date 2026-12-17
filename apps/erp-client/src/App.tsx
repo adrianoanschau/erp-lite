@@ -4,10 +4,12 @@ import Login from "./pages/Login"
 import { CustomersProvider } from "./context/CustomersContext"
 import Placeholder from "./pages/Placeholder"
 import RequireAuth from "./components/RequireAuth"
+import CreatePassword from "./pages/CreatePassword"
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/acesso/:token" element={<CreatePassword />} />
       <Route path="/login" element={<Login />} />
       <Route
         path="/acesso/:token"
