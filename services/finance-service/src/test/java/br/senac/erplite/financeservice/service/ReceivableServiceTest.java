@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 class ReceivableServiceTest {
@@ -38,7 +39,7 @@ class ReceivableServiceTest {
         );
 
         failingReceivable = new Receivable(
-                "rcv_1042",
+                "rcv_falha",
                 "1042",
                 BigDecimal.valueOf(50),
                 LocalDate.parse("2027-01-25"),
@@ -52,7 +53,7 @@ class ReceivableServiceTest {
         when(receivableRepository.findById("rcv_1041"))
                 .thenReturn(Optional.of(receivable));
 
-        when(receivableRepository.findById("rcv_1042"))
+        when(receivableRepository.findById("rcv_falha"))
                 .thenReturn(Optional.of(failingReceivable));
 
         when(receivableRepository.save(any(Receivable.class)))
@@ -91,7 +92,7 @@ class ReceivableServiceTest {
     void shouldKeepReceivableOpenWhenPaymentFails() {
         assertThrows(
                 PaymentFailedException.class,
-                () -> receivableService.pay("rcv_1042")
+                () -> receivableService.pay("rcv_falha")
         );
 
         assertEquals(ReceivableStatus.OPEN, failingReceivable.getStatus());
