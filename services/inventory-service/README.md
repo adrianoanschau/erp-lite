@@ -20,7 +20,9 @@ Set-Location .\services\inventory-service
 .\mvnw.cmd spring-boot:run
 ```
 
-O serviço inicia em `http://localhost:8083`. Para usar o PostgreSQL, configure as credenciais e ative um profile diferente de `memory`, conforme a seção [Configuração do banco](#configuração-do-banco).
+O serviço inicia em `http://localhost:8083`. A porta padrão é definida por `server.port=${PORT:8083}`, podendo ser sobrescrita pela variável de ambiente `PORT`. Essa é a porta esperada pelo `api-gateway`.
+
+Para usar o PostgreSQL, configure as credenciais e ative um profile diferente de `memory`, conforme a seção [Configuração do banco](#configuração-do-banco).
 
 ## Implementação inicial do serviço
 
@@ -68,17 +70,117 @@ As tabelas `stocks` e `stock_movements` são mapeadas pelo serviço. Os moviment
 
 ## Operações atendidas
 
-| Método | Caminho | Comportamento |
-|---|---|---|
-| `GET` | `/stocks` | Lista os saldos no formato `{ "items": [...] }`. |
+| Método | Caminho            | Comportamento                                                                                                                           |
+| ------ | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/stocks`          | Lista os saldos no formato `{ "items": [...] }`.                                                                                        |
 | `POST` | `/stock-movements` | Recebe `type`, `productId`, `quantity` e `origin`; entrada aumenta o saldo e saída só é aceita quando há saldo suficiente. Retorna 201. |
 
-`quantity` deve ser positiva; `type` aceita `in` ou `out`; `origin` aceita `manual`, `sale` ou `purchase`. Um produto fora das fixtures começa com saldo zero. Uma entrada (`type: "in"`) para um `productId` desconhecido cria o saldo em `stocks`; esse comportamento é esperado, pois o inventory não tem chave estrangeira para o catálogo do serviço `registry`. Erros de validação retornam 400 `validation`; saída sem saldo retorna 409 `insufficient_stock`; caminhos inexistentes retornam 404 `not_found`.
+`quantity` deve ser positiva; `type` aceita `in` ou `out`; `origin` aceita `manual`, `sale` ou `purchase`.
+
+Um produto fora das fixtures começa com saldo zero. Uma entrada (`type: "in"`) para um `productId` desconhecido cria o saldo em `stocks`; esse comportamento é esperado, pois o inventory não tem chave estrangeira para o catálogo do serviço `registry`.
+
+Erros de validação retornam 400 `validation`; saída sem saldo retorna 409 `insufficient_stock`; caminhos inexistentes retornam 404 `not_found`.
 
 O serviço não valida JWT localmente: a autenticação Bearer das rotas protegidas é responsabilidade do `api-gateway`.
 
-## Como testar
+### Entrada de estoque
 
-- Swagger UI · `http://localhost:8083/swagger-ui.html`
-- OpenAPI JSON · `http://localhost:8083/v3/api-docs`
-- Testes · execute na pasta `services/inventory-service` com `./mvnw test` no Linux/macOS ou `.\mvnw.cmd test` no Windows.
+A entrada de estoque é registrada por meio de `POST /stock-movements`, utilizando `type: "in"`.
+
+Exemplo de requisição:
+
+```json
+{
+  "type": "in",
+  "productId": "prd_leite",
+  "quantity": 20,
+  "origin": "purchase"
+}
+```
+
+Resposta esperada: HTTP 201 Created.
+
+```json
+{
+  "id": "mov_1",
+  "type": "in",
+  "productId": "prd_leite",
+  "quantity": 20,
+  "origin": "purchase"
+}
+```
+
+O identificador da movimentação é gerado pelo serviço.
+
+A entrada aumenta o saldo imediatamente. Considerando o saldo inicial de 15 unidades para `prd_leite`, uma entrada de 20 unidades resulta em 35 unidades.
+
+As origens `manual` e `purchase` são utilizadas nas entradas de estoque. A origem `sale` continua aceita para as movimentações relacionadas às vendas.
+
+### Validação da quantidade
+
+A quantidade é obrigatória e deve ser maior que zero.
+
+| Situação                | HTTP | Mensagem                           |
+| ----------------------- | ---- | ---------------------------------- |
+| Quantidade ausente      | 400  | `Informe a quantidade.`            |
+| Quantidade igual a zero | 400  | `Informe uma quantidade positiva.` |
+| Quantidade negativa     | 400  | `Informe uma quantidade positiva.` |
+
+As respostas seguem o formato de erro definido no contrato:
+
+```json
+{
+  "error": {
+    "code": "validation",
+    "message": "Informe uma quantidade positiva.",
+    "field": "quantity"
+  }
+}
+```
+
+Uma movimentação inválida não deve alterar o saldo do produto.
+
+## Testes automatizados
+
+Os testes do serviço verificam a criação de movimentações, atualização dos saldos, validação de quantidades e formato das respostas de erro.
+
+A cobertura da entrada de estoque inclui:
+
+- Entrada de 20 unidades para `prd_leite`, verificando a atualização do saldo de 15 para 35.
+- Rejeição de requisições sem quantidade.
+- Rejeição de quantidades iguais a zero.
+- Rejeição de quantidades negativas.
+- Verificação de que tentativas inválidas não modificam o saldo.
+- Verificação do código HTTP 400 e dos campos `code`, `message` e `field` nas respostas de validação.
+
+### Executar os testes
+
+No Windows, dentro da pasta `services/inventory-service`:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+No Linux ou macOS:
+
+```bash
+./mvnw clean test
+```
+
+O resultado esperado é `BUILD SUCCESS`, indicando que a compilação e os testes automatizados foram concluídos com sucesso.
+
+## Como testar manualmente
+
+1. Inicie o serviço utilizando o profile `memory`.
+2. Abra o Swagger UI em `http://localhost:8083/swagger-ui.html`.
+3. Execute `GET /stocks` e confirme que `prd_leite` possui 15 unidades.
+4. Execute `POST /stock-movements` com uma entrada de 20 unidades e origem `purchase`.
+5. Confirme que a resposta é HTTP 201.
+6. Execute novamente `GET /stocks` e confirme que `prd_leite` possui 35 unidades.
+7. Envie outra entrada com quantidade zero.
+8. Confirme que a resposta é HTTP 400, com `code: validation` e `field: quantity`.
+9. Consulte novamente `GET /stocks` e confirme que o saldo continua em 35 unidades.
+
+O mesmo comportamento de rejeição e preservação do saldo deve ocorrer para quantidade ausente ou negativa.
+
+**Observação:** o profile `memory` não persiste os dados após o encerramento do processo. A API estática (`contracts/mock`) também não grava as movimentações; quem realiza a atualização do saldo é o `inventory-service`.
