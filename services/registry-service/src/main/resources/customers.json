@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cus_maria",
+    "name": "Maria Souza",
+    "email": "maria@comercio.local",
+    "document": null,
+    "phone": null,
+    "status": "active"
+  },
+  {
+    "id": "cus_joao",
+    "name": "João Lima",
+    "email": "joao@comercio.local",
+    "document": null,
+    "phone": null,
+    "status": "active"
+  },
+  {
+    "id": "cus_padaria",
+    "name": "Padaria do Bairro",
+    "email": null,
+    "document": null,
+    "phone": null,
+    "status": "active"
+  }
+]
