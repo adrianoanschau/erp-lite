@@ -19,7 +19,7 @@ public class ApiExceptionHandler {
 			.body(new ApiErrorResponse(new ErrorDetail(
 				exception.getCode(),
 				exception.getMessage(),
-				null
+				exception.getField()
 			)));
 	}
 

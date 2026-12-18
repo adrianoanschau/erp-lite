@@ -1,8 +1,12 @@
 package br.senac.erplite.identity.controller;
 
 import br.senac.erplite.identity.dto.CurrentUserResponse;
+import br.senac.erplite.identity.dto.InvitationRequest;
+import br.senac.erplite.identity.dto.InvitationResponse;
+import br.senac.erplite.identity.dto.InvitationStatusResponse;
 import br.senac.erplite.identity.dto.LoginRequest;
 import br.senac.erplite.identity.dto.LoginResponse;
+import br.senac.erplite.identity.dto.SetPasswordRequest;
 import br.senac.erplite.identity.service.AuthService;
 import br.senac.erplite.identity.service.BearerTokenExtractor;
 import io.swagger.v3.oas.annotations.Operation;
@@ -11,6 +15,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -63,6 +68,42 @@ public class AuthController {
 	) {
 		String accessToken = bearerTokenExtractor.extract(authorization);
 		authService.logout(accessToken);
+		return ResponseEntity.noContent().build();
+	}
+
+	@PostMapping("/invitations")
+	@Operation(summary = "Convida um usuário para o primeiro acesso")
+	@SecurityRequirement(name = "bearerAuth")
+	@ApiResponse(responseCode = "201", description = "Convite criado com link de primeiro acesso")
+	@ApiResponse(responseCode = "400", description = "Nome ou e-mail inválido ou já cadastrado")
+	@ApiResponse(responseCode = "401", description = "Sessão inválida ou ausente")
+	public ResponseEntity<InvitationResponse> inviteUser(
+		@Valid @RequestBody InvitationRequest request,
+		@RequestHeader(value = "Authorization", required = false) String authorization
+	) {
+		String accessToken = bearerTokenExtractor.extract(authorization);
+		return ResponseEntity.status(201)
+			.body(authService.inviteUser(request, accessToken));
+	}
+
+	@GetMapping("/invitations/{token}")
+	@Operation(summary = "Valida um convite de primeiro acesso")
+	@ApiResponse(responseCode = "200", description = "Convite válido")
+	@ApiResponse(responseCode = "404", description = "Token inválido, expirado ou já utilizado")
+	public InvitationStatusResponse invitationStatus(@PathVariable String token) {
+		return authService.invitationStatus(token);
+	}
+
+	@PostMapping("/invitations/{token}")
+	@Operation(summary = "Define a senha no primeiro acesso")
+	@ApiResponse(responseCode = "204", description = "Senha definida e convite consumido")
+	@ApiResponse(responseCode = "400", description = "Senha inválida")
+	@ApiResponse(responseCode = "404", description = "Token inválido, expirado ou já utilizado")
+	public ResponseEntity<Void> setPassword(
+		@PathVariable String token,
+		@Valid @RequestBody SetPasswordRequest request
+	) {
+		authService.setPassword(token, request);
 		return ResponseEntity.noContent().build();
 	}
 }
