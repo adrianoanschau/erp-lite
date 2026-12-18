@@ -2,9 +2,11 @@ import { Route, Routes } from "react-router-dom"
 import Shell from "./components/Shell"
 import Login from "./pages/Login"
 import { CustomersProvider } from "./context/CustomersContext"
+import { ProductsProvider } from "./context/ProductsContext"
 import Placeholder from "./pages/Placeholder"
 import RequireAuth from "./components/RequireAuth"
 import CustomersPage from "./pages/CustomersPage"
+import ProductsPage from "./pages/ProductsPage"
 import StockPage from "./pages/StockPage"
 import CreatePassword from "./pages/CreatePassword"
 import OrdersPage from "./pages/OrdersPage"
@@ -25,7 +27,14 @@ export default function App() {
               </CustomersProvider>
             }
           />
-          <Route path="produtos" element={<Placeholder title="Produtos" />} />
+          <Route
+            path="produtos"
+            element={
+              <ProductsProvider>
+                <ProductsPage />
+              </ProductsProvider>
+            }
+          />
           <Route
             path="fornecedores"
             element={<Placeholder title="Fornecedores" />}
