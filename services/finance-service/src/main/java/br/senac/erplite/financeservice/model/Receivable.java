@@ -4,6 +4,8 @@ package br.senac.erplite.financeservice.model;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Receivable {
 
     private String id;
@@ -11,6 +13,7 @@ public class Receivable {
     private BigDecimal amount;
     private LocalDate dueDate;
     private ReceivableStatus status;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private boolean simulatePaymentFailure;
 
     public Receivable(

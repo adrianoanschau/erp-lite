@@ -56,7 +56,8 @@ class ReceivableControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.items[0].id").value("rcv_1041"))
-                .andExpect(jsonPath("$.items[0].status").value("open"));
+                .andExpect(jsonPath("$.items[0].status").value("open"))
+                .andExpect(jsonPath("$.items[0].simulatePaymentFailure").doesNotExist());
     }
 
     @Test
@@ -75,7 +76,8 @@ class ReceivableControllerTest {
         mockMvc.perform(post("/receivables/rcv_1041/pay"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value("rcv_1041"))
-                .andExpect(jsonPath("$.status").value("paid"));
+                .andExpect(jsonPath("$.status").value("paid"))
+                .andExpect(jsonPath("$.simulatePaymentFailure").doesNotExist());
     }
 
     @Test
@@ -90,10 +92,10 @@ class ReceivableControllerTest {
 
     @Test
     void shouldReturnUnprocessableEntityWhenPaymentFails() throws Exception {
-        when(receivableService.pay("rcv_1042"))
-                .thenThrow(new PaymentFailedException("rcv_1042"));
+        when(receivableService.pay("rcv_falha"))
+            .thenThrow(new PaymentFailedException("rcv_falha"));
 
-        mockMvc.perform(post("/receivables/rcv_1042/pay"))
+        mockMvc.perform(post("/receivables/rcv_falha/pay"))
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.error.code").value("payment_failed"));
     }
