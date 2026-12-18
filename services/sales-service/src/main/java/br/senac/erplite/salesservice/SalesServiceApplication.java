@@ -1,4 +1,4 @@
-package br.senac.erplite.sales;
+package br.senac.erplite.salesservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -9,5 +9,4 @@ public class SalesServiceApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(SalesServiceApplication.class, args);
 	}
-
 }
