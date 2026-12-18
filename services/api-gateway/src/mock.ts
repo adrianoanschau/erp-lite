@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs"
 import { dirname, resolve } from "node:path"
-import { fileURLToPath, pathToFileURL } from "node:url"
+import { pathToFileURL } from "node:url"
 import type { FastifyReply, FastifyRequest } from "fastify"
-import { signAccessToken, type AuthenticatedUser } from "./auth.js"
-import type { GatewayConfig, ServiceName } from "./config.js"
-import { normalizePath } from "./routes.js"
+import { signAccessToken, type AuthenticatedUser } from "./auth"
+import type { GatewayConfig, ServiceName } from "./config"
+import { normalizePath } from "./routes"
 
 export interface MockResponse {
   status: number
@@ -27,7 +27,7 @@ let cachedMockHandler: MockHandler | null = null
 export async function loadMockHandler(): Promise<MockHandler> {
   if (cachedMockHandler) return cachedMockHandler
 
-  const currentDir = dirname(fileURLToPath(import.meta.url))
+  const currentDir = dirname(__filename)
   const mockPath = resolve(currentDir, "../../../contracts/mock/handler.mjs")
   if (!existsSync(mockPath)) {
     throw new Error(
@@ -35,6 +35,7 @@ export async function loadMockHandler(): Promise<MockHandler> {
     )
   }
 
+  // handler.mjs is ESM; load it via dynamic import from CommonJS.
   const mod = (await import(pathToFileURL(mockPath).href)) as {
     handleMock?: MockHandler
   }

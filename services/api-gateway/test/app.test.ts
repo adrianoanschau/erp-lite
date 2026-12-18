@@ -3,8 +3,8 @@ import type { AddressInfo } from "node:net"
 import type { FastifyInstance } from "fastify"
 import { SignJWT } from "jose"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { buildApp } from "../src/app.js"
-import { loadConfig } from "../src/config.js"
+import { buildApp } from "../src/app"
+import { loadConfig } from "../src/config"
 
 const JWT_SECRET = "integration-test-jwt-secret"
 

@@ -1,5 +1,5 @@
 import { jwtVerify, SignJWT } from "jose"
-import type { JwtConfig } from "./config.js"
+import type { JwtConfig } from "./config"
 
 export interface AuthenticatedUser {
   id: string

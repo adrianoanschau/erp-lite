@@ -2,7 +2,7 @@
 
 Entrada única do ERP Lite quando os microsserviços estiverem no ar. Valida o JWT nas rotas protegidas, trata CORS e encaminha as chamadas pelos prefixos do contrato v1 (`contracts/api.html`).
 
-**Stack:** Node >= 20 · Fastify · TypeScript · `jose` · Vitest.
+**Stack:** Node >= 20 · Fastify · TypeScript (CommonJS) · `jose` · Vitest.
 
 ## Rotas e serviços
 

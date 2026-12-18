@@ -1,6 +1,6 @@
 import { SignJWT } from "jose"
 import { describe, expect, it } from "vitest"
-import { signAccessToken, verifyAccessToken } from "../src/auth.js"
+import { signAccessToken, verifyAccessToken } from "../src/auth"
 
 const SECRET = "test-jwt-secret-key-for-unit-tests"
 

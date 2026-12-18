@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { buildApp } from "../src/app.js"
-import { loadConfig } from "../src/config.js"
+import { buildApp } from "../src/app"
+import { loadConfig } from "../src/config"
 
 /**
  * C2 · full stub mode: every upstream is contracts/mock.

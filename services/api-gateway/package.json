@@ -3,7 +3,6 @@
   "private": true,
   "version": "0.1.0",
   "description": "API Gateway for ERP Lite built with Fastify and TypeScript.",
-  "type": "module",
   "engines": {
     "node": ">=20"
   },

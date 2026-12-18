@@ -3,18 +3,18 @@ import httpProxy from "@fastify/http-proxy"
 import swagger from "@fastify/swagger"
 import swaggerUi from "@fastify/swagger-ui"
 import Fastify, { type FastifyInstance } from "fastify"
-import { verifyAccessToken, type AuthenticatedUser } from "./auth.js"
-import type { GatewayConfig } from "./config.js"
-import { errorBody } from "./errors.js"
-import { createMockRouteHandler, loadMockHandler } from "./mock.js"
-import { contractOpenApiPaths } from "./openapi.js"
+import { verifyAccessToken, type AuthenticatedUser } from "./auth"
+import type { GatewayConfig } from "./config"
+import { errorBody } from "./errors"
+import { createMockRouteHandler, loadMockHandler } from "./mock"
+import { contractOpenApiPaths } from "./openapi"
 import {
   extractBearerToken,
   isPublicRoute,
   matchServicePrefix,
   normalizePath,
   SERVICE_ROUTES,
-} from "./routes.js"
+} from "./routes"
 
 declare module "fastify" {
   interface FastifyRequest {

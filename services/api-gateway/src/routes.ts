@@ -1,4 +1,4 @@
-import type { ServiceName } from "./config.js"
+import type { ServiceName } from "./config"
 
 export interface ServiceRoute {
   prefix: string

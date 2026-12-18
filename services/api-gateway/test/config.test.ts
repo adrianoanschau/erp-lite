@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { DEV_DEFAULT_JWT_SECRET, loadConfig } from "../src/config.js"
+import { DEV_DEFAULT_JWT_SECRET, loadConfig } from "../src/config"
 
 describe("loadConfig", () => {
   it("loads local defaults when environment variables are omitted", () => {
