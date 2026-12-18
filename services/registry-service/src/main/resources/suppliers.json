@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sup_moinho",
+    "name": "Moinho Sul",
+    "email": null,
+    "phone": null,
+    "status": "active"
+  },
+  {
+    "id": "sup_laticinio",
+    "name": "Laticínio Norte",
+    "email": null,
+    "phone": null,
+    "status": "active"
+  }
+]

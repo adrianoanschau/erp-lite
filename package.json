@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter erp-client dev",
+    "gateway:dev": "pnpm --filter api-gateway dev",
     "build": "pnpm --filter erp-client build",
     "format": "prettier --write .",
     "prepare": "husky"
