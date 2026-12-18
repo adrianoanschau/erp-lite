@@ -1,55 +1,52 @@
 # registry-service
 
-Serviço responsável pelos cadastros de clientes, produtos e fornecedores do ERP Lite.
-
-## Tecnologias
-
-- Java 21
-- Spring Boot 4.2.0
-- Maven
-- Spring Web
-- SpringDoc OpenAPI / Swagger
-- Jackson
+Cadastros de clientes, produtos e fornecedores do ERP Lite. Java 21, Spring Boot 4.2.0, Maven e springdoc. Nesta etapa as listas respondem com fixtures em memória.
 
 ## Como executar
 
-Na raiz do repositório, entre na pasta do serviço:
-
-```bash
-cd services/registry-service
-```
-
-Execute a aplicação:
+Na pasta do serviço:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-O serviço estará disponível em:
+No Windows PowerShell:
 
-`http://localhost:8080`
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-## Endpoints disponíveis
+O serviço sobe em `http://localhost:8082`.
 
-| Método | Rota | Descrição |
+## Rotas
+
+| Método | Caminho | Comportamento |
 |---|---|---|
-| GET | `/customers` | Lista os clientes |
-| GET | `/products` | Lista os produtos |
-| GET | `/suppliers` | Lista os fornecedores |
+| `GET` | `/customers` | Lista clientes no formato `{ "items": [...] }`. |
+| `GET` | `/products` | Lista produtos no formato `{ "items": [...] }`. |
+| `GET` | `/suppliers` | Lista fornecedores no formato `{ "items": [...] }`. |
 
-Os dados são fictícios e carregados de arquivos JSON localizados em `src/main/resources/`.
+Fixtures em `src/main/resources/` (`customers.json`, `products.json`, `suppliers.json`). A persistência fica atrás das interfaces `CustomerRepository`, `ProductRepository` e `SupplierRepository`, com implementação em memória.
 
-## Documentação da API
+Rota inexistente: 404 `not_found` no envelope `{ "error": { ... } }`.
 
-Com o serviço em execução, acesse:
+## Documentação
 
-- Swagger UI: http://localhost:8080/swagger-ui.html
-- OpenAPI JSON: http://localhost:8080/v3/api-docs
+- Swagger UI · `http://localhost:8082/swagger-ui.html`
+- OpenAPI JSON · `http://localhost:8082/v3/api-docs`
 
-## Compilação
-
-Para verificar se o projeto compila:
+## Testes
 
 ```bash
-./mvnw clean compile
+./mvnw test
 ```
+
+No Windows:
+
+```powershell
+.\mvnw.cmd test
+```
+
+## Fora desta entrega
+
+`POST`/`PATCH`, autenticação JWT e banco de dados ficam para cartões seguintes.

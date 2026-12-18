@@ -1,4 +1,4 @@
-package br.senac.erplite.registry_service;
+package br.senac.erplite.registryservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -9,5 +9,4 @@ public class RegistryServiceApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(RegistryServiceApplication.class, args);
 	}
-
 }

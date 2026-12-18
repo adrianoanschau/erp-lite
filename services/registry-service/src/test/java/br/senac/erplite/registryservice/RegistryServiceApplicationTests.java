@@ -1,13 +1,11 @@
-package br.senac.erplite.registry_service;
+package br.senac.erplite.registryservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 class RegistryServiceApplicationTests {
-
 	@Test
 	void contextLoads() {
 	}
-
 }
