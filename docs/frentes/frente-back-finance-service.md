@@ -53,7 +53,7 @@ Na Rede Pedrini, as contas a receber dos clientes do atacado **vencem sem ningu�
 
 **Usa:** Java 21, Spring Boot 4.2.0, Maven, springdoc, um ORM, PostgreSQL (Supabase, schema `finance`, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da stack, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-Stack fechada em 09/12/2026 para os cinco serviços dos alunos (item 9). O passo a passo do Initializr está no roteiro de 09/12. O `api-gateway` é Node.
+Stack fechada em 09/12/2026 para os cinco serviços dos alunos (item 9). O passo a passo do Initializr está no roteiro de 09/12. O `api-gateway` é Node · Fastify · TypeScript.
 
 **Você pratica e aprende:**
 - Regra de negócio com **datas e valores** (vencimento, valor da conta, não pagar duas vezes).

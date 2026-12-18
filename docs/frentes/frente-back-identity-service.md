@@ -61,7 +61,7 @@ Na Rede Pedrini **não existe cadastro público**. A equipe do atacarejo entra p
 
 **Usa:** Java 21, Spring Boot 4.2.0, Maven, um ORM, PostgreSQL (Supabase, schema `identity`, tabelas criadas pelo ORM do próprio serviço), a ferramenta de teste unitário da stack, uma ferramenta de teste de API (Bruno, Insomnia ou Postman), GitHub (PR para `develop`, Conventional Commits em inglês), Render (deploy do serviço) e variáveis de ambiente em `.env.example`, sem segredo.
 
-O padrão vale para os cinco serviços dos alunos (item 9 fechado em 09/12/2026). O roteiro de 09/12 indica Spring Boot 4.2.0 como a versão estável e usa o Maven Wrapper para executar o serviço. O `api-gateway` permanece em Node.
+O padrão vale para os cinco serviços dos alunos (item 9 fechado em 09/12/2026). O roteiro de 09/12 indica Spring Boot 4.2.0 como a versão estável e usa o Maven Wrapper para executar o serviço. O `api-gateway` permanece em Node · Fastify · TypeScript.
 
 **Você pratica e aprende:**
 - **JWT:** emissão, expiração e o que o gateway precisa para validar.

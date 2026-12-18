@@ -25,7 +25,7 @@ As cadeiras fecharam em 08/12/2026:
 
 O **Adriano** é o tech lead, o gerente de projetos e o DBA, e é dono do `api-gateway` e do contrato. Ele é o único professor presente em sala.
 
-Os cinco serviços dos alunos usam Java 21, Spring Boot 4.2.0 e Maven. O `api-gateway` é Node (Adriano).
+Os cinco serviços dos alunos usam Java 21, Spring Boot 4.2.0 e Maven. O `api-gateway` é Node · Fastify · TypeScript (Adriano).
 
 ## Os guias
 
