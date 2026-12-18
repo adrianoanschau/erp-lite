@@ -24,7 +24,14 @@ iniciá-la. Não use o segredo de exemplo em produção.
 ```powershell
 $env:JWT_SECRET="dev-only-jwt-secret-change-me-at-least-32-bytes"
 $env:JWT_EXPIRATION_SECONDS="3600"
+$env:INITIAL_ADMIN_NAME="Marcio Pedrini"
+$env:INITIAL_ADMIN_EMAIL="marcio@comercio.local"
+$env:INITIAL_ADMIN_SETUP_KEY="replace-with-a-random-secret-at-least-32-bytes"
 ```
+
+O setup não cria usuário de demonstração por padrão. Para usar a fixture Maria
+somente em desenvolvimento local, habilite-a explicitamente com
+`IDENTITY_DEV_FIXTURE_ENABLED=true`; não habilite essa opção em produção.
 
 No PowerShell, nesta pasta:
 
@@ -41,6 +48,7 @@ No PowerShell, nesta pasta:
 
 | Operação | Estado |
 |---|---|
+| `POST /auth/setup` | Protegida por `X-Setup-Key`. Cria o primeiro administrador sem senha e devolve o link. |
 | `POST /auth/login` | Implementada com validação do pedido, BCrypt e JWT HS256. |
 | `GET /auth/me` | Protegida por `Authorization: Bearer <token>`. Retorna o usuário do token. |
 | `POST /auth/logout` | Protegida por `Authorization: Bearer <token>` e responde `204`. |
@@ -52,6 +60,10 @@ O convite expira após 24 horas. Nesta etapa, usuários e convites ficam em
 memória e são perdidos ao reiniciar o serviço. O convite não envia e-mail; a
 pessoa que o criou compartilha o link retornado.
 
+O setup também devolve o link sem enviar e-mail nesta etapa. A chave de setup
+é obrigatória e deve ter pelo menos 32 bytes. Com qualquer usuário já criado,
+`POST /auth/setup` responde `409 setup_already_completed`.
+
 ## Fixture local
 
 | Campo | Valor |
@@ -60,10 +72,9 @@ pessoa que o criou compartilha o link retornado.
 | Senha somente local | `password123` |
 | ID | `usr_maria` |
 
-Esses dados são uma fixture temporária, previsível para curl e testes locais.
-O contrato do serviço real não inclui usuário de demonstração; remova esta
-fixture quando o setup zero estiver implementado. Não representa
-uma conta real e não deve ser usada fora do ambiente de desenvolvimento.
+Quando `IDENTITY_DEV_FIXTURE_ENABLED=true`, esses dados são carregados para
+testes e desenvolvimento local. A fixture fica desativada por padrão e nunca
+deve ser habilitada fora do ambiente de desenvolvimento.
 
 Exemplo:
 

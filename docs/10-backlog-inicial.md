@@ -77,13 +77,15 @@ Critérios de aceite:
 
 ### A0 · Setup zero do usuário número 1
 
-Como responsável pelo ambiente, quero que o primeiro usuário seja criado sem senha e receba o link por e-mail, para ninguém gravar uma senha inicial.
+Como responsável pelo ambiente, quero que o primeiro usuário seja criado sem senha e receba o link de primeiro acesso, para ninguém gravar uma senha inicial.
 
 Critérios de aceite:
 
 - [ ] Com nenhum usuário no `identity-service`, o setup cria o usuário número 1 a partir do nome e do e-mail da configuração, sem senha.
-- [ ] O setup envia um e-mail com o link e o token para esse endereço, pelo Resend, de `noreply@mail.aanschau.tech`.
-- [ ] Se já existe usuário, o setup não cria outra conta e não envia outro e-mail.
+- [ ] `POST /auth/setup`, com `X-Setup-Key` válida, devolve o link e o token para o e-mail configurado; a chave vem de `INITIAL_ADMIN_SETUP_KEY` e tem pelo menos 32 bytes. O envio automático pelo Resend fica adiado.
+- [ ] Sem chave válida, o endpoint responde 401 `unauthorized`.
+- [ ] Se já existe usuário, o setup responde 409 `setup_already_completed` e não cria outra conta.
+- [ ] Nome e e-mail inválidos na configuração respondem 400 `validation`, com `field` correspondente.
 - [ ] A senha é gravada só pelo fluxo de primeiro acesso (A5).
 
 ### A4 · Convidar usuário

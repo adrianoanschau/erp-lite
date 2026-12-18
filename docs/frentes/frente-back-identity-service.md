@@ -8,7 +8,7 @@
 
 Na Rede Pedrini **não existe cadastro público**. A equipe do atacarejo entra por convite.
 
-- O **Marcio Pedrini** (gerente do atacarejo) é o **usuário número 1**, criado no **setup zero** do serviço: o nome e o e-mail vêm da configuração, a conta nasce **sem senha** e um e-mail com o link e o token é enviado.
+- O **Marcio Pedrini** (gerente do atacarejo) é o **usuário número 1**, criado no **setup zero** do serviço: o nome e o e-mail vêm da configuração, a conta nasce **sem senha** e o link com token é devolvido pela rota protegida com chave de setup. O envio por e-mail está adiado nesta etapa.
 - O Marcio abre o link, **cria a própria senha** e entra. Depois convida a **Jéssica, o Tiago e a Sandra**: cada convite devolve um link com token, e cada pessoa cria a própria senha no primeiro acesso.
 - Critério de sucesso do cliente: "A equipe do atacado entra no sistema por convite, cada pessoa com a própria senha".
 - Sem este serviço funcionando, nenhuma rota protegida do ERP Lite pode ser demonstrada.
@@ -19,6 +19,7 @@ Na Rede Pedrini **não existe cadastro público**. A equipe do atacarejo entra p
 
 | Chamada | O que faz | Respostas |
 |---|---|---|
+| `POST /auth/setup` | Com `X-Setup-Key`, lê nome e e-mail da configuração, cria o primeiro usuário sem senha e devolve o link | 201; 400 `validation`; 401 `unauthorized`; 409 `setup_already_completed`; 500 `setup_configuration_error` |
 | `POST /auth/login` | Recebe `email` e `password`. Devolve `accessToken` (JWT) e `tokenType` Bearer | 401 `invalid_credentials`. Usuário sem senha criada é recusado |
 | `GET /auth/me` | Devolve `id`, `name`, `email` do usuário autenticado | 401 sem credencial válida |
 | `POST /auth/logout` | Encerra a sessão | 204 |
@@ -26,7 +27,7 @@ Na Rede Pedrini **não existe cadastro público**. A equipe do atacarejo entra p
 | `GET /auth/invitations/{token}` | Diz se o token ainda serve | 404 se não serve (na API estática, `convite-valido` responde 200) |
 | `POST /auth/invitations/{token}` | Recebe `{ "password": "..." }`, grava a senha e **invalida o token** | 204 |
 
-**Setup zero:** com nenhum usuário, cria o usuário número 1 a partir do nome e do e-mail da configuração, sem senha, e envia o e-mail com o link e o token pelo **Resend**, de `noreply@mail.aanschau.tech`. Se já existe usuário, não faz nada. O Brevo substitui o Resend se o envio passar de 100 e-mails por dia.
+**Setup zero:** `POST /auth/setup` usa `INITIAL_ADMIN_NAME`, `INITIAL_ADMIN_EMAIL` e `INITIAL_ADMIN_SETUP_KEY`. Com a chave válida e nenhum usuário, cria a conta sem senha e devolve o link. Depois de criada a primeira conta, responde 409 `setup_already_completed`. O e-mail do Resend fica adiado; quando entrar, o remetente planejado é `noreply@mail.aanschau.tech` e o Brevo é o plano B se o envio passar de 100 e-mails por dia.
 
 **Tabela (schema `identity`):** `users` (`id`, `name`, `email`, `password_hash`). `password_hash` fica **vazio até o primeiro acesso**. O token do convite não é senha e não vai para esse campo: o serviço guarda o token até o uso.
 
@@ -48,7 +49,7 @@ Na Rede Pedrini **não existe cadastro público**. A equipe do atacarejo entra p
 
 **Você depende de:**
 - **Adriano:** contrato v1, gateway (valida o JWT que você emite) e **como o JWT é assinado e validado** (algoritmo e chave em variável de ambiente, nunca no repositório).
-- **Conta do serviço de e-mail** (Resend) e variáveis de ambiente do setup zero.
+- Variáveis de ambiente do setup zero: `INITIAL_ADMIN_NAME`, `INITIAL_ADMIN_EMAIL` e `INITIAL_ADMIN_SETUP_KEY`. O Resend não é necessário nesta etapa.
 - **Supabase:** schema `identity`.
 
 **Dependem de você:**

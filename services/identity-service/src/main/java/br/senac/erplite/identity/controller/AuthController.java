@@ -7,12 +7,15 @@ import br.senac.erplite.identity.dto.InvitationStatusResponse;
 import br.senac.erplite.identity.dto.LoginRequest;
 import br.senac.erplite.identity.dto.LoginResponse;
 import br.senac.erplite.identity.dto.SetPasswordRequest;
+import br.senac.erplite.identity.model.InitialAdminConfiguration;
 import br.senac.erplite.identity.service.AuthService;
 import br.senac.erplite.identity.service.BearerTokenExtractor;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,13 +31,22 @@ public class AuthController {
 
 	private final AuthService authService;
 	private final BearerTokenExtractor bearerTokenExtractor;
+	private final String initialAdminName;
+	private final String initialAdminEmail;
+	private final String initialAdminSetupKey;
 
 	public AuthController(
 		AuthService authService,
-		BearerTokenExtractor bearerTokenExtractor
+		BearerTokenExtractor bearerTokenExtractor,
+		@Value("${identity.initial-admin.name:}") String initialAdminName,
+		@Value("${identity.initial-admin.email:}") String initialAdminEmail,
+		@Value("${identity.initial-admin.setup-key:}") String initialAdminSetupKey
 	) {
 		this.authService = authService;
 		this.bearerTokenExtractor = bearerTokenExtractor;
+		this.initialAdminName = initialAdminName;
+		this.initialAdminEmail = initialAdminEmail;
+		this.initialAdminSetupKey = initialAdminSetupKey;
 	}
 
 	@PostMapping("/login")
@@ -69,6 +81,28 @@ public class AuthController {
 		String accessToken = bearerTokenExtractor.extract(authorization);
 		authService.logout(accessToken);
 		return ResponseEntity.noContent().build();
+	}
+
+	@PostMapping("/setup")
+	@Operation(
+		summary = "Cria o primeiro administrador",
+		description = "Usa INITIAL_ADMIN_NAME e INITIAL_ADMIN_EMAIL. Só funciona quando não há usuários."
+	)
+	@SecurityRequirement(name = "setupKeyAuth")
+	@ApiResponse(responseCode = "201", description = "Administrador inicial criado com link de primeiro acesso")
+	@ApiResponse(responseCode = "400", description = "Configuração inválida")
+	@ApiResponse(responseCode = "401", description = "Chave de setup ausente ou inválida")
+	@ApiResponse(responseCode = "409", description = "O setup inicial já foi concluído")
+	@ApiResponse(responseCode = "500", description = "Chave de setup não configurada ou fraca")
+	public ResponseEntity<InvitationResponse> setupZero(
+		@RequestHeader(value = "X-Setup-Key", required = false) String setupKey
+	) {
+		InitialAdminConfiguration configuration = new InitialAdminConfiguration(
+			initialAdminName,
+			initialAdminEmail
+		);
+		return ResponseEntity.status(HttpStatus.CREATED)
+			.body(authService.setupZero(configuration, setupKey, initialAdminSetupKey));
 	}
 
 	@PostMapping("/invitations")

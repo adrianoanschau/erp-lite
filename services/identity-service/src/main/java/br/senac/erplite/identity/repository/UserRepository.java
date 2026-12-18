@@ -13,6 +13,8 @@ public interface UserRepository {
 
 	boolean createUserIfEmailAbsent(User user);
 
+	boolean createFirstUserIfEmpty(User user);
+
 	boolean saveInvitation(String token, Invitation invitation);
 
 	Optional<Invitation> findValidInvitation(String token, Instant now);

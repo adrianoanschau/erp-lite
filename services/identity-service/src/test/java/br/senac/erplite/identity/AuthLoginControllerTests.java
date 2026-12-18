@@ -16,7 +16,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-@SpringBootTest
+@SpringBootTest(properties = "identity.dev-fixture-enabled=true")
 @AutoConfigureMockMvc
 class AuthLoginControllerTests {
 

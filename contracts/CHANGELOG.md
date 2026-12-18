@@ -22,3 +22,8 @@ Publicação inicial do contrato.
 - Esquema único de erro (`validation`, `invalid_credentials`, `unauthorized`, `invalid_token`, `invalid_json`, `not_found`, `insufficient_stock`, `payment_failed`).
 
 Impacto: cliente e todos os serviços passam a programar contra esta referência.
+
+## Atualização compatível · 17/12/2026
+
+- A0: inclusão de `POST /auth/setup`, protegido por `X-Setup-Key`, com configuração do administrador por ambiente, resposta 201 com link de primeiro acesso e erros 400, 401, 409 e 500 documentados.
+- O envio do e-mail pelo Resend fica adiado nesta etapa; o serviço devolve o link no JSON. O mock usa a chave `mock-setup-key` e a fixture de token `setup-valido`.
