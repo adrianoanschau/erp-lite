@@ -38,16 +38,3 @@ export async function getCustomers(): Promise<Customer[]> {
 
   return response?.items ?? []
 }
-
-export async function getOrder(id: string): Promise<Order | null> {
-  return api<Order>(`/orders/${encodeURIComponent(id)}`)
-}
-
-export async function confirmOrder(id: string): Promise<Order | null> {
-  return api<Order>(
-    `/orders/${encodeURIComponent(id)}/confirm`,
-    {
-      method: "POST",
-    }
-  )
-}

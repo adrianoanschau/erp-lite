@@ -14,6 +14,7 @@ import {
 } from "../api/orders"
 
 import { ApiError } from "../api/client"
+import Button from "../components/ui/Button"
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -30,7 +31,7 @@ function StatusBadge({ status }: { status: Order["status"] }) {
   return (
     <span
       className={`
-        inline-flex rounded-full px-3 py-1
+        inline-flex rounded-md px-3 py-1
         text-xs font-medium
         ${
           confirmed
@@ -44,13 +45,12 @@ function StatusBadge({ status }: { status: Order["status"] }) {
   )
 }
 
-export default function Pedidos() {
+export default function Orders() {
   const [orders, setOrders] = useState<Order[]>([])
   const [customers, setCustomers] = useState<Customer[]>([])
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-
   const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
@@ -78,7 +78,9 @@ export default function Pedidos() {
 
         if (err instanceof ApiError) {
           if (err.status === 401) {
-            setError("Sua sessão não está autorizada. Faça login novamente.")
+            setError(
+              "Sua sessão não está autorizada. Faça login novamente."
+            )
           } else {
             setError(err.message)
           }
@@ -115,11 +117,7 @@ export default function Pedidos() {
     <section className="mx-auto max-w-6xl">
       {/* Cabeçalho */}
       <div className="mb-6">
-        <p className="text-sm text-ink-muted">
-          ERP Lite / Vendas
-        </p>
-
-        <h1 className="mt-3 text-title font-semibold">
+        <h1 className="text-title font-semibold">
           Pedidos
         </h1>
 
@@ -130,7 +128,6 @@ export default function Pedidos() {
 
       {/* Card principal */}
       <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
-
         {/* Cabeçalho do card */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-6">
           <div className="flex items-center gap-3">
@@ -149,22 +146,17 @@ export default function Pedidos() {
             </div>
           </div>
 
-          <button
-            type="button"
+          <Button
             onClick={reload}
-            disabled={loading}
-            className="
-              flex items-center gap-2
-              rounded-md border border-line-strong
-              px-3 py-2 text-sm
-              hover:bg-hover
-              disabled:cursor-not-allowed
-              disabled:opacity-50
-            "
+            loading={loading}
+            className="flex items-center gap-2"
           >
-            <RefreshCw size={16} />
+            <RefreshCw
+              size={16}
+              className={loading ? "animate-spin" : ""}
+            />
             Atualizar
-          </button>
+          </Button>
         </div>
 
         {/* Carregamento */}
@@ -209,13 +201,12 @@ export default function Pedidos() {
                   {error}
                 </p>
 
-                <button
-                  type="button"
+                <Button
                   onClick={reload}
-                  className="mt-3 text-sm font-medium text-action-text hover:underline"
+                  className="mt-3"
                 >
                   Tentar novamente
-                </button>
+                </Button>
               </div>
             </div>
           </div>
