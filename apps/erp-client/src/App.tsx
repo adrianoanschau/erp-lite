@@ -4,6 +4,7 @@ import Login from "./pages/Login"
 import { CustomersProvider } from "./context/CustomersContext"
 import Placeholder from "./pages/Placeholder"
 import RequireAuth from "./components/RequireAuth"
+import CustomersPage from "./pages/CustomersPage"
 
 export default function App() {
   return (
@@ -20,7 +21,7 @@ export default function App() {
             path="clientes"
             element={
               <CustomersProvider>
-                <Placeholder title="Clientes" />
+                <CustomersPage />
               </CustomersProvider>
             }
           />
