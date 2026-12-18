@@ -6,15 +6,13 @@ import Placeholder from "./pages/Placeholder"
 import RequireAuth from "./components/RequireAuth"
 import CustomersPage from "./pages/CustomersPage"
 import StockPage from "./pages/StockPage"
+import CreatePassword from "./pages/CreatePassword"
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/acesso/:token" element={<CreatePassword />} />
       <Route path="/login" element={<Login />} />
-      <Route
-        path="/acesso/:token"
-        element={<Placeholder title="Criar senha" />}
-      />
       <Route element={<RequireAuth />}>
         <Route element={<Shell />}>
           <Route index element={<Placeholder title="Início" />} />
