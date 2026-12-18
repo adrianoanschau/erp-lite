@@ -9,8 +9,10 @@
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
+    "dev:stub": "MOCK_FALLBACK=true IDENTITY_SERVICE_URL=mock REGISTRY_SERVICE_URL=mock INVENTORY_SERVICE_URL=mock SALES_SERVICE_URL=mock FINANCE_SERVICE_URL=mock tsx watch src/server.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
+    "start:stub": "MOCK_FALLBACK=true IDENTITY_SERVICE_URL=mock REGISTRY_SERVICE_URL=mock INVENTORY_SERVICE_URL=mock SALES_SERVICE_URL=mock FINANCE_SERVICE_URL=mock node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

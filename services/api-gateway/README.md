@@ -81,13 +81,34 @@ Scripts disponíveis:
 
 ```bash
 pnpm gateway:dev                        # atalho na raiz para subir o gateway em modo dev
+pnpm gateway:stub                       # C2: todos os prefixos via contracts/mock
 pnpm --filter api-gateway dev           # desenvolvimento com recarga automática (porta 3000)
+pnpm --filter api-gateway dev:stub      # stub completo (fixtures do contrato)
 pnpm --filter api-gateway typecheck     # checagem TypeScript
 pnpm --filter api-gateway build         # compila para dist/
 pnpm --filter api-gateway start         # sobe o build compilado
+pnpm --filter api-gateway start:stub    # build + stub completo
 pnpm --filter api-gateway test          # executa a suíte de testes
 pnpm --filter api-gateway test:coverage # testes com cobertura
 ```
+
+### Modo C2 · stub completo
+
+Enquanto os microsserviços sobem, o gateway pode atender sozinho o contrato com as fixtures de `contracts/mock/`:
+
+```bash
+pnpm gateway:stub
+```
+
+Abra `http://localhost:3000/docs` (Swagger) e `http://localhost:3000/healthcheck`.
+
+Fluxo mínimo:
+
+1. `POST /auth/login` com `maria@comercio.local` e qualquer senha → JWT HS256 real.
+2. `GET /customers`, `/products`, `/suppliers`, `/stocks`, `/orders`, `/receivables` com `Authorization: Bearer <token>` → fixtures do contrato.
+3. `GET /auth/invitations/convite-valido` (público) → link de primeiro acesso.
+
+As fixtures estão em `contracts/mock/data/` e o roteamento em `contracts/mock/handler.mjs`. Trocar um prefixo de `mock` para a URL do serviço real não muda o caminho nem o esquema do contrato.
 
 Para apontar o `erp-client` para o gateway local, defina em `apps/erp-client/.env.development`:
 

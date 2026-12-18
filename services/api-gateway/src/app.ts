@@ -7,6 +7,7 @@ import { verifyAccessToken, type AuthenticatedUser } from "./auth.js"
 import type { GatewayConfig } from "./config.js"
 import { errorBody } from "./errors.js"
 import { createMockRouteHandler, loadMockHandler } from "./mock.js"
+import { contractOpenApiPaths } from "./openapi.js"
 import {
   extractBearerToken,
   isPublicRoute,
@@ -72,7 +73,7 @@ export async function buildApp(
       info: {
         title: "ERP Lite API Gateway",
         description:
-          "Entrada única do ERP Lite. Valida o JWT nas rotas protegidas e encaminha pelos prefixos do contrato v1 (/auth, /customers, /products, /suppliers, /stocks, /stock-movements, /orders, /receivables).",
+          "Entrada única do ERP Lite. Valida o JWT nas rotas protegidas e encaminha pelos prefixos do contrato v1 (/auth, /customers, /products, /suppliers, /stocks, /stock-movements, /orders, /receivables). Com MOCK_FALLBACK=true ou URL=mock, o prefixo responde pelas fixtures de contracts/mock.",
         version: "1.0.0",
       },
       components: {
@@ -84,8 +85,11 @@ export async function buildApp(
           },
         },
       },
+      paths: contractOpenApiPaths as Record<string, object>,
     },
     transform({ schema, url }) {
+      // Proxy/stub handlers are registered without schemas; contract paths
+      // come from contractOpenApiPaths above. Hide empty duplicates.
       if (matchServicePrefix(normalizePath(url))) {
         return {
           schema: {
