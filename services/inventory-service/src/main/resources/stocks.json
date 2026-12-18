@@ -1,0 +1,5 @@
+[
+  { "productId": "prd_pao", "quantity": 120 },
+  { "productId": "prd_cafe", "quantity": 40 },
+  { "productId": "prd_leite", "quantity": 15 }
+]
