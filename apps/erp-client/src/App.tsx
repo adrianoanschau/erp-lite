@@ -4,6 +4,8 @@ import Login from "./pages/Login"
 import { CustomersProvider } from "./context/CustomersContext"
 import Placeholder from "./pages/Placeholder"
 import RequireAuth from "./components/RequireAuth"
+import CustomersPage from "./pages/CustomersPage"
+import StockPage from "./pages/StockPage"
 import CreatePassword from "./pages/CreatePassword"
 
 export default function App() {
@@ -18,7 +20,7 @@ export default function App() {
             path="clientes"
             element={
               <CustomersProvider>
-                <Placeholder title="Clientes" />
+                <CustomersPage />
               </CustomersProvider>
             }
           />
@@ -27,7 +29,7 @@ export default function App() {
             path="fornecedores"
             element={<Placeholder title="Fornecedores" />}
           />
-          <Route path="estoque" element={<Placeholder title="Estoque" />} />
+          <Route path="estoque" element={<StockPage />} />
           <Route path="vendas" element={<Placeholder title="Vendas" />} />
           <Route path="financeiro" element={<Placeholder title="Financeiro" />} />
           <Route path="cadastros" element={<Placeholder title="Cadastros" />} />
