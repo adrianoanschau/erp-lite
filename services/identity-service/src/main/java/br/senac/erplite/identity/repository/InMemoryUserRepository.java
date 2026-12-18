@@ -6,7 +6,6 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
@@ -16,20 +15,16 @@ public class InMemoryUserRepository implements UserRepository {
 	private final Map<String, User> users = new ConcurrentHashMap<>();
 	private final Map<String, Invitation> invitations = new ConcurrentHashMap<>();
 
-	public InMemoryUserRepository(
-		@Value("${identity.dev-fixture-enabled:false}") boolean devFixtureEnabled
-	) {
-		if (devFixtureEnabled) {
-			users.put(
+	public InMemoryUserRepository() {
+		users.put(
+			"usr_maria",
+			new User(
 				"usr_maria",
-				new User(
-					"usr_maria",
-					"Maria Souza",
-					"maria@comercio.local",
-					new BCryptPasswordEncoder().encode("password123")
-				)
-			);
-		}
+				"Maria Souza",
+				"maria@comercio.local",
+				new BCryptPasswordEncoder().encode("password123")
+			)
+		);
 	}
 
 	@Override
@@ -47,15 +42,6 @@ public class InMemoryUserRepository implements UserRepository {
 	@Override
 	public synchronized boolean createUserIfEmailAbsent(User user) {
 		if (findByEmail(user.email()).isPresent()) {
-			return false;
-		}
-		users.put(user.id(), user);
-		return true;
-	}
-
-	@Override
-	public synchronized boolean createFirstUserIfEmpty(User user) {
-		if (!users.isEmpty()) {
 			return false;
 		}
 		users.put(user.id(), user);

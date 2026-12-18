@@ -120,7 +120,7 @@ Sugestão de responsabilidades no contrato (nomes em inglês):
 Decisão de 03/12/2026, convite:
 
 1. Não há cadastro público. Cliente, produto e fornecedor não usam este convite: quem já entrou no ERP os cadastra.
-2. O usuário número 1 nasce no setup zero do `identity-service`, quando ainda não existe nenhum usuário. `POST /auth/setup` exige `X-Setup-Key`, lê nome e e-mail da configuração, cria a conta sem senha e devolve o link com token. Nesta etapa não envia e-mail; a integração com Resend, de `noreply@mail.aanschau.tech`, fica adiada. Não há usuário de demonstração com senha pronta. O Brevo substitui o Resend se o envio passar de 100 e-mails num dia.
+2. O usuário número 1 nasce no setup zero do `identity-service`, quando ainda não existe nenhum usuário. O setup lê nome e e-mail da configuração desse serviço, cria a conta sem senha e envia um e-mail com o link e o token pelo Resend, de `noreply@mail.aanschau.tech`. Não há usuário de demonstração com senha pronta. O Brevo substitui o Resend se o envio passar de 100 e-mails num dia.
 3. Qualquer pessoa autenticada convida a próxima, com nome e e-mail. O convite não pede nem grava senha.
 4. Nos convites seguintes, a resposta traz o link com token e quem convidou entrega esse link. O e-mail automático fica só no setup zero.
 5. No primeiro acesso, a pessoa abre o link e cria a própria senha. O token vale até esse uso e deixa de servir depois.

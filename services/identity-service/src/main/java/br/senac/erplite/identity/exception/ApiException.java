@@ -48,30 +48,6 @@ public class ApiException extends RuntimeException {
 		);
 	}
 
-	public static ApiException setupAlreadyCompleted() {
-		return new ApiException(
-			HttpStatus.CONFLICT,
-			"setup_already_completed",
-			"O setup inicial já foi concluído."
-		);
-	}
-
-	public static ApiException invalidSetupKey() {
-		return new ApiException(
-			HttpStatus.UNAUTHORIZED,
-			"unauthorized",
-			"A chave de setup está ausente ou é inválida."
-		);
-	}
-
-	public static ApiException setupConfigurationError() {
-		return new ApiException(
-			HttpStatus.INTERNAL_SERVER_ERROR,
-			"setup_configuration_error",
-			"A configuração da chave de setup não está válida."
-		);
-	}
-
 	public static ApiException invalidCredentials() {
 		return new ApiException(
 			HttpStatus.UNAUTHORIZED,

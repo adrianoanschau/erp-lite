@@ -26,12 +26,10 @@ const lists = {
 }
 
 const TOKEN = "mock-access-token"
-const SETUP_KEY = "mock-setup-key"
 
 function isPublicRoute(verb, path) {
   if (verb === "OPTIONS") return true
   if (verb === "POST" && path === "/auth/login") return true
-  if (verb === "POST" && path === "/auth/setup") return true
   // Consulta e uso do link de primeiro acesso (não confundir com POST /auth/invitations)
   if (
     (verb === "GET" || verb === "POST") &&
@@ -77,28 +75,8 @@ export function handleMock(method, urlString, rawBody, headers = {}) {
   if (verb === "POST" && path === "/auth/login") {
     return login(body)
   }
-  if (verb === "POST" && path === "/auth/setup") {
-    const setupKey = headers["x-setup-key"] ?? headers["X-Setup-Key"]
-    if (setupKey !== SETUP_KEY) {
-      return fail(401, "unauthorized", "Informe uma chave de setup válida.")
-    }
-    return {
-      status: 201,
-      body: {
-        name: "Marcio Pedrini",
-        email: "marcio@comercio.local",
-        link: "http://localhost:5173/acesso/setup-valido",
-      },
-    }
-  }
   if (verb === "GET" && path.startsWith("/auth/invitations/")) {
     const token = decodeURIComponent(path.slice("/auth/invitations/".length))
-    if (token === "setup-valido") {
-      return {
-        status: 200,
-        body: { valid: true, name: "Marcio Pedrini", email: "marcio@comercio.local" },
-      }
-    }
     if (token === "convite-valido") {
       return {
         status: 200,
@@ -109,7 +87,7 @@ export function handleMock(method, urlString, rawBody, headers = {}) {
   }
   if (verb === "POST" && path.startsWith("/auth/invitations/")) {
     const token = decodeURIComponent(path.slice("/auth/invitations/".length))
-    if (token !== "convite-valido" && token !== "setup-valido") {
+    if (token !== "convite-valido") {
       return fail(404, "invalid_token", "Este link não serve mais.")
     }
     if (!body?.password) {

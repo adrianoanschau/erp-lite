@@ -121,43 +121,11 @@
         desta versão: <code>validation</code>,
         <code>invalid_credentials</code>, <code>unauthorized</code>,
         <code>invalid_token</code>, <code>invalid_json</code>,
-        <code>setup_already_completed</code>,
-        <code>setup_configuration_error</code>,
         <code>not_found</code>, <code>insufficient_stock</code>,
         <code>payment_failed</code>.
       </p>
 
       <h2>Auth</h2>
-
-      <h3>
-        <span class="tag">POST</span> <code>/auth/setup</code> · chave de setup
-      </h3>
-      <p>
-        Operação de uso único, sem corpo. Envia
-        <code>X-Setup-Key</code>, configurada por
-        <code>INITIAL_ADMIN_SETUP_KEY</code>. Nome e e-mail vêm de
-        <code>INITIAL_ADMIN_NAME</code> e <code>INITIAL_ADMIN_EMAIL</code>.
-        A chave deve ter pelo menos 32 bytes.
-      </p>
-      <p>Resposta 201:</p>
-      <pre>
-{
-  "name": "Marcio Pedrini",
-  "email": "marcio@comercio.local",
-  "link": "http://localhost:5173/acesso/token-de-exemplo"
-}</pre>
-      <p>
-        O usuário nasce sem senha. Nesta etapa o endpoint devolve o link e não
-        envia e-mail. A senha é criada pelo fluxo A5.
-      </p>
-      <p>
-        Configuração inválida: 400 <code>validation</code>, com
-        <code>field</code> igual a <code>name</code> ou <code>email</code>.
-        Chave ausente ou inválida: 401 <code>unauthorized</code>. Setup já
-        concluído: 409 <code>setup_already_completed</code>. Chave não
-        configurada ou menor que 32 bytes: 500
-        <code>setup_configuration_error</code>.
-      </p>
 
       <h3><span class="tag">POST</span> <code>/auth/login</code> · pública</h3>
       <p>Pedido:</p>

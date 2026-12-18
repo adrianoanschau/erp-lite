@@ -1,6 +1,8 @@
 # identity-service
 
-Microsserviço de autenticação do ERP Lite. Implementa setup zero, convites sem senha, primeiro acesso, login, sessão e saída, conforme o contrato em [`contracts/api.html`](../../contracts/api.html).
+Microsserviço de autenticação do ERP Lite. Implementa login, sessão, convite sem
+senha e primeiro acesso, conforme o contrato em
+[`contracts/api.html`](../../contracts/api.html).
 
 ## Stack
 
@@ -24,19 +26,18 @@ iniciá-la. Não use o segredo de exemplo em produção.
 ```powershell
 $env:JWT_SECRET="dev-only-jwt-secret-change-me-at-least-32-bytes"
 $env:JWT_EXPIRATION_SECONDS="3600"
-$env:INITIAL_ADMIN_NAME="Marcio Pedrini"
-$env:INITIAL_ADMIN_EMAIL="marcio@comercio.local"
-$env:INITIAL_ADMIN_SETUP_KEY="replace-with-a-random-secret-at-least-32-bytes"
 ```
-
-O setup não cria usuário de demonstração por padrão. Para usar a fixture Maria
-somente em desenvolvimento local, habilite-a explicitamente com
-`IDENTITY_DEV_FIXTURE_ENABLED=true`; não habilite essa opção em produção.
 
 No PowerShell, nesta pasta:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
+```
+
+No Linux ou macOS:
+
+```bash
+./mvnw spring-boot:run
 ```
 
 ## Documentação da API
@@ -48,7 +49,6 @@ No PowerShell, nesta pasta:
 
 | Operação | Estado |
 |---|---|
-| `POST /auth/setup` | Protegida por `X-Setup-Key`. Cria o primeiro administrador sem senha e devolve o link. |
 | `POST /auth/login` | Implementada com validação do pedido, BCrypt e JWT HS256. |
 | `GET /auth/me` | Protegida por `Authorization: Bearer <token>`. Retorna o usuário do token. |
 | `POST /auth/logout` | Protegida por `Authorization: Bearer <token>` e responde `204`. |
@@ -60,10 +60,6 @@ O convite expira após 24 horas. Nesta etapa, usuários e convites ficam em
 memória e são perdidos ao reiniciar o serviço. O convite não envia e-mail; a
 pessoa que o criou compartilha o link retornado.
 
-O setup também devolve o link sem enviar e-mail nesta etapa. A chave de setup
-é obrigatória e deve ter pelo menos 32 bytes. Com qualquer usuário já criado,
-`POST /auth/setup` responde `409 setup_already_completed`.
-
 ## Fixture local
 
 | Campo | Valor |
@@ -72,16 +68,25 @@ O setup também devolve o link sem enviar e-mail nesta etapa. A chave de setup
 | Senha somente local | `password123` |
 | ID | `usr_maria` |
 
-Quando `IDENTITY_DEV_FIXTURE_ENABLED=true`, esses dados são carregados para
-testes e desenvolvimento local. A fixture fica desativada por padrão e nunca
-deve ser habilitada fora do ambiente de desenvolvimento.
+Esses dados são uma fixture temporária, previsível para curl e testes locais.
+O contrato do serviço real não inclui usuário de demonstração. Não representa
+uma conta real e não deve ser usada fora do ambiente de desenvolvimento.
 
-Exemplo:
+Exemplo de login:
 
 ```powershell
 curl.exe -X POST http://localhost:8081/auth/login `
   -H "Content-Type: application/json" `
   -d '{\"email\":\"maria@comercio.local\",\"password\":\"password123\"}'
+```
+
+Exemplo de convite (troque `TOKEN` pelo `accessToken` do login):
+
+```powershell
+curl.exe -X POST http://localhost:8081/auth/invitations `
+  -H "Authorization: Bearer TOKEN" `
+  -H "Content-Type: application/json" `
+  -d '{\"name\":\"João Lima\",\"email\":\"joao@comercio.local\"}'
 ```
 
 O gateway ainda não está integrado neste fluxo isolado. Até a integração, o
@@ -93,4 +98,8 @@ uma etapa futura sem reimplementar as regras de login.
 
 ```powershell
 .\mvnw.cmd test
+```
+
+```bash
+./mvnw test
 ```
