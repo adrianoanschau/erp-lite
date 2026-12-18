@@ -49,25 +49,25 @@ class StockControllerTests {
 	@Test
 	void createsMovementAndUpdatesTheStock() throws Exception {
 		mockMvc.perform(post("/stock-movements")
-						.contentType(MediaType.APPLICATION_JSON)
-						.content("""
-								{
-								  "type": "in",
-								  "productId": "prd_http_test",
-								  "quantity": 7,
-								  "origin": "purchase"
-								}
-								"""))
+					.contentType(MediaType.APPLICATION_JSON)
+					.content("""
+						{
+						  "type": "in",
+						  "productId": "prd_leite",
+						  "quantity": 20,
+						  "origin": "purchase"
+						}
+						"""))
 				.andExpect(status().isCreated())
 				.andExpect(jsonPath("$.id", startsWith("mov_")))
 				.andExpect(jsonPath("$.type").value("in"))
-				.andExpect(jsonPath("$.productId").value("prd_http_test"))
-				.andExpect(jsonPath("$.quantity").value(7))
+				.andExpect(jsonPath("$.productId").value("prd_leite"))
+				.andExpect(jsonPath("$.quantity").value(20))
 				.andExpect(jsonPath("$.origin").value("purchase"));
 
 		mockMvc.perform(get("/stocks"))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.items[?(@.productId == 'prd_http_test')].quantity", contains(7)));
+				.andExpect(jsonPath("$.items[?(@.productId == 'prd_leite')].quantity", contains(35)));
 		assertEquals(1L, jdbcTemplate.queryForObject(
 				"SELECT COUNT(*) FROM inventory.stock_movements",
 				Long.class));
@@ -95,20 +95,50 @@ class StockControllerTests {
 	}
 
 	@Test
-	void rejectsInvalidQuantityWithTheContractErrorShape() throws Exception {
+	void rejectsInvalidQuantitiesWithoutChangingTheStock() throws Exception {
+		assertInvalidQuantityDoesNotChangeStock("""
+				{
+				  "type": "in",
+				  "productId": "prd_leite",
+				  "origin": "purchase"
+				}
+				""", "Informe a quantidade.");
+
+		assertInvalidQuantityDoesNotChangeStock("""
+				{
+				  "type": "in",
+				  "productId": "prd_leite",
+				  "quantity": 0,
+				  "origin": "purchase"
+				}
+				""", "Informe uma quantidade positiva.");
+
+		assertInvalidQuantityDoesNotChangeStock("""
+				{
+				  "type": "in",
+				  "productId": "prd_leite",
+				  "quantity": -5,
+				  "origin": "purchase"
+				}
+				""", "Informe uma quantidade positiva.");
+	}
+
+	private void assertInvalidQuantityDoesNotChangeStock(String requestBody, String expectedMessage)
+			throws Exception {
 		mockMvc.perform(post("/stock-movements")
-						.contentType(MediaType.APPLICATION_JSON)
-						.content("""
-								{
-								  "type": "in",
-								  "productId": "prd_leite",
-								  "quantity": 0,
-								  "origin": "purchase"
-								}
-								"""))
+					.contentType(MediaType.APPLICATION_JSON)
+					.content(requestBody))
 				.andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.error.code").value("validation"))
+				.andExpect(jsonPath("$.error.message").value(expectedMessage))
 				.andExpect(jsonPath("$.error.field").value("quantity"));
+
+		mockMvc.perform(get("/stocks"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.items[?(@.productId == 'prd_leite')].quantity", contains(15)));
+		assertEquals(0L, jdbcTemplate.queryForObject(
+				"SELECT COUNT(*) FROM inventory.stock_movements",
+				Long.class));
 	}
 
 	@Test
