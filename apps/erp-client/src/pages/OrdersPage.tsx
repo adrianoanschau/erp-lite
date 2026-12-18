@@ -31,7 +31,7 @@ function StatusBadge({ status }: { status: Order["status"] }) {
   return (
     <span
       className={`
-        inline-flex rounded-md px-3 py-1
+        inline-flex h-6 items-center rounded-md px-2
         text-xs font-medium
         ${
           confirmed
@@ -45,7 +45,7 @@ function StatusBadge({ status }: { status: Order["status"] }) {
   )
 }
 
-export default function Orders() {
+export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([])
   const [customers, setCustomers] = useState<Customer[]>([])
 
@@ -117,12 +117,10 @@ export default function Orders() {
     <section className="mx-auto max-w-6xl">
       {/* Cabeçalho */}
       <div className="mb-6">
-        <h1 className="text-title font-semibold">
-          Pedidos
-        </h1>
+        <h1 className="text-title font-semibold">Vendas</h1>
 
         <p className="mt-2 text-sm text-ink-muted">
-          Acompanhe os pedidos e seus respectivos status.
+          Pedidos do atacado, com status e total.
         </p>
       </div>
 
@@ -233,7 +231,7 @@ export default function Orders() {
         {/* Lista de pedidos */}
         {!loading && !error && orders.length > 0 && (
           <div className="w-full overflow-x-auto">
-            <table className="w-full min-w-150 text-left">
+            <table className="w-full min-w-[36rem] text-left">
               <thead className="bg-neutral-subtle">
                 <tr className="text-sm text-ink-muted">
                   <th className="px-6 py-4 font-medium">
