@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs"
 import { resolve } from "node:path"
-import { buildApp } from "./app.js"
-import { loadConfig } from "./config.js"
+import { buildApp } from "./app"
+import { loadConfig } from "./config"
 
 function loadLocalEnv(): void {
   const envPath = resolve(process.cwd(), ".env")

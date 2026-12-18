@@ -4,7 +4,7 @@ import {
   isPublicRoute,
   matchServicePrefix,
   normalizePath,
-} from "../src/routes.js"
+} from "../src/routes"
 
 describe("normalizePath", () => {
   it("strips query string and trailing slash", () => {
